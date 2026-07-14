@@ -1,0 +1,104 @@
+---
+name: 3c-digital-competitor-analysis
+description: Analyze 3C and consumer electronics competitors across traceable sales estimates, price-band demand, lifecycle price-volume trends, reviews and word clouds, buyer/audience demographics, official positioning and slogans, launch communications, KOL/KOC content, pricing, technical specifications, local-market entry, and domestic/international differences. Use for global or country-specific 3C competitor analysis, Amazon/Shopee/TikTok Shop/Tokopedia/Rakuten/Tmall/JD/eBay research, charging or audio/electronics categories, ASIN/SKU/spec matrices, feature benchmarking, marketing intelligence, report-style webpages, GTM strategy, and product opportunity recommendations.
+---
+
+# 3C Digital Competitor Analysis
+
+Use this skill to turn 3C/consumer-electronics competitor data into a decision-ready analysis for product planning, positioning, pricing, listing strategy, and local market entry. It is optimized for spreadsheets and reports shaped like the user's power-bank, Bluetooth-speaker, and Indonesia market examples: competitors as columns, attributes as rows, ecommerce metrics mixed with technical specs, and market reports that connect category data to launch strategy.
+
+## Operating Principles
+
+- Keep competitors comparable. Normalize all products into the same field set before drawing conclusions.
+- Separate facts, inference, and recommendations. Every major claim needs a source, confidence level, or clear note that it is inferred.
+- Treat pricing, traffic, rankings, and review sentiment as volatile snapshots. Include collection date, marketplace, country, and source.
+- For 3C products, do not stop at generic SWOT. Explain how specs change customer value, cost position, compliance risk, listing conversion, and product roadmap choices.
+- Preserve local-market context. EU, US, China, Japan, and other markets can differ in certification, plug/charging standards, warranty/spare-parts obligations, and channel behavior.
+- Treat marketplaces as strategy inputs, not just sources. Shopee, TikTok Shop, Tokopedia, Amazon, JD/Tmall, and offline retail can reward different pricing, content, trust signals, and promotion rhythms.
+- Translate technical specs into user-perceived benefits. For example, explain DSP as "less distortion / clearer sound / deeper bass" instead of leaving it as a chip name.
+- Treat review intelligence as a core analytical pillar, equal to price, specifications, and sales. When a usable corpus exists, give it a standalone section with positive/negative word clouds, aspect sentiment, competitor comparison, original-language evidence, and decision implications.
+- For market-entry work, follow the evidence chain: market attractiveness -> platform/channel structure -> category/brand concentration -> competitor matrix -> review pain points -> own-product fit -> price feasibility -> localized claims -> launch plan.
+- For a complete market-entry deliverable, use a report narrative rather than a loose dashboard: cover -> contents -> market overview -> category/competitor analysis -> own-product differentiation -> market-entry plan -> closing decision.
+- Give every major table a scope note: country, channel, collection period, unit, source, and whether a value is observed, estimated, or recommended.
+- Do not manufacture category size, market share, monthly sales, review-rate, or budget-allocation precision. If evidence is missing, state the gap and convert the section into a validation plan.
+- Never label an estimator, rank, review count, site visitor, follower, or creator audience as actual sales or buyer demographics. Preserve source type and metric population.
+- Use one global methodology with country/platform adapters. Local sources may change, but definitions, provenance fields, confidence rules, and quality gates do not.
+
+## Quick Workflow
+
+1. **Intake**
+   - Identify category, target market, platform, target customer, and decision purpose.
+   - If files are provided, inspect them first. Do not ask for information already present.
+   - Ask only for missing critical context: own product concept, target price band, target market, or must-win competitors.
+
+2. **Normalize Evidence**
+   - For Excel/CSV matrices, use `scripts/inspect_3c_matrix.py` to extract products, metrics, and field coverage.
+   - Load `references/field-taxonomy.md` to map messy source labels into standard fields.
+   - Record source, marketplace, country, date, sample period, estimate method, and confidence for each data family.
+
+3. **Build The Market Lens**
+   - Capture country/region size, ecommerce penetration, category growth, platform share, online/offline split, and relevant compliance or service obligations.
+   - For marketplace-heavy markets, compare platform roles: search-driven conversion, content commerce, official mall trust, live selling, brand flagship, discount events, and review mechanics.
+   - Establish whether the market is enterable before recommending product moves: look for low concentration, white-label share, visible competitor pain points, platform growth, or underserved price/spec gaps.
+   - Mark whether the analysis is a product-definition report, listing report, launch-entry report, or quick competitor scan.
+
+4. **Build The 3C Competitor Matrix**
+   - Mandatory rows: product, brand, SKU/model, marketplace ID, market/country, price, sales/traction, ranking, core specs, differentiators, missing/uncertain fields.
+   - Category-specific rows: use the relevant field pack in `references/field-taxonomy.md`.
+   - Preserve original units, then add normalized units when useful, such as grams, mm, Wh, W, hours, IP rating, Bluetooth version.
+
+5. **Analyze**
+   - Segment products by price band, power/performance tier, form factor, use case, and brand position.
+   - Compare sales/ranking against specs and price to find what the market appears to reward.
+   - Identify feature clusters, table-stakes specs, meaningful differentiators, over-served features, and obvious gaps.
+   - Build review intelligence whenever review text or topic exports are available: corpus audit, positive and negative word clouds, aspect/sentiment matrix, competitor differences, returns risk, durability/safety concerns, purchase triggers, and product implications.
+   - For international work, compare domestic and overseas signals instead of assuming one market transfers directly.
+   - Define 2-4 selling-point pillars by joining four facts: user pain point, competitor weakness, own-product advantage, and channel-ready proof.
+   - Test target price feasibility against nearby anchors: direct same-price competitor, premium alternative, cheaper value competitor, and white-label floor.
+   - If entering a local market, include channel allocation, KOL/content approach, compliance checklist, launch pricing, and milestone plan.
+
+6. **Build Demand, Lifecycle And Marketing Evidence**
+   - Read `references/demand-lifecycle-marketing-method.md` whenever the request includes sales, price-band volume, lifecycle, reviews/word clouds, audience demographics, slogans, launch communications, or KOL/KOC.
+   - Keep actual sales, modeled estimates, and demand proxies in separate fields. Use low/base/high ranges for competitor estimates and show channel coverage.
+   - Classify lifecycle only from time-series evidence. If history is too short, show the missing window and do not force a stage.
+   - For complete reports with a usable review corpus, read `references/review-intelligence-standard.md`. Review content must occupy at least 20% of Chapter 2 analysis and must include a visual dual-polarity word cloud plus aspect frequency, sentiment, rating impact, sample scope, original-language evidence, and decision translation.
+   - If fewer than 20 usable reviews exist, do not fabricate a statistical cloud. Show a clearly labeled limited keyword signal and a collection plan instead.
+   - Treat official claims as intended positioning. Compare message order, repeated themes, proof strength, and caveats.
+   - Label demographics as buyers, category buyers, site visitors, brand followers, or creator audiences. Never merge these populations.
+   - Build launch and creator samples with explicit aliases, date windows, platforms, disclosure status, and deduplication rules.
+
+7. **Synthesize Outputs**
+   - Use `references/output-templates.md` for the final structure.
+   - For report-style webpages or export-ready reports, use `references/report-production-standard.md` and select the four-chapter report layout unless the user asks for a shorter memo.
+   - Default deliverables: executive summary, evidence/source map, market lens, competitor matrix, price/spec map, review corpus audit, positive/negative word clouds, aspect-sentiment and pain-point map, insights, product opportunities, battle cards, localized claim system, launch strategy, and data gaps.
+   - Include concrete product-planning implications: target price, must-have specs, avoid-list, claims to test, channel priorities, compliance needs, and recommended next evidence to collect.
+
+## Evidence Standards
+
+Use source grades:
+
+- **A**: Official product page, platform listing page, seller backend/export, certification database, first-party marketplace data.
+- **B**: Reputable third-party tools, established review/media sites, consistent cross-source ecommerce estimates.
+- **C**: Single scraped page, user review sample, forum/social comments, inferred estimates.
+- **D**: Unsourced claims, stale pages, copied marketplace content, AI-generated summaries without source links. Do not use D-grade evidence as a key conclusion.
+
+When sources conflict, prefer newer official/platform data for specs and price, but use review/community data for experienced quality issues.
+
+## When To Read References
+
+- Read `references/field-taxonomy.md` whenever building or normalizing a 3C product matrix.
+- Read `references/output-templates.md` whenever creating a report, spreadsheet plan, battle card, or recommendation memo.
+- Read `references/market-entry-method.md` whenever creating a market-entry report, country-specific launch strategy, localized selling-point system, or channel/KOL/compliance plan.
+- Read `references/report-production-standard.md` whenever creating a complete market-entry report, a report-style HTML page, a printable webpage, or a PDF-ready analysis.
+- Read `references/demand-lifecycle-marketing-method.md` whenever sales, price-band demand, lifecycle, reviews/word clouds, audience demographics, positioning/slogans, launch communication, or KOL/KOC evidence is requested.
+- Read `references/review-intelligence-standard.md` for every full report with review text/topic data, any request for review mining or word clouds, and any report where customer feedback should influence product, listing, service, or GTM decisions.
+
+## Script
+
+Run the inspector when the user provides a competitor spreadsheet:
+
+```bash
+python scripts/inspect_3c_matrix.py path/to/file.xlsx --out analysis.json
+```
+
+The script is intentionally conservative: it extracts matrix structure, standardizes common 3C field names, flags missing values, and suggests category-specific field packs. Use its output as evidence scaffolding, not as final analysis.

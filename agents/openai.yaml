@@ -1,0 +1,4 @@
+interface:
+  display_name: "3C Digital Competitor Analysis"
+  short_description: "Traceable 3C sales, lifecycle, deep review intelligence, word clouds, and GTM analysis."
+  default_prompt: "Use $3c-digital-competitor-analysis to create a source-traceable 3C competitor report covering comparable specs, demand, lifecycle, and deep customer-review intelligence. When review text is available, make reviews a major standalone section with positive and negative word clouds, aspect sentiment, competitor differences, original-language evidence, and product/listing/service implications without fabricating missing data."

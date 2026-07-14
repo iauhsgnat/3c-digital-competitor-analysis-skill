@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="日本市场 5000mAh 超薄磁吸充电宝竞品分析与市场进入报告。">
+  <title>日本市场 5000mAh 超薄磁吸充电宝竞品分析报告</title>
+  <style>
+    :root {
+      --ink: #172235;
+      --ink-soft: #526074;
+      --blue: #174fa4;
+      --blue-dark: #0c3474;
+      --blue-pale: #eef4ff;
+      --paper: #ffffff;
+      --page: #f2f5f8;
+      --line: #d9e0e8;
+      --green: #0e7450;
+      --green-pale: #e8f5ee;
+      --orange: #b45e00;
+      --orange-pale: #fff3df;
+      --red: #b42318;
+      --red-pale: #fff0ee;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    a:hover { color: var(--blue-dark); }
+    a:focus-visible { outline: 3px solid #8bb5ff; outline-offset: 3px; border-radius: 3px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 { line-height: 1.25; letter-spacing: 0; }
+    h1 { font-size: clamp(2.35rem, 5vw, 4.75rem); margin-bottom: 22px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); margin-bottom: 10px; }
+    h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    h4 { font-size: 1rem; margin-bottom: 6px; }
+    .skip-link { position: absolute; z-index: 100; top: 8px; left: -999px; padding: 10px 14px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .skip-link:focus { left: 10px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .report-shell { background: var(--paper); box-shadow: 0 8px 34px rgba(18, 35, 57, .08); }
+    .report-top { background: #0b1e3a; color: #e6eef9; font-size: .78rem; }
+    .report-top .wrap { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .report-top strong { color: #fff; }
+    .report-top .status { color: #bfe6d3; }
+    .report-top .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #39bd85; }
+    .cover { min-height: 720px; display: flex; align-items: stretch; border-bottom: 7px solid var(--blue); }
+    .cover-main { flex: 1; padding: clamp(52px, 8vw, 108px) clamp(28px, 7vw, 90px); display: flex; flex-direction: column; justify-content: space-between; }
+    .cover-side { width: min(32%, 330px); padding: 42px 30px; background: var(--blue-pale); border-left: 1px solid #ccdcf7; display: flex; flex-direction: column; justify-content: space-between; }
+    .cover-kicker { color: var(--blue); font-size: .82rem; font-weight: 750; margin-bottom: 18px; }
+    .cover h1 span { display: block; color: var(--blue); font-size: .38em; font-weight: 700; margin-bottom: 16px; }
+    .cover-subtitle { max-width: 650px; font-size: clamp(1.05rem, 2vw, 1.32rem); color: var(--ink-soft); }
+    .cover-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 760px; margin-top: 46px; }
+    .cover-meta div { padding-top: 12px; border-top: 1px solid var(--line); font-size: .86rem; }
+    .cover-meta span { display: block; color: var(--ink-soft); font-size: .74rem; margin-bottom: 3px; }
+    .side-label { color: var(--blue); font-weight: 750; font-size: .78rem; margin-bottom: 12px; }
+    .side-block { padding-bottom: 18px; border-bottom: 1px solid #c8d7ee; margin-bottom: 18px; }
+    .side-block:last-child { margin-bottom: 0; border-bottom: 0; }
+    .side-block b { display: block; font-size: 1.06rem; line-height: 1.35; margin-bottom: 5px; }
+    .side-block p { color: var(--ink-soft); font-size: .84rem; margin: 0; }
+    .print-date { color: var(--ink-soft); font-size: .8rem; }
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+    .nav .wrap { display: flex; gap: 18px; align-items: center; min-height: 48px; overflow-x: auto; white-space: nowrap; }
+    .nav a { color: var(--ink-soft); font-size: .82rem; text-decoration: none; }
+    .nav a:hover { color: var(--blue); }
+    .contents, .chapter, .closing, .sources { padding: 72px 0; }
+    .contents { background: #fbfcfe; }
+    .contents h2 { color: var(--blue); text-align: center; margin-bottom: 34px; }
+    .toc { max-width: 900px; margin: 0 auto; display: grid; gap: 0; }
+    .toc div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px dashed #cbd5e1; font-size: .95rem; }
+    .toc .chapter-name { font-weight: 750; color: var(--ink); }
+    .toc .section-name { padding-left: 16px; color: var(--ink-soft); }
+    .toc .num { color: var(--blue); font-variant-numeric: tabular-nums; }
+    .chapter { border-top: 1px solid var(--line); }
+    .chapter-band { background: var(--blue); color: #fff; padding: 16px 0; }
+    .chapter-band .wrap { display: flex; align-items: baseline; gap: 16px; }
+    .chapter-band span { font-size: .82rem; color: #cbdcf8; font-weight: 700; }
+    .chapter-band h2 { font-size: 1.2rem; margin: 0; }
+    .section { padding-top: 46px; }
+    .section:first-of-type { padding-top: 52px; }
+    .section-no { color: var(--blue); font-weight: 800; font-variant-numeric: tabular-nums; font-size: .82rem; margin-bottom: 6px; }
+    .section-intro { color: var(--ink-soft); max-width: 850px; margin-bottom: 20px; }
+    .source-note { border-left: 3px solid #8daee1; background: #f4f7fc; padding: 10px 13px; color: #526074; font-size: .78rem; margin: 14px 0 15px; }
+    .source-note strong { color: var(--blue-dark); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: .86rem; }
+    th, td { padding: 12px 12px; vertical-align: top; text-align: left; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+    th { background: #f2f5f9; color: #3e4d62; font-size: .77rem; font-weight: 750; }
+    td strong { color: var(--ink); }
+    .status-tag { display: inline-flex; align-items: center; min-height: 23px; padding: 2px 7px; border-radius: 999px; font-size: .72rem; font-weight: 750; white-space: nowrap; }
+    .observed { background: var(--green-pale); color: #0a6243; }
+    .estimated { background: var(--blue-pale); color: var(--blue); }
+    .recommended { background: var(--orange-pale); color: #975100; }
+    .validate { background: var(--red-pale); color: var(--red); }
+    .decision { margin: 20px 0 0; padding: 18px 20px; border-left: 4px solid var(--blue); background: #f6f9ff; }
+    .decision b { display: block; color: var(--blue-dark); margin-bottom: 4px; }
+    .decision p { margin-bottom: 0; }
+    .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 22px 0 0; border: 1px solid var(--line); }
+    .metric-row article { padding: 18px; border-right: 1px solid var(--line); }
+    .metric-row article:last-child { border-right: 0; }
+    .metric-row span { display: block; color: var(--ink-soft); font-size: .77rem; margin-bottom: 8px; }
+    .metric-row b { display: block; color: var(--blue-dark); font-size: 1.55rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .metric-row p { color: var(--ink-soft); font-size: .8rem; margin: 8px 0 0; }
+    .channel-grid, .pillars, .scenario-grid, .battle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .flat-card { padding: 18px; border: 1px solid var(--line); background: #fff; border-top: 3px solid var(--blue); }
+    .flat-card:nth-child(2) { border-top-color: var(--green); }
+    .flat-card:nth-child(3) { border-top-color: var(--orange); }
+    .flat-card p { color: var(--ink-soft); font-size: .88rem; margin-bottom: 0; }
+    .flat-card .minor { display: block; color: var(--ink-soft); font-size: .76rem; margin-bottom: 9px; }
+    .thickness-chart { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; padding: 20px; background: #f7f9fc; border: 1px solid var(--line); }
+    .bar-card { display: grid; grid-template-columns: 1fr 48px; gap: 12px; align-items: end; min-height: 178px; }
+    .bar-label { align-self: start; color: var(--ink-soft); font-size: .8rem; }
+    .bar-label strong { display: block; color: var(--ink); font-size: .9rem; }
+    .bar { width: 48px; min-height: 20px; align-self: end; background: var(--blue); position: relative; }
+    .bar.xiaomi { background: var(--orange); height: 74px; }
+    .bar.anker { background: var(--blue); height: 106px; }
+    .bar.ours { background: var(--green); height: 110px; }
+    .bar::after { content: attr(data-value); position: absolute; top: -26px; left: 50%; transform: translateX(-50%); color: var(--ink); font-size: .9rem; font-weight: 800; white-space: nowrap; }
+    .comparison-list { display: grid; gap: 12px; }
+    .comparison-list > div { display: grid; grid-template-columns: 175px 1fr 1fr; border: 1px solid var(--line); background: #fff; }
+    .comparison-list > div > * { padding: 13px; border-right: 1px solid var(--line); }
+    .comparison-list > div > *:last-child { border-right: 0; }
+    .comparison-list .key { background: #f5f7fa; font-weight: 750; }
+    .review-grid { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+    .review-summary { padding: 22px; border: 1px solid var(--line); background: #fff; }
+    .review-summary .score { display: block; font-size: 2.75rem; color: var(--blue); font-weight: 800; line-height: 1; margin: 14px 0 6px; font-variant-numeric: tabular-nums; }
+    .review-summary p { color: var(--ink-soft); font-size: .83rem; margin-bottom: 0; }
+    .quote { padding: 15px 17px; margin-bottom: 10px; border-left: 3px solid #91b1e0; background: #f8faff; font-size: .9rem; }
+    .quote:last-child { margin-bottom: 0; }
+    .quote b { display: block; color: var(--blue-dark); font-size: .78rem; margin-bottom: 4px; }
+    .own-product { border: 1px solid #b5d7c6; background: #f1faf5; padding: 20px; }
+    .own-product .specs { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0 0; }
+    .spec { padding: 7px 10px; background: #fff; border: 1px solid #cce4d7; color: #14583f; font-size: .84rem; font-weight: 750; }
+    .claim-table td:first-child { width: 21%; font-weight: 750; }
+    .claim-table .jp { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif; }
+    .plan-table td:first-child { font-weight: 750; white-space: nowrap; }
+    .risk-box { padding: 16px 18px; border: 1px solid #f0c8c2; background: var(--red-pale); color: #7a231c; }
+    .risk-box b { display: block; margin-bottom: 4px; }
+    .closing { border-top: 7px solid var(--blue); background: #f7f9fc; }
+    .closing-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+    .verdict { padding: 26px; background: #0f2f64; color: #fff; }
+    .verdict h2 { color: #fff; }
+    .verdict p { color: #d8e6ff; }
+    .verdict ul { margin: 0; padding-left: 20px; color: #e8f0ff; }
+    .verdict li + li { margin-top: 8px; }
+    .next-actions { padding: 24px; background: #fff; border: 1px solid var(--line); }
+    .next-actions ol { margin: 0; padding-left: 22px; }
+    .next-actions li + li { margin-top: 9px; }
+    .sources { border-top: 1px solid var(--line); background: #fff; }
+    .sources table { font-size: .82rem; }
+    .footer { background: #0b1e3a; color: #cbd8ed; padding: 26px 0; font-size: .78rem; }
+    .footer p { margin: 0; }
+    .footer strong { color: #fff; }
+
+    @media (max-width: 840px) {
+      .cover { display: block; min-height: 0; }
+      .cover-side { width: auto; border-left: 0; border-top: 1px solid #ccdcf7; }
+      .cover-meta, .metric-row, .channel-grid, .pillars, .scenario-grid, .battle-grid { grid-template-columns: 1fr; }
+      .cover-meta { margin-top: 30px; }
+      .metric-row article { border-right: 0; border-bottom: 1px solid var(--line); }
+      .metric-row article:last-child { border-bottom: 0; }
+      .review-grid, .closing-grid { grid-template-columns: 1fr; }
+      .comparison-list > div { grid-template-columns: 1fr; }
+      .comparison-list > div > * { border-right: 0; border-bottom: 1px solid var(--line); }
+      .comparison-list > div > *:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .wrap { width: min(100% - 28px, 1120px); }
+      .report-top .wrap { min-height: 58px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; }
+      .cover-main { padding: 54px 22px 42px; }
+      .cover-side { padding: 28px 22px; }
+      .contents, .chapter, .closing, .sources { padding: 48px 0; }
+      .chapter-band .wrap { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .chapter-band h2 { font-size: 1.08rem; }
+      .section { padding-top: 36px; }
+      .thickness-chart { grid-template-columns: 1fr; }
+      .bar-card { min-height: 120px; }
+      .table-wrap { border-left: 0; border-right: 0; margin-left: -14px; margin-right: -14px; }
+      th, td { min-width: 144px; }
+      .nav .wrap { gap: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    @media print {
+      @page { size: A4; margin: 14mm 13mm 16mm; }
+      body { background: #fff; font-size: 10pt; line-height: 1.5; }
+      .report-top, .nav, .skip-link { display: none; }
+      .report-shell { box-shadow: none; }
+      .cover { min-height: 245mm; break-after: page; }
+      .cover-main { padding: 30mm 20mm; }
+      .cover-side { padding: 18mm 10mm; }
+      .contents { break-after: page; }
+      .chapter { break-before: page; }
+      .chapter-band { margin: 0 -13mm; padding: 8mm 13mm; }
+      .section { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      table { font-size: 8pt; }
+      th, td { padding: 6px; min-width: 0; }
+      tr { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      .footer { background: #fff; color: #536273; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到报告正文</a>
+  <div class="report-shell">
+    <div class="report-top">
+      <div class="wrap"><span><strong>内部决策稿</strong> · 日本 5000mAh 超薄磁吸充电宝</span><span class="status">公开信息复核：2026-07-13</span></div>
+    </div>
+
+    <header class="cover" aria-label="报告封面">
+      <div class="cover-main">
+        <div>
+          <div class="cover-kicker">JAPAN MARKET · 5000mAh MAGNETIC POWER BANK</div>
+          <h1><span>日本市场</span>超薄磁吸充电宝<br>竞品分析报告</h1>
+          <p class="cover-subtitle">Anker Nano MagGo Slim · Xiaomi UltraThin Magnetic 5000 15W · TRKOY 5000mAh<br>含销量证据、生命周期、评论、人群、传播、产品卖点与日本市场进入策略</p>
+          <div class="cover-meta">
+            <div><span>报告日期</span><strong>2026 年 7 月 13 日</strong></div>
+            <div><span>报告版本</span><strong>v3.0 · 销量与营销证据版</strong></div>
+            <div><span>报告定位</span><strong>条件性进入决策稿</strong></div>
+          </div>
+        </div>
+        <p class="print-date">数据来源：日本官方品牌页、官方店铺/活动页、METI、WPC、公开媒体、品牌评价页及公开数据工具方法文档。<br>销量、人群与 KOL 占比因未获得同口径商业数据/平台导出而保持空缺，不以代理指标代替。</p>
+      </div>
+      <aside class="cover-side" aria-label="报告定位">
+        <div>
+          <div class="side-label">我方产品输入</div>
+          <div class="side-block"><b>99.3 × 71 × 8.9mm</b><p>5000mAh 超薄磁吸形态；重量待补。</p></div>
+          <div class="side-block"><b>Qi2.2 · 15W</b><p>作为产品输入；日本对外用语需等待 WPC 型号/证书确认。</p></div>
+          <div class="side-block"><b>USB-C · 22.5W</b><p>相对 Anker Nano 20W 有线输出的潜在优势。</p></div>
+          <div class="side-block"><b>新国标电芯</b><p>中文内部质量优势；日本对外以 PSE、温控、额定信息与保修表达。</p></div>
+        </div>
+        <div class="side-block"><div class="side-label">初步建议</div><b>常规价 ¥5,980</b><p>首发券后 ¥4,980–5,480；以 PSE、Qi 认证、重量、售后为前提。</p></div>
+      </aside>
+    </header>
+
+    <nav class="nav" aria-label="报告导航">
+      <div class="wrap">
+        <a href="#contents">目录</a><a href="#chapter-1">第一章 市场概览</a><a href="#chapter-2">第二章 品类分析</a><a href="#chapter-3">第三章 差异化</a><a href="#chapter-4">第四章 进入策略</a><a href="#closing">报告结论</a>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section id="contents" class="contents">
+        <div class="wrap">
+          <h2>目录</h2>
+          <div class="toc" aria-label="报告目录">
+            <div><span class="chapter-name">第一章 日本市场概览</span><span class="num">01</span></div>
+            <div><span class="section-name">1.1 日本电商与家电线上消费基础</span><span class="num">02</span></div>
+            <div><span class="section-name">1.2 上架渠道与信任机制</span><span class="num">03</span></div>
+            <div><span class="section-name">1.3 市场进入结论</span><span class="num">04</span></div>
+            <div><span class="chapter-name">第二章 5000mAh 磁吸充电宝品类分析</span><span class="num">05</span></div>
+            <div><span class="section-name">2.1 品类边界、品牌与对标样本</span><span class="num">06</span></div>
+            <div><span class="section-name">2.2 价格带与竞争机制</span><span class="num">07</span></div>
+            <div><span class="section-name">2.3 销量证据、价格带销量与数据计划</span><span class="num">08</span></div>
+            <div><span class="section-name">2.4 核心竞品详细对比</span><span class="num">09</span></div>
+            <div><span class="section-name">2.5 官网定位、slogan 与信息优先级</span><span class="num">10</span></div>
+            <div><span class="section-name">2.6 生命周期量价趋势</span><span class="num">11</span></div>
+            <div><span class="section-name">2.7 用户评价、评论云图与使用场景</span><span class="num">12</span></div>
+            <div><span class="chapter-name">第三章 产品卖点定义与差异化策略</span><span class="num">13</span></div>
+            <div><span class="section-name">3.1 我方产品参数总览</span><span class="num">14</span></div>
+            <div><span class="section-name">3.2 参数逐项对比与三大卖点</span><span class="num">15</span></div>
+            <div><span class="section-name">3.3 定价可行性与日文话术</span><span class="num">16</span></div>
+            <div><span class="chapter-name">第四章 日本市场进入策略</span><span class="num">17</span></div>
+            <div><span class="section-name">4.1 对 Anker / Xiaomi 的竞争策略</span><span class="num">18</span></div>
+            <div><span class="section-name">4.2 竞品上市传播与 KOL/KOC 观察</span><span class="num">19</span></div>
+            <div><span class="section-name">4.3 我方渠道、内容、合规与上市里程碑</span><span class="num">20</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chapter-1" class="chapter">
+        <div class="chapter-band"><div class="wrap"><span>第一章</span><h2>日本市场概览</h2></div></div>
+        <div class="wrap">
+          <section class="section">
+            <div class="section-no">1.1</div><h2>日本电商与家电线上消费基础</h2>
+            <p class="section-intro">移动电源的单独市场规模与份额未在本轮可靠公开资料中确认，因此本章只使用可验证的日本整体电商和家电线上消费基础，不把宽口径市场规模冒充为磁吸充电宝规模。</p>
+            <div class="source-note"><strong>数据范围：</strong>日本 BtoC EC，2024 年；来源为 METI 2025 年发布的年度电子商务市场调查。<span class="status-tag observed">已观察 A</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>指标</th><th>数据</th><th>对 5000mAh 磁吸产品的含义</th></tr></thead>
+              <tbody>
+                <tr><td>日本 BtoC EC 市场</td><td><strong>26.1 万亿日元</strong>，同比 +5.1%</td><td>线上不是补充渠道，而是新品建立信任、沉淀评价、反复促销的主战场。</td></tr>
+                <tr><td>生活家电/AV/PC/周边线上规模</td><td><strong>2.7443 万亿日元</strong></td><td>充电配件可依托成熟的电子产品线上购买心智，但也面对高标准的信息透明度。</td></tr>
+                <tr><td>该大类 EC 化率</td><td><strong>43.03%</strong></td><td>消费者习惯在网上对比参数、价格、评价与售后；“只靠低价”难以建立持续转化。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>关键洞察</b><p>日本适合线上切入，但“电商大盘”不是“磁吸充电宝机会”本身。产品切入必须靠明确的规格差、认证/售后和评价信号，而不是泛泛地说日本市场大。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">1.2</div><h2>上架渠道与信任机制</h2>
+            <p class="section-intro">两个核心品牌的公开销售路径显示：Amazon、Rakuten、官方自营与线下品牌触点并存。各渠道在启动期承担的角色不同，不能只按“平台名气”排序。</p>
+            <div class="source-note"><strong>数据范围：</strong>Xiaomi 日本上市渠道、Anker 日本品牌站购买场景。渠道优先级为分析建议，不是市场份额数据。<span class="status-tag recommended">建议</span></div>
+            <div class="channel-grid">
+              <article class="flat-card"><span class="minor">P0 · 搜索转化与评价</span><h3>Amazon Japan</h3><p>先承担核心 SKU 的搜索承接、广告测试、评价积累和问答沉淀。商品页要把 PSE、额定容量、兼容条件、温控和保修放在首屏与 A+ 内容中。</p></article>
+              <article class="flat-card"><span class="minor">P0.5 · 促销与品牌官方店</span><h3>Rakuten</h3><p>用官方店、积分/活动与礼赠场景承接价格敏感客户。小米的官方 Rakuten 店已经是该品类的实际促销锚点。</p></article>
+              <article class="flat-card"><span class="minor">P1 · 内容与线下可信度</span><h3>自营 / TikTok / 量贩</h3><p>自营页承载完整证据；内容渠道负责实测演示；量贩店适合在评价稳定后补足“看得见的品牌可信度”。</p></article>
+            </div>
+            <div class="decision"><b>渠道结论</b><p>首发不宜平均铺货。先用 Amazon Japan 验证“15W 体验 + 温控 + 售后”能否转化，再以 Rakuten 活动扩大销量；内容和线下应服务于信任，不应抢在合规与评价之前。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">1.3</div><h2>市场进入前置条件：PSE 不是备注，而是上架门槛</h2>
+            <div class="source-note"><strong>法规范围：</strong>日本 METI《电气用品安全法》移动电源 FAQ；适用于在日销售的移动电源。<span class="status-tag observed">已观察 A</span></div>
+            <div class="metric-row">
+              <article><span>销售要求</span><b>圆形 PSE</b><p>无 PSE 标识的受规制移动电源不得销售。</p></article>
+              <article><span>本体标识</span><b>4 项</b><p>PSE、届出制造/进口商名、额定电压、额定容量需在产品本体标注。</p></article>
+              <article><span>我方当前状态</span><b>待验证</b><p>新国标电芯不等于 PSE；需确认进口主体、标签与完整技术合规路径。</p></article>
+            </div>
+            <div class="decision"><b>市场进入结论</b><p><strong>条件性可进入。</strong>日本的线上基础与品牌化竞争为 5000mAh 薄型磁吸产品提供空间；但没有 PSE、WPC 证据、重量和本地保修，就不具备 ¥5,980 常规价的信任基础。</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="chapter-2" class="chapter">
+        <div class="chapter-band"><div class="wrap"><span>第二章</span><h2>5000mAh 磁吸充电宝品类分析</h2></div></div>
+        <div class="wrap">
+          <section class="section">
+            <div class="section-no">2.1</div><h2>品类边界、核心品牌与对标样本</h2>
+            <p class="section-intro">本报告聚焦“5000mAh、可背贴/磁吸、薄型、手机日常补电”的产品，不把 10000mAh+ 大容量、支架型或内置线型产品混入同一价格判断。核心对手为 Anker 与 Xiaomi；Belkin 用作本地品牌低功率价格参考；TRKOY 只保留为跨境低价观察。</p>
+            <div class="source-note"><strong>样本范围：</strong>日本官方产品页、官方店/公开媒体的本地销售信息；采集至 2026-07-13。<span class="status-tag observed">已观察</span></div>
+            <div class="battle-grid">
+              <article class="flat-card"><span class="minor">核心直接竞品 1</span><h3>Anker Nano MagGo Slim</h3><p>Qi2 15W、8.6mm、110g、USB-C 20W、¥6,990、18+6 个月保修。它卖的不是更高的纸面功率，而是“已被日本用户理解的可靠体验”。</p></article>
+              <article class="flat-card"><span class="minor">核心直接竞品 2</span><h3>Xiaomi UltraThin 5000 15W</h3><p>6mm、98g、22.5W 有线、强促销。官网明确 iPhone 磁吸无线最高 7.5W；非 iPhone 的无线功率口径存在早期媒体与官网差异，必须按最新 listing 复核。</p></article>
+              <article class="flat-card"><span class="minor">辅助价格参考</span><h3>Belkin / TRKOY</h3><p>Belkin 5K 提供 7.5W 无线/15W 有线和 2 年保修，是低功率品牌价位参照；TRKOY 暂未验证到日本本地 PSE、售后和完整 listing，不用于关键价格结论。</p></article>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">2.2</div><h2>价格带分布：促销价正在重塑“可接受价格”</h2>
+            <div class="source-note"><strong>价格口径：</strong>品牌官方页、官方店与日本公开媒体的价格快照；不是销量加权的价格带份额。<span class="status-tag observed">已观察</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>价格层</th><th>观察到的代表产品</th><th>消费者预期</th><th>我方定位判断</th></tr></thead>
+              <tbody>
+                <tr><td>¥4,500–4,999<br><span class="status-tag observed">观察价</span></td><td>Belkin 薄型磁吸 5K：¥4,590（公开报道）；Xiaomi 官方活动价可见 ¥4,980。</td><td>“基础磁吸补电 + 品牌信任”即可成交；对高价规格差异不耐心。</td><td>适合作为首发券后区间，不宜长期常规价。</td></tr>
+                <tr><td>¥5,000–5,980<br><span class="status-tag recommended">建议价</span></td><td>我方建议常规 ¥5,980；活动 ¥5,480。</td><td>需要在 3 秒内理解比低价产品多得到什么。</td><td>若 iPhone 15W、PSE、温控和保修可验证，这是最佳入局位。</td></tr>
+                <tr><td>¥6,000–6,990<br><span class="status-tag observed">观察价</span></td><td>Xiaomi 常规/活动前价曾见 ¥6,980 或 ¥7,980；Anker Nano ¥6,990。</td><td>更看重品牌、认证、售后与外观做工。</td><td>我方目前不宜正面同价；8.9mm 并不比 Anker 8.6mm 更薄。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>价格带结论</b><p>小米把 6mm/98g 的促销价压到 ¥4,980 后，“便宜的超薄”不再是可打的空档。¥5,980 的意义是用可验证的 iPhone 15W 与可靠性，把用户从“看厚度/看低价”拉回“看体验/看信任”。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">2.3</div><h2>销量证据与价格带销量：当前不可严谨给出产品销量</h2>
+            <div class="source-note"><strong>数据状态：</strong>截至 2026-07-13，本轮公开资料没有提供三个目标 SKU 在日本各平台同口径、同周期的成交件数；报告也未接入 Nint、Keepa/Jungle Scout 或卖家后台导出。因此不以评论数、排名或在售状态替代销量。<span class="status-tag validate">数据缺口</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>竞品</th><th>可验证的当前信号</th><th>销量 / 价格带销量状态</th><th>严谨补数路径</th></tr></thead>
+              <tbody>
+                <tr><td>Anker A1665</td><td>2025-07-24 日本首发；官方页当前显示 90 条评价、4.6 分、¥6,990；Amazon ASIN 为 B0F6LBT3ZX。</td><td><strong>不可得。</strong>评价量不是销量；没有同周期 Amazon/Rakuten/线下件数。</td><td>Nint 获取 Amazon/Rakuten/Yahoo 月度估算；或以 ASIN 的 Keepa BSR/价格历史 + 日本站 BSR 销量模型输出低/中/高区间。</td></tr>
+                <tr><td>Xiaomi UltraThin 5000 15W</td><td>2026-01-15 日本首发；初始市场想定价 ¥7,980；2 月新色及新生活活动价 ¥5,980，7 月官方促销可见 ¥4,980。</td><td><strong>不可得。</strong>可确认价格事件，不能据此反推销量。</td><td>Nint 统一拉取 Amazon/Rakuten/Yahoo SKU 月度估算；补 Amazon ASIN 后用 Keepa/BSR 模型交叉验证。</td></tr>
+                <tr><td>TRKOY W5</td><td>确认到跨境官网和产品描述；未确认日本本地官方 listing、PSE、首发日期或售后。</td><td><strong>不纳入。</strong>日本 SKU 身份未锁定，不能估算或汇总。</td><td>先确认日本 listing ID/卖家/变体与 PSE，再进入同一数据流程；若仍无本地在售证据，维持观察样本。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>需要回答的问题</th><th>全球通用方法</th><th>日本首选数据源</th><th>本报告状态</th></tr></thead>
+              <tbody>
+                <tr><td>核心竞品月销</td><td>实际后台/平台实售优先；否则低/中/高估算，并保留模型与运行日期。</td><td>Nint；Amazon Japan 可用 BSR 销量模型 + Keepa 历史。</td><td><span class="status-tag validate">待采购/导出</span></td></tr>
+                <tr><td>分价位段销量</td><td>用同一来源、同一月份、同一 SKU/变体规则汇总件数与销售额；不同模型不得直接相加。</td><td>Nint 的 Amazon/Rakuten/Yahoo 同口径商品数据。</td><td><span class="status-tag validate">不可计算</span></td></tr>
+                <tr><td>全国线上+线下销量</td><td>使用零售 sell-out panel，不把三个电商平台之和称为全国市场。</td><td>NIQ/GfK 科技耐用品零售监测。</td><td><span class="status-tag validate">需商业数据库</span></td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>GTM 结论</b><p>现在可以做价格锚点和产品对比，但不能回答“哪个价位卖得最多”或“Anker/Xiaomi 月销多少”。下一版只有在获得同口径 Nint 导出，或至少获得两个核心 ASIN 的历史 BSR 模型数据后，才应出现销量数字和价格带份额。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">2.4</div><h2>核心竞品详细对比</h2>
+            <div class="source-note"><strong>规格口径：</strong>我方数据为产品输入；Anker/Xiaomi/Belkin 为公开产品页或日本媒体；TRKOY 为跨境官网基础信息。所有“待验证”项不得用于对外比较。<span class="status-tag observed">混合证据</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>参数维度</th><th>我方产品</th><th>Anker Nano MagGo Slim</th><th>Xiaomi UltraThin 5000 15W</th><th>Belkin 薄型磁吸 5K</th><th>TRKOY W5</th></tr></thead>
+              <tbody>
+                <tr><td>日本可售/价格</td><td><span class="status-tag recommended">建议</span><br>¥5,980 常规；¥4,980–5,480 首发</td><td><span class="status-tag observed">A</span><br>¥6,990</td><td><span class="status-tag observed">A/B</span><br>初始 ¥7,980；后续官方活动可见 ¥6,980/¥4,980 等波动</td><td><span class="status-tag observed">B</span><br>¥4,590 公开报道价</td><td><span class="status-tag validate">待验证</span><br>未纳入日本价格锚点</td></tr>
+                <tr><td>尺寸 / 重量</td><td><strong>99.3×71×8.9mm</strong><br>重量待补</td><td><strong>102×71×8.6mm / 110g</strong></td><td><strong>98.5×71.5×6mm / 98g</strong></td><td>10.6mm（公开报道）<br>重量待核</td><td>日本本地规格待验证</td></tr>
+                <tr><td>无线磁吸</td><td><strong>Qi2.2 15W</strong><br>产品输入；WPC 型号待补</td><td><strong>Qi2 / 最大 15W</strong><br>官方列出适配 iPhone 与系统条件</td><td>官网：最高 15W；<br><strong>iPhone 最高 7.5W</strong><br>部分早期媒体口径与官网不一致</td><td><strong>最大 7.5W</strong></td><td>无线宣称存在；功率/认证待验证</td></tr>
+                <tr><td>USB-C 有线输出</td><td><strong>22.5W</strong></td><td><strong>20W</strong></td><td><strong>22.5W</strong></td><td><strong>15W</strong></td><td>待验证</td></tr>
+                <tr><td>安全/服务</td><td>新国标电芯<br><span class="status-tag validate">PSE/保修待补</span></td><td>ActiveShield 2.0<br>18+6 个月保修</td><td>双 NTC、保护机制<br>官方店页见 PSE 认证提示</td><td>55 项安全测试<br>2 年保修</td><td>日本 PSE/保修待验证</td></tr>
+              </tbody>
+            </table></div>
+            <div class="thickness-chart" aria-label="厚度对比示意图">
+              <div class="bar-card"><div class="bar-label"><strong>Xiaomi UltraThin</strong>极薄标杆，价格也有促销攻击性。</div><div class="bar xiaomi" data-value="6.0mm"></div></div>
+              <div class="bar-card"><div class="bar-label"><strong>Anker Nano</strong>与我方厚度接近，但本地信任优势明显。</div><div class="bar anker" data-value="8.6mm"></div></div>
+              <div class="bar-card"><div class="bar-label"><strong>我方</strong>属于薄型，但不具备“最薄”主张资格。</div><div class="bar ours" data-value="8.9mm"></div></div>
+            </div>
+            <div class="decision"><b>竞品结论</b><p>我方对 Anker 的可用规格进攻点是 22.5W 有线；对小米的潜在进攻点是可验证的 iPhone 15W 磁吸体验。两者都需要证书、测试条件与重量数据支持，否则只能成为内部想象，不能变成日本消费者的购买理由。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">2.5</div><h2>官网定位、slogan 与信息优先级</h2>
+            <div class="source-note"><strong>口径：</strong>逐页读取日本官网与官方新闻稿的首屏、章节顺序和重复信息。以下“slogan/hero copy”均为官方原文；它们代表品牌希望消费者先记住什么，不等同独立性能验证。<span class="status-tag observed">品牌自述 A</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>竞品</th><th>官方 hero copy / 定位</th><th>官网前置优先级</th><th>差异化主张</th><th>证据边界</th></tr></thead>
+              <tbody>
+                <tr><td>Anker Nano MagGo Slim</td><td class="jp"><strong>約8.6mmの薄型設計</strong><br>新闻稿标题：Anker 史上最薄</td><td>① 8.6mm 薄型/便携<br>② Qi2 15W 与约一次补电<br>③ 充电时仍舒适操作<br>④ Wireless PowerIQ / ActiveShield 温控<br>⑤ 20W 有线</td><td>把“薄”与 Anker 的 Qi2、温控和保修信任绑定；场景集中在通勤、通学、购物与小包收纳。</td><td>“Anker 史上最薄”有品牌范围和日期限定；不是行业最薄。官网当前重量 110g，与首发新闻稿 122g 存在版本差异，应以现售页为准。</td></tr>
+                <tr><td>Xiaomi UltraThin 5000 15W</td><td class="jp"><strong>超スリムで、パワフル。携帯性を極めた一台</strong></td><td>① 6mm/98g 极致便携<br>② 15W 无线与多种充电<br>③ 金属机身/高级质感<br>④ 高密度硅碳电池<br>⑤ 22.5W 有线、双设备、安全保护</td><td>以 6mm 结构与 98g 形成“极薄技术感”，同时用材质、色彩和高密度电芯强化精致产品形象。</td><td>官网脚注明确 iPhone 磁吸无线最高 7.5W；15W 不能泛化到 iPhone。部分数据为 Xiaomi Internal Lab。</td></tr>
+                <tr><td>TRKOY W5</td><td>跨境页以“5000mAh Slim Wireless Magnetic Power Bank / Travel Essential”等描述成交。</td><td>可见信息以 MagSafe 兼容、5000mAh、轻薄、USB-C 和旅行使用为主；缺少可复核的日本官网叙事层级。</td><td>更接近搜索关键词驱动的跨境 listing，不具备本轮可确认的品牌化日本定位。</td><td>不能把跨境商品标题当作日本官方 slogan；未观察到本地品牌站、新闻稿与官方社媒链路。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="comparison-list">
+              <div><div class="key">三者共性</div><div>都围绕“磁吸/无线、5000mAh、薄型、随身补电”建立基础价值；这已经是品类入场信息，不足以单独构成差异化。</div><div><strong>对我方：</strong>首屏必须同样快速交代薄度、容量、磁吸与兼容，不能只讲安全。</div></div>
+              <div><div class="key">Anker 独有重点</div><div>官网优先把薄型与 Qi2、温控和服务可信度连在一起。</div><div><strong>对我方：</strong>真正要攻的是可验证体验与价格差，而不是把 8.9mm 说成更薄。</div></div>
+              <div><div class="key">Xiaomi 独有重点</div><div>6mm/98g、高密度电芯、金属质感和颜色共同制造“极致工程 + 设计感”。</div><div><strong>对我方：</strong>不能复制极薄叙事；应突出 iPhone 条件下的可验证 15W、22.5W 有线和本地服务。</div></div>
+            </div>
+            <div class="table-wrap" style="margin-top:16px"><table>
+              <thead><tr><th>人群问题</th><th>本版能否回答</th><th>全球通用数据路径</th><th>必须使用的标签</th></tr></thead>
+              <tbody>
+                <tr><td>三款产品实际购买者的男女/年龄占比</td><td><strong>不能。</strong>公开商品页与新闻稿不披露订单级人口属性。</td><td>品牌 CRM/购后问卷、零售 panel 或电商平台授权的人群洞察；需按 SKU、国家和期间导出。</td><td>实际购买者</td></tr>
+                <tr><td>品牌官网访客男女/年龄</td><td>本版未购买 Similarweb 数据。</td><td>Similarweb competitive set，按日本、设备与月份导出；只能代表域名访客。</td><td>网站访客，不是购买者</td></tr>
+                <tr><td>品类潜在购买人群</td><td>本版未获得日本品类 panel。</td><td>GWI/YouGov 等按日本、移动电源/手机配件购买行为交叉年龄和性别。</td><td>品类购买者/意向人群</td></tr>
+                <tr><td>KOL/KOC 粉丝结构</td><td>未锁定完整创作者样本。</td><td>TikTok Creator Marketplace、Modash/HypeAuditor 或创作者后台截图；逐人保留模型、国家和期间。</td><td>创作者受众，不是产品购买者</td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>人群结论</b><p>可以获得“网站访客”“品类消费者”或“创作者受众”的男女和年龄结构，但这些不能替代 SKU 实际购买者。若业务必须回答购买者比例，应以购后问卷/订单用户研究或零售 panel 为准。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">2.6</div><h2>生命周期量价趋势：有价格事件，尚无完整销量序列</h2>
+            <div class="source-note"><strong>生命周期口径：</strong>需要至少周度价格、销量/销量估算、评论增速、库存和促销事件。当前只有上市时间与部分价格节点，因此阶段为谨慎判断，不能绘制“量价曲线”。<span class="status-tag estimated">低置信</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>产品</th><th>已观察事件</th><th>可做判断</th><th>不可做判断</th><th>补数要求</th></tr></thead>
+              <tbody>
+                <tr><td>Anker A1665</td><td>2025-07-24 首发 ¥6,990；2026-07 官网仍维持 ¥6,990，评价 90 条。</td><td>已完成首发并保持公开常规价；可标为“在售稳定期观察”。</td><td>没有月销量/BSR/促销/库存序列，不能确认增长、成熟或衰退。</td><td>2025-07 至今周度价格、BSR/估算销量、评价数和库存。</td></tr>
+                <tr><td>Xiaomi UltraThin</td><td>2026-01-15 首发 ¥7,980；2 月扩充新色并以 ¥5,980 做新生活活动；7 月官方活动价 ¥4,980。</td><td>仍处上市后 6 个月内，且持续通过新色和价格活动扩量，可标为“上市/增长验证期”。</td><td>降价可能是促销、渠道策略或需求压力，缺销量不能判定。</td><td>2026-01 起周度价格、各渠道估算销量、活动标记、评价与库存。</td></tr>
+                <tr><td>TRKOY W5</td><td>日本首发与在售身份未确认。</td><td><span class="status-tag validate">无法分类</span></td><td>所有日本生命周期结论。</td><td>先锁定本地 listing ID、首售日和连续在售记录。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>产品经理结论</b><p>生命周期不能用“上市多久”单独代替。建议固定每周一采集价格、优惠、BSR/估算销量、评价数、库存/Buy Box 和传播事件，连续 12 个月；有了同频序列后再区分自然增长、促销拉动和生命周期衰退。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">2.7</div><h2>用户评价、评论云图与使用场景：薄、轻是购买理由；热、慢、松是口碑风险</h2>
+            <div class="source-note"><strong>评论样本：</strong>Anker Japan 官方产品页，90 条评价，页面显示 4.6 分；品牌站评价不等同 Amazon Japan 全量评论。Xiaomi 与 TRKOY 暂未形成可比评论样本。<span class="status-tag estimated">有限样本</span></div>
+            <div class="review-grid">
+              <div class="review-summary"><span class="status-tag observed">Anker 官方样本</span><span class="score">4.6 / 5</span><strong>90 条评价</strong><p>五星与四星合计 93.3%。样本充分说明“薄型贴着手机使用”的价值，但不足以推导全日本品类差评率。</p></div>
+              <div>
+                <div class="quote"><b>购买触发词：薄い / 軽い / 持ちやすい</b>用户强调“贴着也不碍手”“一回补电刚好够用”。5000mAh 的主场景是通勤、短外出和电量焦虑的应急补电，而不是一次满充。</div>
+                <div class="quote"><b>口碑风险词：熱い</b>有用户反馈长时间充电发热。温控不能只写技术名词，应展示温升条件、自动降功率逻辑和安全保护证据。</div>
+                <div class="quote"><b>口碑风险词：磁力 / 充電スピード</b>评论出现“磁力略弱”“期待更快磁吸充电”。这正是 Qi 认证、磁力测试和 iPhone 实测曲线需要前置展示的原因。</div>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:16px"><table>
+              <thead><tr><th>评论主题</th><th>当前可见方向</th><th>可否计算占比</th><th>下一步语料要求</th></tr></thead>
+              <tbody>
+                <tr><td>薄 / 轻 / 好握持</td><td>正向购买触发</td><td>否。当前只有官网评价主题摘要，未保存逐条、去重后的完整语料。</td><td>三款同平台、同窗口评论；保留日期、星级、原文、变体与是否验证购买。</td></tr>
+                <tr><td>热</td><td>负向风险</td><td>否</td><td>单独编码充电方式、环境、手机/壳体和持续时间，避免把所有“热”视为故障。</td></tr>
+                <tr><td>磁力 / 速度</td><td>正负混合，直接影响体验预期</td><td>否</td><td>按磁力、对位、掉落、无线速度、有线速度分别编码。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="risk-box"><b>评论云图状态</b>本版不生成词云，因为 Anker 仅有有限官网样本，Xiaomi/TRKOY 没有同口径语料，且缺逐条评论文本。正式词云需至少标明每款样本数、平台、日期范围、语言、停用词和同义词合并规则，并以主题频次/情感表作为主要结论。</div>
+            <div class="scenario-grid" style="margin-top:16px">
+              <article class="flat-card"><span class="minor">场景 1 · 通勤与短外出</span><h3>贴着手机继续用</h3><p>关键不是额外堆容量，而是不挡镜头、不坠手、磁力稳定。8.9mm 可以说“薄型”，不能说“最薄”。</p></article>
+              <article class="flat-card"><span class="minor">场景 2 · 临时快速补电</span><h3>优先展示有线 22.5W</h3><p>无线体验受手机、壳体与温度影响更大。用 USB-C 的 22.5W 作为“紧急补电”的确定性价值。</p></article>
+              <article class="flat-card"><span class="minor">场景 3 · 可信赖的日常随身品</span><h3>安全与服务要可见</h3><p>日本用户面对的是带电产品。PSE、本体标识、温控、日文说明书和保修共同构成购买门槛。</p></article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="chapter-3" class="chapter">
+        <div class="chapter-band"><div class="wrap"><span>第三章</span><h2>产品卖点定义与差异化策略</h2></div></div>
+        <div class="wrap">
+          <section class="section">
+            <div class="section-no">3.1</div><h2>我方产品参数总览</h2>
+            <div class="own-product">
+              <h3>产品定位：不参与“极薄低价”竞赛，争取“可信赖的薄型高效补电”。</h3>
+              <p class="section-intro">现有输入证明我方具备与 Anker 和 Xiaomi 同台比较的基础，但上市价是否成立仍取决于重量、PSE、WPC、额定容量/Wh、温控测试和日本售后。</p>
+              <div class="specs"><span class="spec">5000mAh</span><span class="spec">99.3×71×8.9mm</span><span class="spec">Qi2.2 15W（待证书）</span><span class="spec">USB-C 22.5W</span><span class="spec">新国标电芯（内部优势）</span><span class="spec">PSE/重量/Wh 待补</span></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">3.2</div><h2>参数逐项对比：赢点、输点与缺口</h2>
+            <div class="comparison-list">
+              <div><div class="key">对 Anker</div><div><strong>可赢：</strong>22.5W 有线高于 20W；若 Qi2 15W 对 iPhone 可复现，则可以“更快有线 + 同级无线”切入。</div><div><strong>会输：</strong>厚 0.3mm，且 Anker 已有成熟本地保修与公开评价。价格必须比 ¥6,990 低，并提供同等清楚的信任材料。</div></div>
+              <div><div class="key">对 Xiaomi</div><div><strong>可赢：</strong>若证书与实测支持，对 iPhone 的 15W 磁吸无线是潜在硬优势；22.5W 有线也不落后。</div><div><strong>会输：</strong>小米 6mm/98g 是绝对便携标杆，并已出现 ¥4,980 促销。不能用“更薄/更轻”叙事，也不能无视价格压力。</div></div>
+              <div><div class="key">对 TRKOY</div><div><strong>可赢：</strong>可用 PSE、日文说明、保修、测试和稳定性建立信任差异。</div><div><strong>不能下结论：</strong>未核验其日本本地价格、PSE、评价与售后，所以不能据此定义我方常规价或安全对比话术。</div></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">3.3</div><h2>核心卖点定义：三大差异化支柱</h2>
+            <div class="source-note"><strong>卖点性质：</strong>以下是产品与营销建议，不是已获认证的对外宣称。每个支柱必须在上市前完成所列证明。<span class="status-tag recommended">建议</span></div>
+            <div class="pillars">
+              <article class="flat-card"><span class="minor">支柱一 · 体验性卖点</span><h3>磁吸无线 15W，必须可验证</h3><p><strong>用户痛点：</strong>期待更快、稳定的磁吸补电。<br><strong>对手缺口：</strong>小米官网明确 iPhone 最高 7.5W。<br><strong>证明：</strong>WPC 型号/证书、iPhone 实测条件与充电曲线。<br><strong>渠道：</strong>首图、对比视频、Amazon A+。</p></article>
+              <article class="flat-card"><span class="minor">支柱二 · 效率性卖点</span><h3>22.5W 有线，解决“现在就要电”</h3><p><strong>用户痛点：</strong>无线补电虽方便，但临时赶路时更在意速度。<br><strong>对手缺口：</strong>Anker Nano 有线 20W；Belkin 5K 15W。<br><strong>证明：</strong>与目标手机的有线充电曲线、适配协议和线材条件。<br><strong>渠道：</strong>详情页第二屏、通勤短视频。</p></article>
+              <article class="flat-card"><span class="minor">支柱三 · 信任性卖点</span><h3>让安全看得见，而不是讲概念</h3><p><strong>内部优势：</strong>新国标电芯支持质量控制叙事。<br><strong>日本对外表达：</strong>PSE、本体标识、温控、日文说明与保修。<br><strong>证明：</strong>标签样机、温升/降功率逻辑、客服和退换路径。<br><strong>渠道：</strong>包装、FAQ、商品页信任区。</p></article>
+            </div>
+            <div class="decision"><b>卖点排序</b><p>在证据齐备时，推荐“Qi2 15W 磁吸体验 → 22.5W 有线急充 → PSE 与温控安心”的顺序。不要把“新国标电芯”直接翻译成日本消费者的认证承诺；它应支撑后台质量叙事，而不是替代 PSE。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">3.4</div><h2>¥5,980 定价可行性与日文话术体系</h2>
+            <div class="source-note"><strong>定价性质：</strong>内部建议，非市场成交数据；以 Anker ¥6,990、小米 ¥4,980 促销快照与 ¥6,980–7,980 常规/历史价为锚。<span class="status-tag recommended">建议</span></div>
+            <div class="table-wrap"><table class="claim-table">
+              <thead><tr><th>层级</th><th>中文策略</th><th>日文方向</th><th>适用渠道 / 前置条件</th></tr></thead>
+              <tbody>
+                <tr><td>常规定价</td><td><strong>¥5,980。</strong>低于 Anker 高信任锚点，但高于小米促销价；必须让用户看懂 15W iPhone 体验与服务价值。</td><td class="jp">薄さと安心を両立した、毎日のためのマグネット式モバイルバッテリー。</td><td>Amazon/Rakuten 常规页；PSE、重量、12 个月+保修需完整。</td></tr>
+                <tr><td>首发价</td><td><strong>¥4,980–5,480。</strong>以券后或限时活动争取第一批可信评价，避免直接永久降价。</td><td class="jp">発売記念価格。毎日使う薄型充電を、今だけお得に。</td><td>首发活动；必须明确“限时”并建立评价回收机制。</td></tr>
+                <tr><td>核心对标</td><td>不要说“最薄”，而是说“约 8.9mm 薄型，贴着手机也好拿”。</td><td class="jp">薄さ約8.9mm。スマホに付けたままでも、持ちやすい。</td><td>首图/场景图；需做机型与镜头遮挡适配验证。</td></tr>
+                <tr><td>功率主张</td><td>仅在 WPC 可查和 iPhone 实测后使用“Qi2 认证 15W”。否则降级成准确的磁吸无线输出表述。</td><td class="jp">Qi2認証済みモデルで、最大15Wのマグネット式ワイヤレス充電。</td><td>商品页/A+；需列适配机型、壳体条件与测试条件。</td></tr>
+                <tr><td>安全主张</td><td>不要把中国标准等同日本认证；让 PSE、进口商标识、温控和保修成为显性内容。</td><td class="jp">PSE適合。温度を見守りながら、毎日の充電をもっと安心に。</td><td>包装/FAQ；PSE 取得及本体标识完成后使用。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="risk-box"><b>定价失败条件</b>重量显著高于 110g、PSE/WPC 未完成、无日文保修、或 iPhone 无法验证 15W 时，¥5,980 的“价值差”不成立，应暂停或下调上市定价，而不是用更夸张的文案补救。</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="chapter-4" class="chapter">
+        <div class="chapter-band"><div class="wrap"><span>第四章</span><h2>日本市场进入策略</h2></div></div>
+        <div class="wrap">
+          <section class="section">
+            <div class="section-no">4.1</div><h2>对 Anker / Xiaomi 的竞争策略：不卷极薄，也不卷白牌</h2>
+            <p class="section-intro">我方不应该复制小米的“6mm + 促销价”打法，也不应该与未验证的跨境白牌争最低价。成立的竞争楔子是：在更接近 Anker 的薄型手感里，给出可验证的 15W 磁吸体验、22.5W 有线补电和本地化信任材料。</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>竞争对象</th><th>它的强项</th><th>我方策略</th><th>禁止动作</th></tr></thead>
+              <tbody>
+                <tr><td>Anker</td><td>Qi2、品牌、温控、保修、可见评价。</td><td>以 ¥5,980 形成明确价差；用 22.5W 有线与可证 15W 磁吸对比，不否认其信任优势。</td><td>不说比 Anker 更薄；不在没有相同售后证据时做“更安全”主张。</td></tr>
+                <tr><td>Xiaomi</td><td>6mm/98g、22.5W 有线、强促销和官方多渠道。</td><td>把重点放到 iPhone 的实测磁吸体验与服务，而非规格堆叠；活动价只在首发期应对。</td><td>不说“行业最薄”；不把小米的最高 15W 泛化为 iPhone 15W 来制造虚假对比。</td></tr>
+                <tr><td>跨境低价样本</td><td>低价、描述复杂、参数看起来多。</td><td>将 PSE、完整额定信息、日语客服、保修与真实测试做成“可看见的信任墙”。</td><td>不以其未验证的价格、功率或安全表现反推我方定价。</td></tr>
+              </tbody>
+            </table></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">4.2</div><h2>竞品官方传播节奏：可确认首发与促销动作，未观察到完整预热链路</h2>
+            <div class="source-note"><strong>样本范围：</strong>日本官方产品页、Anker 官方新闻稿、Xiaomi 日本上市报道/官方活动信息与可索引公开页面；窗口以本地首售为中心。由于未完成各社交平台账号逐帖导出和广告资料库抓取，“未观察到”不等于“没有发布”。<span class="status-tag estimated">不完整公开样本</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>相对阶段</th><th>Anker A1665</th><th>Xiaomi UltraThin</th><th>TRKOY W5</th><th>传播含义</th></tr></thead>
+              <tbody>
+                <tr><td>预热 T-30 至 T-1</td><td>本轮未找到可核验的日本预热帖序列；新闻稿注明“Anker 史上最薄”判断截至 2025-07-17。</td><td>本轮未找到可核验的逐帖预热序列。</td><td>没有日本官方账号/首发日证据。</td><td>当前不能比较三家预热帖量或卖点占比；需用官方账号 post ID 重新建库。</td></tr>
+                <tr><td>首发 T0</td><td><strong>2025-07-24。</strong>官方新闻稿与官网、Anker Store、Amazon、Rakuten、部分量贩同步承接；核心内容依次为 8.6mm、磁吸无缆操作、Qi2 15W、Wireless PowerIQ/温控；四色中三色顺次上市。</td><td><strong>2026-01-15。</strong>Xiaomi Store、官网、Amazon、Rakuten、TikTok Shop 同步销售；市场想定价 ¥7,980，并在 1 月 28 日前以 10cm USB-C 线作为首发赠品。</td><td>日本 T0 不可确认。</td><td>Anker 用“最薄 + 可信充电”建立新闻点；Xiaomi 用“6mm 极薄 + 多渠道 + 赠品”完成快速首销承接。</td></tr>
+                <tr><td>持续/焕新 T+30 以后</td><td>官网扩展至 6 色，并延续 ¥6,990 与保修/评价资产；本轮未形成官方社媒内容频次样本。</td><td>2026-02-24 发布橙色、3 月 2 日发布黑色；新生活活动将黑/银降至 ¥5,980，后续 7 月官方活动可见 ¥4,980。</td><td>不可确认。</td><td>Xiaomi 的可见动作更偏“颜色焕新 + 阶段性价格活动”；Anker 更偏常规价与产品信任资产沉淀。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>传播观察</b><p>当前证据足以比较两家的首发主轴，但不足以计算预热、首销和持续期的帖子数/卖点占比。要补齐，应按 T-30 至 T+60 抓取品牌官方 X、Instagram、TikTok、YouTube、新闻稿、广告资料库与店铺活动页，保留 post ID、时间、物料格式、卖点编码和 CTA。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">4.3</div><h2>竞品 KOL/KOC 内容：当前样本不足，不输出虚假占比</h2>
+            <div class="source-note"><strong>样本状态：</strong>公开搜索可确认存在 Anker 的长期体验/评测内容，但本轮没有完成日本 YouTube、TikTok、Instagram、博客与电商联盟内容的全量或固定 Top-N 抽样；Xiaomi 产品上市仅约 6 个月，TRKOY 日本身份未锁定。<span class="status-tag validate">待系统采集</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>需要的输出</th><th>当前结果</th><th>统一采样规则</th><th>编码维度</th></tr></thead>
+              <tbody>
+                <tr><td>找了哪些类型的 KOL/KOC</td><td>只能确认 Anker 已出现数码评测/长期体验文章；不足以代表完整投放名单，也不能据正面内容判断为付费合作。</td><td>日本语关键词 + 型号/ASIN/别名；YouTube、TikTok、Instagram、博客各取固定窗口全部命中或前 N 条；去重跨平台转载。</td><td>充电测试、Apple/手机生态、综合数码、通勤/EDC、旅行、生活方式、优惠导购、媒体/零售、普通用户。</td></tr>
+                <tr><td>各类型内容占比</td><td><strong>不计算。</strong>当前没有定义后的去重样本 n。</td><td>同时输出帖子数占比与播放/互动占比；按平台分层后再汇总，显示 n 和缺失内容。</td><td>薄轻、速度实测、热/安全、磁力/适配、容量、材质/颜色、价格、横评、开箱、长期使用、售后。</td></tr>
+                <tr><td>是否为品牌合作</td><td>多数未知。</td><td>只依据广告/PR/提供品/联盟链接等披露，或品牌公开合作名单；无披露统一记为“未知”。</td><td>赞助、联盟、赠品、自然评测、媒体/零售、未知。</td></tr>
+                <tr><td>创作者粉丝男女/年龄</td><td>未获取。</td><td>Creator Marketplace、Modash/HypeAuditor 或创作者后台；逐人记录国家、期间与估算方法。</td><td>创作者受众，不能称产品买家。</td></tr>
+              </tbody>
+            </table></div>
+            <div class="decision"><b>下一轮可交付</b><p>获得平台/API或商业工具权限后，可形成“创作者类型 × 内容方向 × 披露状态 × 帖子占比 × 曝光占比”的可追溯矩阵。未取得权限时，报告只能提供确定的发现样本和数据缺口，不能给出百分比。</p></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">4.4</div><h2>我方渠道与内容启动计划</h2>
+            <div class="source-note"><strong>计划性质：</strong>以下为首发资源分配建议，不是日本市场的实际平台份额或渠道销量。应在首发 6 周后按转化、退货、评价和广告效率调整。<span class="status-tag recommended">建议</span></div>
+            <div class="table-wrap"><table class="plan-table">
+              <thead><tr><th>阶段</th><th>渠道 / 资源原则</th><th>关键动作</th><th>验证目标</th></tr></thead>
+              <tbody>
+                <tr><td>预热期<br>T-12 至 T-8 周</td><td>合规、样机、内容优先；不提前大规模投放。</td><td>PSE 路径确认、WPC 查询/测试、重量/Wh/温升/磁力测试；完成日文说明、FAQ、包装标识。</td><td>能否合法上架；所有卖点是否可被证据支撑。</td></tr>
+                <tr><td>冷启动<br>T-8 至 T0</td><td>Amazon Japan P0；Rakuten 官方店同步准备。</td><td>建立商品页、对比图、温控解释、兼容条件；首发券后价 ¥4,980–5,480；收集首批真实评价。</td><td>详情页转化、退货原因、发热/磁力/速度相关反馈。</td></tr>
+                <tr><td>增长期<br>M1–M3</td><td>搜索广告 + 场景内容并行；Rakuten 活动扩量。</td><td>科技/通勤类创作者做“无线/有线补电实测”；用 FAQ 回应壳体、温度、适配机型问题。</td><td>评价结构稳定，证明 ¥5,980 常规价是否可守住。</td></tr>
+                <tr><td>稳定期<br>M4–M6</td><td>视评价和复购决定是否进入线下量贩或扩大内容渠道。</td><td>基于真实差评修订包装和详情页；保留价格纪律，避免长期只靠券后价。</td><td>品牌信任是否替代单纯促销成为转化来源。</td></tr>
+              </tbody>
+            </table></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">4.5</div><h2>我方内容/KOL 验证矩阵</h2>
+            <div class="source-note"><strong>计划性质：</strong>数量与费用尚未由品牌预算确定，以下是内容层级和验证方向，不作为固定采购量。<span class="status-tag recommended">建议</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>层级</th><th>适合人群</th><th>内容方向</th><th>要验证的购买理由</th></tr></thead>
+              <tbody>
+                <tr><td>科技评测</td><td>充电、iPhone、数码配件创作者</td><td>同一手机、同一壳体、同一温度条件下，对比有线/磁吸的实际表现。</td><td>“15W 是真实体验还是仅纸面协议？”</td></tr>
+                <tr><td>通勤/生活方式</td><td>通勤、短途旅行、日常收纳内容</td><td>展示 8.9mm 贴着手机的握持、口袋收纳、镜头避让与小包携带。</td><td>“薄型而不碍手”的场景价值。</td></tr>
+                <tr><td>首批真实用户</td><td>Amazon/Rakuten 早期购买者</td><td>重点收集热、磁力、适配壳体、速度、容量体感和售后反馈。</td><td>用真实问题修正详情页和产品，而不是用脚本好评掩盖问题。</td></tr>
+              </tbody>
+            </table></div>
+          </section>
+
+          <section class="section">
+            <div class="section-no">4.6</div><h2>合规、服务与 listing 信任清单</h2>
+            <div class="source-note"><strong>法规依据：</strong>METI 移动电源 FAQ 与 PSE 标识要求；具体产品分类、测试路径与标签方案应由日本进口主体和合规机构最终确认。<span class="status-tag observed">A 级</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>项目</th><th>日本市场要求 / 风险</th><th>我方上市动作</th><th>时点</th></tr></thead>
+              <tbody>
+                <tr><td>圆形 PSE 与本体标识</td><td>移动电源需 PSE；本体需有 PSE、届出制造/进口商名、额定电压、额定容量。</td><td>确定日本进口主体，完成技术合规确认与样机标签审核；不把“新国标”替代为 PSE。</td><td>量产前锁定</td></tr>
+                <tr><td>Qi / WPC 认证</td><td>WPC 建议通过认证产品数据库验证；Qi2 25W 已出现，名称与 logo 使用需准确。</td><td>取得型号/证书编号；明确是 Qi2、Qi2 Ready 或其他合规表述，以及目标机型和最大功率。</td><td>商品页制作前</td></tr>
+                <tr><td>热管理与兼容条件</td><td>用户实际感知的是“热、慢、磁力、壳体影响”，不是芯片或协议名称。</td><td>沉淀温升、降功率、异物检测、适配壳厚度与机型条件，写入 FAQ 和说明书。</td><td>样机验证期</td></tr>
+                <tr><td>日文售后</td><td>没有本地保修与退换路径，会削弱对 Anker/Belkin 的竞争力。</td><td>至少 12 个月保修、日语客服、Amazon/Rakuten 可见的退换说明与召回机制。</td><td>上架前</td></tr>
+              </tbody>
+            </table></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="closing" class="closing">
+        <div class="wrap closing-grid">
+          <div class="verdict">
+            <div class="section-no" style="color:#bcd4fb">报告结论</div>
+            <h2>条件性进入</h2>
+            <p>不做“最薄”，不做无证据的低价比较。以“可验证的磁吸 15W + 22.5W 有线 + 日本合规与售后”进入 ¥5,980 常规价位。</p>
+            <ul>
+              <li>直接对标 Anker 的信任壁垒，以更低常规价和更高有线输出切入。</li>
+              <li>不正面复制 Xiaomi 的 6mm/98g 低价叙事；将 iPhone 实测速度与服务做成差异。</li>
+              <li>TRKOY 仅作跨境低价观察，不作为日本市场定价或安全对比依据。</li>
+            </ul>
+          </div>
+          <div class="next-actions">
+            <div class="section-no">进入前的 8 个必做动作</div>
+            <ol>
+              <li>补齐重量、额定容量、Wh、输入协议、双设备输出和实测充电曲线。</li>
+              <li>完成日本 PSE、进口商与本体标签方案，并建立保修/退换路径。</li>
+              <li>在 WPC 数据库确认型号和认证状态，再决定能否使用 Qi2/Qi2.2 文案与 logo。</li>
+              <li>用温升、磁力和壳体适配测试，提前预防“热、慢、松”的核心差评。</li>
+              <li>采购 Nint 同口径月度 SKU 数据，或至少导出两个核心 ASIN 的 Keepa/BSR 模型数据，补齐销量区间与价格带销量。</li>
+              <li>从上市日起建立周度价格、销量/需求、评价、库存、促销和传播事件表，连续观察 12 个月。</li>
+              <li>按固定平台/时间窗完成官方传播与 KOL/KOC 去重样本，随后再计算内容方向占比和创作者类型占比。</li>
+              <li>以 Amazon Japan 首发转化、退货和真实评论验证 ¥5,980，再放大 Rakuten、内容与线下。</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources">
+        <div class="wrap">
+          <div class="section-no">证据与来源图谱</div><h2>来源、周期与置信度</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>等级</th><th>数据家族</th><th>来源 / 周期</th><th>用于本报告</th></tr></thead>
+            <tbody>
+              <tr><td><span class="status-tag observed">A</span></td><td>日本电商基础</td><td><a href="https://www.meti.go.jp/press/2025/08/20250826005/20250826005.html" target="_blank" rel="noreferrer">METI 令和 6 年度电子商务市场调查</a>，2024 年数据 / 2025-08 发布。</td><td>第一章的 BtoC EC、家电/AV/PC/周边线上规模与 EC 化率。</td></tr>
+              <tr><td><span class="status-tag observed">A</span></td><td>Anker 产品、价格、评价与首发</td><td><a href="https://www.ankerjapan.com/products/a1665" target="_blank" rel="noreferrer">Anker Japan A1665 官方页</a>；<a href="https://prtimes.jp/main/html/rd/p/000000583.000016775.html" target="_blank" rel="noreferrer">Anker Japan 官方新闻稿</a>，2026-07-13 复核。</td><td>规格、现价、保修、评价、官方信息顺序、2025-07-24 首发渠道/卖点和分批颜色。</td></tr>
+              <tr><td><span class="status-tag observed">A</span></td><td>Xiaomi 规格、兼容与定位</td><td><a href="https://www.mi.com/jp/product/xiaomi-ultrathin-magnetic-power-bank-5000-15w/" target="_blank" rel="noreferrer">Xiaomi 日本官方产品页</a>，2026-07-13 复核。</td><td>6mm、98g、18.58Wh、22.5W、iPhone 最高 7.5W、hero copy、页面信息优先级和安全脚注。</td></tr>
+              <tr><td><span class="status-tag estimated">B</span></td><td>Xiaomi 本地上市/价格事件</td><td><a href="https://www.itmedia.co.jp/mobile/articles/2601/16/news080.html" target="_blank" rel="noreferrer">ITmedia 日本上市报道</a>；<a href="https://k-tai.watch.impress.co.jp/docs/news/2087760.html" target="_blank" rel="noreferrer">新色/新生活活动报道</a>；<a href="https://store.shopping.yahoo.co.jp/xiaomijapanofficial/748390.html" target="_blank" rel="noreferrer">Xiaomi 官方 Yahoo! 店</a>。</td><td>2026-01-15 首发、多渠道、首发赠品、新色时间和促销价格节点；不能据此推算销量。</td></tr>
+              <tr><td><span class="status-tag estimated">B/C</span></td><td>销量与生命周期方法</td><td><a href="https://www.nint.jp/ec/" target="_blank" rel="noreferrer">Nint EC 数据</a>；<a href="https://www.junglescout.com/estimator/" target="_blank" rel="noreferrer">Jungle Scout Sales Estimator</a>；<a href="https://keepaapi.readthedocs.io/en/latest/product_history.html" target="_blank" rel="noreferrer">Keepa 历史数据文档</a>；<a href="https://nielseniq.com/global/en/products/gfk-boutique/" target="_blank" rel="noreferrer">NIQ/GfK</a>。</td><td>定义下一轮日本多平台估算、Amazon BSR 量价历史和全国零售 sell-out 路径；本版未获得实际导出，未生成销量数字。</td></tr>
+              <tr><td><span class="status-tag estimated">B/C</span></td><td>人群与创作者方法</td><td><a href="https://support.similarweb.com/hc/en-us/articles/115005835169-Website-Demographics" target="_blank" rel="noreferrer">Similarweb demographics</a>；<a href="https://www.gwi.com/data" target="_blank" rel="noreferrer">GWI consumer data</a>；<a href="https://help.modash.io/en/articles/13715083-understanding-audience-demographics-and-insights" target="_blank" rel="noreferrer">Modash audience methodology</a>。</td><td>严格区分网站访客、品类消费者、创作者受众与实际购买者；本版没有授权数据，所以不输出比例。</td></tr>
+              <tr><td><span class="status-tag observed">A</span></td><td>评论分析方法</td><td><a href="https://developer-docs.amazon.com/sp-api/docs/customer-feedback-api-v2024-06-01-use-case-guide" target="_blank" rel="noreferrer">Amazon Customer Feedback API</a>。</td><td>说明日本站可在授权条件下获取 ASIN/类目评论主题和月度趋势；不把自有品牌权限当成公开竞品全量数据。</td></tr>
+              <tr><td><span class="status-tag observed">A</span></td><td>日本 PSE</td><td><a href="https://www.meti.go.jp/policy/consumer/seian/denan/mlb_faq.html" target="_blank" rel="noreferrer">METI 移动电源 FAQ</a>，2026-07-13 复核。</td><td>圆形 PSE、本体标识、进口/制造主体与合规要求。</td></tr>
+              <tr><td><span class="status-tag observed">A</span></td><td>Qi 认证边界</td><td><a href="https://www.wirelesspowerconsortium.com/" target="_blank" rel="noreferrer">Wireless Power Consortium</a>，2026-07-13 复核。</td><td>Qi2 25W 与认证产品数据库；我方 Qi2.2 外宣的证据要求。</td></tr>
+              <tr><td><span class="status-tag observed">A/B</span></td><td>Belkin 参考样本</td><td><a href="https://www.belkin.com/jp/p/%E8%96%84%E5%9E%8B%E3%83%9E%E3%82%B0%E3%83%8D%E3%83%83%E3%83%88%E5%BC%8F%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC5k/BPD010fqSA.html" target="_blank" rel="noreferrer">Belkin JP 产品页</a>；<a href="https://k-tai.watch.impress.co.jp/docs/news/2080722.html" target="_blank" rel="noreferrer">公开上市报道</a>。</td><td>7.5W 无线、15W 有线、2 年保修与 ¥4,590 品牌价参考。</td></tr>
+              <tr><td><span class="status-tag validate">C</span></td><td>TRKOY 观察</td><td><a href="https://www.trkoy.net/index.html" target="_blank" rel="noreferrer">TRKOY 官网</a>；未找到可核验的日本本地 PSE、保修与完整 listing。</td><td>仅作为跨境低价/信息不透明的风险观察，不进入关键价格、合规或性能结论。</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="wrap"><p><strong>使用边界：</strong>本网页为内部竞品分析与市场进入决策材料。产品规格、价格、认证、兼容性、温控、进口与服务条款均须在实际上市前以最新日本法规、测试报告、平台规则和正式 listing 再次复核。</p></div></footer>
+  </div>
+</body>
+</html>
