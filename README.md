@@ -1,6 +1,7 @@
 # 3C Digital Competitor Analysis Skill 说明书
 
-这是一个面向 3C 数码 / 消费电子产品竞品分析 的 Skill。从真实的 3C 电商竞品表中蒸馏出来的工作流：把产品参数、价格、平台销量、排名、SKU 策略、主图/卖点、评论风险和市场差异放在同一张可比较的证据网里。
+这是一个面向 **3C 数码 / 消费电子产品竞品分析** 的 Codex Skill。它不是泛泛的「竞品分析模板」，而是从真实 3C 电商竞品表和市场进入报告中蒸馏出来的工作流：把产品参数、价格、平台销量、排名、SKU 策略、主图/卖点、评论风险、平台渠道、合规要求和市场差异放在同一张可比较的证据网里。
+
 适用场景包括：充电宝、蓝牙音箱、耳机、充电器、数据线、扩展坞、手机配件、小型智能硬件等产品的国内外竞品分析，尤其适合 Amazon EU/US、中国电商、Shopee、TikTok Shop、Tokopedia、跨境选品、产品定义、价格带定位、Listing 卖点规划和本地市场进入策略。
 
 ## 这个 Skill 解决什么问题
@@ -18,7 +19,7 @@
 - 进入一个市场前，KOL、合规、本地售后和上市节奏应该怎么排？
 - 哪些字段缺失会影响判断，下一步应该补什么证据？
 
-这个 skill 的目标是让 AI Agent 在分析 3C 数码产品时，自动采用「电商指标 + 技术参数 + 用户价值 + 市场证据」的联合框架，不简单套用 SaaS 或互联网产品的竞品分析话术。
+这个 skill 的目标是让 Codex 在分析 3C 数码产品时，自动采用「电商指标 + 技术参数 + 用户价值 + 市场证据」的联合框架，而不是套用 SaaS 或互联网产品的竞品分析话术。
 
 ## 蒸馏来源
 
@@ -54,6 +55,50 @@
 
 本仓库不复制这些项目的实现代码；只吸收它们的分析方法，并结合真实 3C 表格样例重新组织成一个独立 skill。
 
+## 电商搜索与销量工具来源
+
+为了让竞品分析从“提出采集方案”进一步升级为“能够按平台选择数据工具”，本 Skill 新增了电商搜索与销量工具路由。外部工具只作为数据采集适配器，不能替代本 Skill 的 3C 字段体系、证据等级、销量口径、生命周期判断和报告结构。
+
+其中，LinkFox 相关数据查询能力来自官方 [LinkfoxSkill CLI 安装指引](https://skill.linkfox.com/cli/install.md)。官方流程为：
+
+```bash
+npm install -g linkfoxskill
+linkfoxskill --version
+linkfoxskill agentlist
+linkfoxskill init --agents <支持的 Agent 枚举>
+```
+
+初始化前必须通过 `linkfoxskill agentlist` 确认当前支持的 Agent 枚举；不能假设 `codex` 一定已被官方 CLI 支持。若没有对应枚举，可以使用已经安装在 Codex 个人 Skill 目录中的本地适配器。
+
+当前纳入路由的 LinkFox 工具包括：
+
+| 来源工具 | 用途 | 在本 Skill 中的数据定位 |
+|---|---|---|
+| `linkfox-dld-product-search` | 1688 商品、供应商、批发/代发价格、7/30 日订单和销量指标 | 店雷达提供的第三方市场情报；销售额字段保持“估算”标签 |
+| `linkfox-junglescout-sales-estimates` | Amazon ASIN 日销量估算与最近价格 | B2 第三方模型估算，不是 Amazon 后台实销 |
+| `linkfox-sellersprite-market-statistics` | Amazon 类目节点、头部 Listing 和新品聚合统计 | B2 类目模型，不直接等于全类目实销或国家市场规模 |
+
+这些工具需要 LinkFox API Key，并可能消耗积分。报告必须记录工具、提供商、站点、查询参数、日期范围、调用日期、原始响应、积分成本和置信度；不同提供商对同一 ASIN/渠道/周期的估算只能做敏感性对比，不能相加。
+
+同时纳入路由的其他本地 Skill 包括 Amazon Listing 抓取、ClawEC Amazon 搜品、Canopy Amazon 数据、淘宝/天猫页面采集、EarlyData 近 30 天指标、淘宝商品调研、多搜索引擎、选品模板、销量预测和电商数据导出。部分包只包含方法说明或输出模板，缺少可执行脚本；Skill 会明确标注能力状态，不会声称已执行不存在的程序。
+
+## 评价采集能力来源与边界
+
+本 Skill 现在把“评价采集完整性”放在词云之前。它不再看到 Listing 上有几千条评价就默认已经拿到几千条文本，也不会把少量置顶评价、搜索摘要或平台生成的“用户都在说”当成评价语料。
+
+评价采集路由参考以下公开文档和工具能力，并统一改造成平台无关的审计流程：
+
+| 来源 | 可借鉴能力 | 在本 Skill 中的边界 |
+|---|---|---|
+| [LinkfoxSkill CLI 指引](https://skill.linkfox.com/cli/install.md) 与 [LinkFox Skill 目录](https://skill.linkfox.com/) | 发现和安装当前可用的电商数据 Skill | 商品详情里出现“评论”等字段不代表能够返回完整评论文本；必须先核对 Skill 的输出字段、分页、上限、提供商和成本 |
+| [Amazon Customer Feedback API](https://developer-docs.amazon.com/sp-api/docs/customer-feedback-api) | 已授权卖家/供应商目录的官方评论主题与退货洞察 | 属于账号授权范围的一手洞察，不是公开竞品评论全文接口 |
+| [Canopy Amazon Reviews API](https://www.canopyapi.co/amazon-reviews-api) 与 [OpenAPI](https://rest.canopyapi.co/) | Amazon 评价级文本、分页、星级/已验证/关键词筛选 | 第三方 API；当前页面描述的每 ASIN 上限、字段、站点和套餐必须在每次项目中复核 |
+| [Rainforest API 评论参数](https://docs.trajectdata.com/rainforestapi/product-data-api/parameters/common) 与 [分页规则](https://docs.trajectdata.com/rainforestapi/product-data-api/pagination) | 评论请求、页码/游标、位置和分页状态 | 第三方付费接口；每页成本、最大页数和下一页状态需要进入采集台账 |
+| [Bright Data Skills](https://github.com/brightdata/skills) | 优先使用成熟数据集/平台采集器、异步任务触发/轮询/结果下载、任务续跑 | 借鉴其 MIT 许可公开工作流，不复制付费数据；必须保存任务/快照 ID 和原始导出 |
+| [Apify Amazon Reviews Scraper 示例](https://apify.com/scrape.badger/amazon-reviews-scraper) | 批量 ASIN、星级、已验证、排序和分页等采集设计 | 社区 Actor 的能力不是平台承诺；匿名会话可能只暴露少量内嵌置顶评价，必须按实际运行结果降级 |
+
+这些来源都是可替换的数据适配器。无论最终使用 LinkFox、Canopy、Rainforest、Bright Data、Apify、平台导出还是浏览器采集，都必须经过同一条链路：`商品身份冻结 -> 评价总量口径 -> 来源/分页验证 -> 分层采集 -> 跨页跨源去重 -> 完整性与偏差审计 -> 词云和主题分析`。没有真实调用和原始记录时，Skill 只会给出采集方案，不会生成评价数据。
+
 ## Skill 组成
 
 ```text
@@ -66,11 +111,14 @@
 ├── references/
 │   ├── field-taxonomy.md
 │   ├── demand-lifecycle-marketing-method.md
+│   ├── ecommerce-search-sales-tool-routing.md
 │   ├── market-entry-method.md
 │   ├── output-templates.md
+│   ├── review-collection-source-routing.md
 │   ├── review-intelligence-standard.md
 │   └── report-production-standard.md
 └── scripts/
+    ├── audit_review_corpus.py
     └── inspect_3c_matrix.py
 ```
 
@@ -82,11 +130,12 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 
 1. Intake：确认品类、市场、平台、目标用户和决策目的
 2. Normalize Evidence：把表格和网页证据转成统一字段
-3. Build Market Lens：建立国家/平台/渠道/合规的市场层
-4. Build Matrix：建立 3C 竞品矩阵
-5. Analyze：做价格带、参数层级、销量/排名、评论痛点、卖点和缺口分析
-6. Demand/Lifecycle/Marketing：区分实销、估算与代理指标，分析生命周期、评论、定位、受众、上市传播与 KOL/KOC
-7. Synthesize：输出结论、机会点、battle card、价格可行性、渠道策略和下一步证据需求
+3. Route Data Tools：按市场、平台、指标、成本和证据等级选择搜索、销量与评价采集适配器
+4. Build Market Lens：建立国家/平台/渠道/合规的市场层
+5. Build Matrix：建立 3C 竞品矩阵
+6. Analyze：先审计评价语料的分页、去重、覆盖和偏差，再做价格带、参数层级、销量/排名、评论痛点、卖点和缺口分析
+7. Demand/Lifecycle/Marketing：区分实销、估算与代理指标，分析生命周期、评论、定位、受众、上市传播与 KOL/KOC
+8. Synthesize：输出结论、机会点、battle card、价格可行性、渠道策略和下一步证据需求
 
 做完整海外市场进入报告时，skill 会优先采用这条证据链：
 
@@ -109,6 +158,15 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 ## 用户评价与词云
 
 词云不是装饰图，而是把逐条评论中反复出现的购买动机和使用痛点快速呈现出来的证据入口。它必须与评论样本、主题情感表和原文证据一起阅读，不能脱离数据单独得出结论。
+
+### 先把评价收集完整
+
+- 先核对商品 ID、父子体/变体、国家站点、店铺和评论总量口径，再采集文本。
+- 优先使用卖家/平台导出或具有评价级文本、稳定 ID 和分页状态的 API/采集器；LinkFox 或其他 Skill 只有实际返回这些字段后才能作为语料来源。
+- 同时覆盖 1–2 星、3 星、4–5 星，近期与有用/置顶排序，以及主要时间段、变体和本地语言；只抓差评可以发现问题，但不能计算自然差评率。
+- 记录每一页的页码/游标、筛选条件、返回条数、新增去重条数、费用、原始文件和停止原因。来源上限、登录墙、预算结束和真实翻到底必须区分。
+- 对跨页、跨来源和翻译后的重复评价先去重。评价 ID 优先；没有 ID 时才用原文、评分、日期、变体和站点生成可复核哈希。
+- 运行 `scripts/audit_review_corpus.py` 后，按 `census_like / broad_stratified / directional / limited / unusable` 标记完整性，再决定能否输出词云。
 
 完整报告在取得可用评论文本或可复核的评论主题导出后，必须同时呈现：
 
@@ -198,6 +256,17 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 - 如何按可复核时间窗采集官网定位、上市传播节奏以及 KOL/KOC 内容样本
 - 数据不足时必须显示缺口、覆盖范围和下一步采集方案，不得补写数字
 
+### `references/ecommerce-search-sales-tool-routing.md`
+
+电商搜索、销量查询、预测和导出工具的统一路由。它规定：
+
+- 如何把 LinkFoxSkill CLI 和各个第三方 Skill 作为 3C 分析的数据适配器
+- Amazon、淘宝/天猫、1688 应该按什么顺序发现商品、核实 Listing、查询销量和补充时间序列
+- ClawEC、Canopy、Jungle Scout、SellerSprite、EarlyData、店雷达等字段分别属于实销、公开计数、第三方估算还是代理指标
+- 如何记录 API/Skill 来源、查询参数、原始响应、积分成本、缓存和重叠渠道
+- 为什么同一 ASIN 的多个估算不能相加，以及如何把差异转成敏感性区间
+- 什么时候允许做销量预测，什么时候必须显示“历史不足”或“当前包缺少执行脚本”
+
 ### `references/report-production-standard.md`
 
 完整报告的生产标准。用于网页报告、可打印 HTML、PDF-ready 页面和市场进入型分析。
@@ -212,7 +281,11 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 
 ### `references/review-intelligence-standard.md`
 
-用户评价与词云的强制生产标准。它规定评论章节权重、样本阈值、逐评论去重、原语言短语、正负双词云、跨 SKU 平衡权重、主题情感表、移动端与无障碍要求，以及如何把评论证据转成产品、内容、售后和验证动作。
+用户评价与词云的强制生产标准。它规定评论章节权重、样本阈值、语料完整性前置门槛、逐评论去重、原语言短语、正负双词云、跨 SKU 平衡权重、主题情感表、移动端与无障碍要求，以及如何把评论证据转成产品、内容、售后和验证动作。
+
+### `references/review-collection-source-routing.md`
+
+全球通用的评价采集路由。它规定 LinkFox 评价能力的验收边界、Amazon 和其他平台的来源优先级、分页与异步任务续跑、星级/排序/时间/变体/语言分层、跨来源去重、停止原因、付费调用、隐私边界，以及怎样判断“全量近似、广泛分层、方向性、有限或不可用”。
 
 ### `scripts/inspect_3c_matrix.py`
 
@@ -235,6 +308,18 @@ python scripts/inspect_3c_matrix.py "power-bank-competitors.xlsx" "speaker-compe
 ```
 
 脚本不会替代分析，只负责把表格结构稳定抽出来，帮助 Codex 避免漏字段、混淆字段或把标题行当数据。
+
+### `scripts/audit_review_corpus.py`
+
+评价语料完整性审计脚本。支持 `.csv`、`.tsv`、`.json` 和 `.jsonl`，会输出原始/有效/去重数量、重复率、字段缺失、星级/排序/时间/变体/语言/来源覆盖、页码或游标覆盖、采集停止原因、已知偏差、完整性等级和词云准入结果。
+
+示例：
+
+```bash
+python scripts/audit_review_corpus.py reviews.jsonl --displayed-total 1200 --denominator-comparable --source-cap 500 --stop-reason source_cap --out review-audit.json
+```
+
+只有当展示总量与采集记录属于同一商品/变体、平台、国家、周期和计量单位时，才能加 `--denominator-comparable` 并计算覆盖率。脚本不会把“平台显示的评分人数”自动当成“可抓取文本评价总数”。
 
 ### `examples/japan-5000mah-magnetic-powerbank-analysis.html`
 

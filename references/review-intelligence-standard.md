@@ -2,6 +2,8 @@
 
 Use this reference for every complete 3C competitor report that has access to review text, review-topic exports, or a review spreadsheet. Review intelligence is a core decision layer, equal in status to price, specifications, and sales evidence.
 
+Before using this standard, follow `review-collection-source-routing.md` and run `scripts/audit_review_corpus.py` on the review-level export. A high review count on a Listing does not prove that the retrieved corpus is broad or representative.
+
 ## Mandatory Weight In A Full Report
 
 When a usable review corpus exists:
@@ -20,8 +22,8 @@ A complete report must contain these five blocks in order:
 
 1. **Corpus And Sampling**
    - platforms, country, language, products, period, collection date;
-   - raw reviews, deduplicated reviews, coded reviews, verified-purchase coverage;
-   - sampling method, per-SKU cap, exclusions, translation method, and confidence.
+   - displayed denominator, raw rows, review-level text rows, deduplicated usable reviews, coded reviews, and verified-purchase coverage;
+   - source/provider, page/cursor coverage, source cap, stop reason, sampling method, per-SKU cap, star/sort/time/variant/language coverage, exclusions, translation method, completeness label, named bias, and confidence.
 2. **Positive And Negative Word Clouds**
    - two clearly separated clouds by default: purchase triggers and pain points;
    - preserve meaningful local-language phrases and show Chinese translations.
@@ -43,6 +45,23 @@ Use deduplicated reviews with meaningful text:
 - `n >= 100`: robust category/competitor cloud, subject to platform and period coverage.
 
 For competitor comparisons, keep the same period and platform mix. If one SKU has far more reviews, either cap each SKU to the same documented sample size or normalize mentions per 100 coded reviews. Show raw and normalized values separately.
+
+Sample size alone is not sufficient. A 500-row corpus containing the same 10 reviews from repeated pages, only one-star reviews, or only a platform's inline top reviews remains limited. Apply the stricter of the sample-size threshold and the completeness/bias label from `review-collection-source-routing.md`.
+
+## Corpus Acceptance Gate
+
+Before tokenization or sentiment coding:
+
+1. Verify exact listing/SKU and parent-child/variant scope.
+2. Separate displayed rating/review counters from retrieved review records.
+3. Confirm review-level original text and stable IDs or a documented fallback hash.
+4. Deduplicate across pages, providers, translations, and repeated exports.
+5. Audit coverage by star band, sort mode, period, variant, language/country, source, and verified status.
+6. Record page/cursor state, provider/source cap, raw response path, paid-call cost, and one explicit stop reason.
+7. Name selection bias, especially helpful/top-only, recent-only, critical-only, verified-only, global-review, parent-listing, anonymous-session, and source-cap bias.
+8. Reject snippets, platform AI summaries, generated paraphrases, and unsourced keyword lists as corpus rows.
+
+Use `negative_review_rate` only when the sample preserves or validly reweights the source's natural rating distribution. A low-star oversample can support issue discovery and severity analysis, but not the population negative rate.
 
 ## Token And Aspect Rules
 
@@ -96,7 +115,7 @@ For HTML, webpage, slide, or PDF-ready reports:
 - Limit each cloud to 20-35 terms after cleaning; show the remainder in the aspect table.
 - Keep terms horizontal where possible; use at most two orientations and never sacrifice readability for decoration.
 - Preserve local-language phrases. Provide Chinese translation by adjacent legend, tooltip, or a paired top-terms table.
-- Add a visible caption with `n`, market, platform, period, language, weighting, stop-word version, and whether sampling was balanced.
+- Add a visible caption with `n`, market, platform, period, language, completeness label, stop reason, named bias, weighting, stop-word version, and whether sampling was balanced.
 - Provide an accessible text/table equivalent. The word cloud must not be the only place where evidence appears.
 - On mobile, scale or reflow the cloud without overlapping neighboring content. Verify the longest phrase fits.
 
@@ -113,6 +132,11 @@ Product / listing / service implications
 ```
 
 ## Required Tables Around The Cloud
+
+### Collection And Completeness Audit
+
+| Product/SKU | Source | Displayed Denominator | Raw Rows | Unique Usable | Duplicate Rate | Star/Sort/Time/Variant Coverage | Source Cap | Stop Reason | Completeness | Named Bias |
+|---|---|---:|---:|---:|---:|---|---:|---|---|---|
 
 ### Aspect-Sentiment Matrix
 
@@ -134,6 +158,10 @@ Product / listing / service implications
 Reject or revise the report if:
 
 - review analysis is shorter or less prominent than a minor feature subsection despite adequate corpus;
+- the report shows a word cloud without a preceding collection/completeness audit;
+- Listing review/rating counts, snippets, platform AI summaries, or aggregate topics are treated as review-level text;
+- pagination, source cap, sort/filter state, stop reason, or cross-provider deduplication is missing;
+- a helpful/top-only, recent-only, critical-only, verified-only, anonymous-session, global-review, or parent-listing sample is presented as representative without a warning;
 - the cloud has no corpus note, sample size, period, or weighting definition;
 - raw token count allows one long review or one high-volume SKU to dominate;
 - positive and negative terms are mixed without polarity encoding;
@@ -143,4 +171,3 @@ Reject or revise the report if:
 - percentages lack denominators or unequal SKU samples are compared as if balanced;
 - user complaints do not produce concrete product, content, service, or test implications;
 - the word cloud is present but no accessible table carries the same evidence.
-

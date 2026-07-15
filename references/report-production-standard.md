@@ -30,10 +30,10 @@ Build the document in this order:
    - Use the same units and fields for every SKU.
    - Show price bands before drawing price conclusions.
    - Separate observed listing facts from estimates.
-   - Mine review pain points and user scenarios only from a named review sample. Otherwise label them as hypothesis/validation targets.
+   - Mine review pain points and user scenarios only from a named, deduplicated review corpus with a collection/completeness audit. Otherwise label them as hypothesis/validation targets.
    - When requested, include competitor sales evidence, price-band demand, lifecycle price-volume trends, review aspects, and official positioning. Unsupported sales cells must remain visibly unavailable.
    - Give review intelligence at least 20% of Chapter 2 analytical content when a usable corpus exists. It must be a standalone numbered section, not a minor card below the spec table.
-   - Render separate positive purchase-trigger and negative pain-point word clouds, followed by an aspect-frequency/sentiment table, competitor differences, original-language evidence, and product/listing/service implications. Follow `review-intelligence-standard.md`.
+   - Render a collection/completeness audit before separate positive purchase-trigger and negative pain-point word clouds, followed by an aspect-frequency/sentiment table, competitor differences, original-language evidence, and product/listing/service implications. Follow `review-collection-source-routing.md` and `review-intelligence-standard.md`.
    - If fewer than 20 usable reviews exist, replace the statistical cloud with a visibly low-confidence keyword signal and collection plan; never invent weight or sample coverage.
    - Separate exact official slogan/hero copy from analyst positioning summaries and independent product-performance evidence.
    - End each subsection with a concise implication for the target product.
@@ -56,6 +56,7 @@ Build the document in this order:
 - Put a source note directly above or below every data table: source type, source/date, collection period, geography/channel, and confidence grade.
 - Use `Observed`, `Estimated`, `Recommended`, and `To validate` labels. Never present a recommendation as market fact.
 - Do not infer market share, CR value, sales volume, negative-review rate, or platform budget percentage from a small number of product pages.
+- Do not treat displayed rating/review totals, search snippets, platform AI summaries, or a small anonymous top-review sample as a review corpus. Report review-level text count, pagination/source cap, stop reason, deduplication, coverage, and named bias.
 - Do not convert rank, review velocity, visitor demographics, followers, or creator-audience models into actual sales or buyer demographics.
 - Every sales range must show model/provider and period; every audience percentage must name its population; every KOL/KOC share must show its deduplicated sample definition.
 - If a direct competitor lacks local sales, compliance, or warranty evidence, keep it in an observation appendix and exclude it from the market price anchor.
@@ -81,3 +82,4 @@ Before delivery, confirm:
 - The final decision is visible without reading the entire report.
 - Sales, lifecycle, review, audience, and communication sections state what is observed, estimated, missing, and required next.
 - When review data exists, the executive summary cites at least one review-backed finding and the report includes dual word clouds with accessible evidence tables.
+- Review-backed findings are consistent with the corpus completeness label; limited or filtered samples are not generalized to all buyers.

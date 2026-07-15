@@ -132,15 +132,25 @@ Alternative explanation: [promotion, stock-out, seasonality, successor]
 
 ## Review Intelligence And Word Clouds
 
-Use this as a mandatory standalone section in every complete report when review text or review-topic exports are available. Follow `review-intelligence-standard.md`. The section should occupy at least 20% of Chapter 2 analytical content.
+Use this as a mandatory standalone section in every complete report when review text or review-topic exports are available. Follow `review-collection-source-routing.md` and `review-intelligence-standard.md`, and run `scripts/audit_review_corpus.py` before analysis. The section should occupy at least 20% of Chapter 2 analytical content.
 
 ```markdown
 ## Review Intelligence
 
 Corpus: [market/platform/products/period/language]
-Raw / deduplicated / coded n: [n / n / n]
+Displayed denominator and unit: [n / text reviews, ratings, or unknown]
+Source / endpoint or Skill / raw path: [source / route / path]
+Raw / meaningful text / deduplicated usable / coded n: [n / n / n / n]
+Pagination / source cap / stop reason: [pages or cursors / cap / reason]
 Sampling balance: [per-SKU cap or normalization]
+Coverage: [star / sort / time / variant / language-country]
+Completeness / named bias: [census_like, broad_stratified, directional, limited, unusable / bias]
 Confidence: [high/medium/low]
+
+### Collection And Completeness Audit
+
+| Product/SKU | Source | Displayed Denominator | Raw Rows | Unique Usable | Duplicate Rate | Star/Sort/Time/Variant Coverage | Source Cap | Stop Reason | Completeness | Named Bias |
+|---|---|---:|---:|---:|---:|---|---:|---|---|---|
 
 ### Positive Purchase-Trigger Word Cloud
 [Render 20-35 original-language terms/phrases with font size based on unique-review mention share.]
@@ -148,7 +158,7 @@ Confidence: [high/medium/low]
 ### Negative Pain-Point Word Cloud
 [Render 20-35 original-language terms/phrases with a separate negative scale.]
 
-Cloud caption: n, period, platform, language, unique-review weighting, stop-word version, synonym dictionary, translation status, and balance method.
+Cloud caption: n, period, platform, language, completeness, stop reason, named bias, unique-review weighting, stop-word version, synonym dictionary, translation status, and balance method.
 
 ### Aspect-Sentiment Matrix
 
@@ -157,9 +167,9 @@ Cloud caption: n, period, platform, language, unique-review weighting, stop-word
 
 ### Competitor Review Comparison
 
-| Product | Review n | Top Praise | Top Complaints | Distinctive Issue | Severity | Opening For Us |
-|---|---:|---|---|---|---|---|
-| [competitor] | [n] | [frequency] | [frequency] | [difference] | [high/med/low] | [move] |
+| Product | Review n | Completeness/Bias | Top Praise | Top Complaints | Distinctive Issue | Severity | Opening For Us |
+|---|---:|---|---|---|---|---|---|
+| [competitor] | [n] | [label/bias] | [frequency] | [frequency] | [difference] | [high/med/low] | [move] |
 
 ### Top-Term Audit
 
@@ -172,7 +182,7 @@ Cloud caption: n, period, platform, language, unique-review weighting, stop-word
 |---|---|---|---|---|---|
 ```
 
-If `n < 20`, replace the statistical clouds with a visibly labeled `limited keyword signal`; keep the corpus, audit table, and collection plan. Never use same-size keyword chips as a substitute for a word cloud when the corpus is sufficient.
+If `n < 20`, replace the statistical clouds with a visibly labeled `limited keyword signal`; keep the corpus, audit table, and collection plan. If `n >= 20` but the corpus is `limited` because of severe star/sort/page/variant bias, keep the cloud exploratory and show the warning beside it. Never use same-size keyword chips as a substitute for a word cloud when the corpus is sufficient.
 
 ## Positioning And Message Priority
 
@@ -478,7 +488,7 @@ Contents
 2.2 Brand/SKU landscape
 2.3 Normalized competitor matrix
 2.4 Price-band map
-2.5 Review pain points
+2.5 Review collection audit, word clouds, and pain points
 2.6 User scenarios and local-language keywords
 
 ## Chapter 3. Product Selling Points And Differentiation
@@ -511,6 +521,7 @@ For output specifications and evidence guardrails, read `references/report-produ
 - Ranking and sales are not mixed across listing and ASIN levels.
 - Specs with different units are normalized or clearly preserved.
 - Review/customer claims are separated from official product claims.
+- Review analysis states displayed denominator, unique usable n, pagination/source cap, stop reason, completeness label, and named sampling bias.
 - Each recommendation ties back to at least one market signal and one product/spec implication.
 - For local-market reports, platform/channel recommendations are tied to platform behavior, not just platform popularity.
 - Local-language claims preserve the original phrase and include a plain translation.

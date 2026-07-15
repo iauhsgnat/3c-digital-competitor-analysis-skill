@@ -38,6 +38,12 @@ Do not add A1/A2 values to B1/B2 estimates unless overlap, variant mapping, peri
 
 If a country lacks a suitable provider, use the global fallback and reduce confidence. Local sources change; definitions and quality gates do not.
 
+### Installed Ecommerce Adapter Routing
+
+Read `ecommerce-search-sales-tool-routing.md` before using an installed ecommerce search or sales Skill. That reference maps Amazon, Taobao/Tmall, 1688, multi-engine search, forecasting, and export adapters to this evidence ladder. It also documents the official [LinkfoxSkill CLI installation source](https://skill.linkfox.com/cli/install.md), required credentials, paid-call gates, provider overlap, and known package limitations.
+
+Installed adapters do not upgrade their own evidence. A direct Amazon/Tmall Listing observation can support a visible page fact, while ClawEC `sales`, Canopy estimates, Jungle Scout estimates, SellerSprite category statistics, EarlyData `biz30day`, and DianLeiDa metrics retain their provider labels and documented/undocumented definitions. One provider's estimate cannot validate another merely because both return similar numbers.
+
 ## 3. Competitor Sales And Price-Band Demand
 
 1. Freeze exact model, listing ID, variants, bundle status, launch date, seller, country, and platform.
@@ -58,7 +64,11 @@ If units are unavailable, show current rank, rank trend, review velocity, stock 
 
 ### Amazon Adapter
 
-Use exact ASIN and browse category. Combine current/historical BSR, marketplace/category estimator, Keepa price/rank history, review velocity, stock/Buy Box state, and a second checkpoint for sensitivity. Jungle Scout and Keepa are useful inputs, but neither turns competitor demand into first-party truth.
+Use exact ASIN and browse category. Verify the live Listing first, then combine current/historical BSR, one primary marketplace/category estimator, Keepa price/rank history when available, review velocity, stock/Buy Box state, and one second checkpoint for sensitivity. The installed `$amazon-product-scraper`, `$amazon-product-search`, `$amazon-data`, `$linkfox-junglescout-sales-estimates`, and `$linkfox-sellersprite-market-statistics` adapters cover different parts of this route. Their sales fields must remain separate by provider and overlap group; none turns competitor demand into first-party Amazon truth.
+
+### China Ecommerce And 1688 Adapter
+
+Use `$tmall-hot-trend` and `$taobao-product-research` for visible page facts, `$get-tb-month-sale` for the exact EarlyData `biz30day` field, and `$linkfox-dld-product-search` for DianLeiDa 1688 sourcing and 7/30-day marketplace intelligence. Preserve the original counter name, rolling/cumulative status, variant coverage, item/offer ID, query date, and provider. Never add 1688 supplier demand to Taobao/Tmall consumer demand as one market total.
 
 ### Japan Adapter
 
@@ -141,6 +151,9 @@ Output both `share of posts` and `share of views/engagement`, with `n`, coverage
 ## 10. Quality Gate
 
 - No proxy is labeled actual sales; no partial sum is national total.
+- No provider field with undocumented methodology is silently renamed to monthly sales.
+- No overlapping Canopy, Jungle Scout, SellerSprite, ClawEC, EarlyData, or DianLeiDa rows are added together.
+- Every credentialed/paid adapter result retains redacted query parameters, raw-response path, provider, run date, cost, and overlap group.
 - No audience estimate is labeled buyer demographics.
 - Every percentage has numerator, denominator, period, and source.
 - Every lifecycle stage has time-series evidence and confidence.

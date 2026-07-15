@@ -17,12 +17,14 @@ Use this skill to turn 3C/consumer-electronics competitor data into a decision-r
 - Treat marketplaces as strategy inputs, not just sources. Shopee, TikTok Shop, Tokopedia, Amazon, JD/Tmall, and offline retail can reward different pricing, content, trust signals, and promotion rhythms.
 - Translate technical specs into user-perceived benefits. For example, explain DSP as "less distortion / clearer sound / deeper bass" instead of leaving it as a chip name.
 - Treat review intelligence as a core analytical pillar, equal to price, specifications, and sales. When a usable corpus exists, give it a standalone section with positive/negative word clouds, aspect sentiment, competitor comparison, original-language evidence, and decision implications.
+- Treat review collection completeness as a prerequisite to review intelligence. Follow `references/review-collection-source-routing.md`; distinguish displayed counters, retrieved review records, platform summaries, and search snippets; preserve pagination, filters, source caps, deduplication, stop reasons, and sampling bias.
 - For market-entry work, follow the evidence chain: market attractiveness -> platform/channel structure -> category/brand concentration -> competitor matrix -> review pain points -> own-product fit -> price feasibility -> localized claims -> launch plan.
 - For a complete market-entry deliverable, use a report narrative rather than a loose dashboard: cover -> contents -> market overview -> category/competitor analysis -> own-product differentiation -> market-entry plan -> closing decision.
 - Give every major table a scope note: country, channel, collection period, unit, source, and whether a value is observed, estimated, or recommended.
 - Do not manufacture category size, market share, monthly sales, review-rate, or budget-allocation precision. If evidence is missing, state the gap and convert the section into a validation plan.
 - Never label an estimator, rank, review count, site visitor, follower, or creator audience as actual sales or buyer demographics. Preserve source type and metric population.
 - Use one global methodology with country/platform adapters. Local sources may change, but definitions, provenance fields, confidence rules, and quality gates do not.
+- Treat installed ecommerce Skills as collection adapters only. Route each query through `references/ecommerce-search-sales-tool-routing.md`, retain provider definitions and paid-call costs, and let this Skill's evidence rules override any adapter examples or unsupported claims.
 
 ## Quick Workflow
 
@@ -34,6 +36,8 @@ Use this skill to turn 3C/consumer-electronics competitor data into a decision-r
 2. **Normalize Evidence**
    - For Excel/CSV matrices, use `scripts/inspect_3c_matrix.py` to extract products, metrics, and field coverage.
    - Load `references/field-taxonomy.md` to map messy source labels into standard fields.
+   - When live ecommerce search or sales data is needed, load `references/ecommerce-search-sales-tool-routing.md` before choosing an installed adapter.
+   - When reviews, ratings, customer pain points, or word clouds are needed, load `references/review-collection-source-routing.md` before collecting or importing review data.
    - Record source, marketplace, country, date, sample period, estimate method, and confidence for each data family.
 
 3. **Build The Market Lens**
@@ -51,7 +55,7 @@ Use this skill to turn 3C/consumer-electronics competitor data into a decision-r
    - Segment products by price band, power/performance tier, form factor, use case, and brand position.
    - Compare sales/ranking against specs and price to find what the market appears to reward.
    - Identify feature clusters, table-stakes specs, meaningful differentiators, over-served features, and obvious gaps.
-   - Build review intelligence whenever review text or topic exports are available: corpus audit, positive and negative word clouds, aspect/sentiment matrix, competitor differences, returns risk, durability/safety concerns, purchase triggers, and product implications.
+   - Build review intelligence whenever review text or topic exports are available: first audit review-level text, IDs, pagination, source caps, duplicates, star/sort/time/variant/language coverage, and stop reason; then build positive and negative word clouds, aspect/sentiment matrix, competitor differences, returns risk, durability/safety concerns, purchase triggers, and product implications.
    - For international work, compare domestic and overseas signals instead of assuming one market transfers directly.
    - Define 2-4 selling-point pillars by joining four facts: user pain point, competitor weakness, own-product advantage, and channel-ready proof.
    - Test target price feasibility against nearby anchors: direct same-price competitor, premium alternative, cheaper value competitor, and white-label floor.
@@ -59,9 +63,14 @@ Use this skill to turn 3C/consumer-electronics competitor data into a decision-r
 
 6. **Build Demand, Lifecycle And Marketing Evidence**
    - Read `references/demand-lifecycle-marketing-method.md` whenever the request includes sales, price-band volume, lifecycle, reviews/word clouds, audience demographics, slogans, launch communications, or KOL/KOC.
+   - Read `references/ecommerce-search-sales-tool-routing.md` whenever the task requires current product search, Amazon/Alibaba/1688 data, competitor sales estimates, category-node statistics, price-volume history, forecasting, or ecommerce export.
+   - Read `references/review-collection-source-routing.md` whenever collecting reviews from LinkFox, Canopy, Rainforest, Bright Data, Apify, marketplace pages, platform exports, or any other external adapter. Do not assume that a field labeled `reviews` contains a complete review corpus.
+   - Prefer exact listing IDs and one primary sales source per channel. Use additional providers as sensitivity checks, never as additive sales.
+   - Before credentialed or paid calls, confirm scope, check required environment variables without exposing values, disclose likely call count/cost, and reuse valid caches. Do not retry paid calls by silently changing parameters.
    - Keep actual sales, modeled estimates, and demand proxies in separate fields. Use low/base/high ranges for competitor estimates and show channel coverage.
    - Classify lifecycle only from time-series evidence. If history is too short, show the missing window and do not force a stage.
-   - For complete reports with a usable review corpus, read `references/review-intelligence-standard.md`. Review content must occupy at least 20% of Chapter 2 analysis and must include a visual dual-polarity word cloud plus aspect frequency, sentiment, rating impact, sample scope, original-language evidence, and decision translation.
+   - Run `scripts/audit_review_corpus.py` on review exports before statistical review analysis. A source is complete only when same-scope denominator/pagination evidence supports that claim; otherwise label it broad, directional, limited, or unusable and name the bias.
+   - For complete reports with a usable review corpus, read `references/review-intelligence-standard.md`. Review content must occupy at least 20% of Chapter 2 analysis and must include a visual dual-polarity word cloud plus aspect frequency, sentiment, rating impact, sample scope, collection completeness, original-language evidence, and decision translation.
    - If fewer than 20 usable reviews exist, do not fabricate a statistical cloud. Show a clearly labeled limited keyword signal and a collection plan instead.
    - Treat official claims as intended positioning. Compare message order, repeated themes, proof strength, and caveats.
    - Label demographics as buyers, category buyers, site visitors, brand followers, or creator audiences. Never merge these populations.
@@ -83,6 +92,7 @@ Use source grades:
 - **D**: Unsourced claims, stale pages, copied marketplace content, AI-generated summaries without source links. Do not use D-grade evidence as a key conclusion.
 
 When sources conflict, prefer newer official/platform data for specs and price, but use review/community data for experienced quality issues.
+For third-party ecommerce tools, record provider, endpoint or source page, metric definition, query parameters, run date, variant coverage, raw-response path, cost, and overlap group. If the provider does not document a field such as `sales`, downgrade it to B2/C and preserve the original label.
 
 ## When To Read References
 
@@ -91,6 +101,8 @@ When sources conflict, prefer newer official/platform data for specs and price, 
 - Read `references/market-entry-method.md` whenever creating a market-entry report, country-specific launch strategy, localized selling-point system, or channel/KOL/compliance plan.
 - Read `references/report-production-standard.md` whenever creating a complete market-entry report, a report-style HTML page, a printable webpage, or a PDF-ready analysis.
 - Read `references/demand-lifecycle-marketing-method.md` whenever sales, price-band demand, lifecycle, reviews/word clouds, audience demographics, positioning/slogans, launch communication, or KOL/KOC evidence is requested.
+- Read `references/ecommerce-search-sales-tool-routing.md` whenever using installed search, Amazon, Taobao/Tmall, 1688, sales-estimate, category-statistics, forecasting, or ecommerce-export Skills. It includes the official LinkFoxSkill CLI source, adapter routing, credential/cost gates, and reconciliation rules.
+- Read `references/review-collection-source-routing.md` before collecting or importing reviews. It contains the LinkFox discovery boundary, global platform/provider routing, Amazon adapters, pagination/resume protocol, sampling strata, review-level provenance fields, deduplication, and completeness/bias gates.
 - Read `references/review-intelligence-standard.md` for every full report with review text/topic data, any request for review mining or word clouds, and any report where customer feedback should influence product, listing, service, or GTM decisions.
 
 ## Script
@@ -102,3 +114,11 @@ python scripts/inspect_3c_matrix.py path/to/file.xlsx --out analysis.json
 ```
 
 The script is intentionally conservative: it extracts matrix structure, standardizes common 3C field names, flags missing values, and suggests category-specific field packs. Use its output as evidence scaffolding, not as final analysis.
+
+Audit any collected review export before word-cloud or sentiment analysis:
+
+```bash
+python scripts/audit_review_corpus.py reviews.csv --displayed-total 1250 --denominator-comparable --stop-reason source_cap --out review-audit.json
+```
+
+The audit script accepts CSV, TSV, JSON, and JSONL. It detects duplicate reviews, missing fields, coverage across stars/sorts/variants/languages/sources, retrieval limits, and common sampling bias. Its completeness label is a gate for analysis, not proof that the source represents every buyer.

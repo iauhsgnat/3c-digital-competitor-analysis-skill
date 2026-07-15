@@ -43,6 +43,21 @@ Standard fields:
 - estimate_method
 - confidence_level
 - data_owner_or_publisher
+- source_skill
+- source_provider
+- source_url_or_endpoint
+- api_endpoint
+- tool_version
+- query_parameters_redacted
+- query_run_id
+- provider_metric_name
+- provider_metric_definition
+- metric_definition_status
+- raw_response_path
+- paid_call_cost
+- credential_requirement
+- cache_status
+- overlap_group_id
 
 Common source labels:
 - `数据来源`, `来源` -> source_name
@@ -52,8 +67,15 @@ Common source labels:
 - `样本范围`, `统计范围` -> sample_scope
 - `样本量`, `评论样本` -> sample_size
 - `估算`, `估算方法` -> estimate_method
+- `来源 Skill`, `调用 Skill` -> source_skill
+- `数据提供商`, `Provider` -> source_provider
+- `接口字段`, `原始指标名` -> provider_metric_name
+- `响应文件`, `原始响应路径` -> raw_response_path
+- `积分消耗`, `调用成本` -> paid_call_cost
 
 Use source provenance to separate market research, platform listings, seller/export data, reviews, and analyst inference. Do not let a single estimated datapoint carry a high-stakes recommendation without marking confidence.
+
+Use `overlap_group_id` to mark rows that may describe the same product, channel, and period across providers. Compare these rows as sensitivity evidence; do not sum them. Store only redacted query parameters and credential requirements, never keys, cookies, tokens, or authorization headers.
 
 ### Ecommerce Traction
 
@@ -162,23 +184,61 @@ Standard fields:
 - local_language_phrase
 - pain_point_opportunity
 - review_sample_scope
+- displayed_rating_total
+- displayed_text_review_total
+- review_denominator_comparable_flag
+- review_retrieval_coverage
 - review_raw_count
+- review_meaningful_text_count
 - review_deduplicated_count
+- review_duplicate_count
+- review_duplicate_rate
 - review_coded_count
 - review_sampling_method
 - review_sample_balance_method
 - review_period
+- review_attempted_pages
+- review_successful_pages
+- review_observed_page_or_cursor_count
+- review_provider_exposed_cap
+- review_collection_stop_reason
+- review_completeness_label
+- review_sampling_bias
 - complaint_frequency
 - praise_frequency
 - return_or_failure_risk
 - review_id
-- review_date
+- review_permalink
+- review_title
+- review_rating
+- review_date_raw
+- review_date_iso
 - review_text_original
 - review_language
 - review_translation
+- review_country_or_region
+- global_review_flag
+- parent_listing_id
+- review_seller_or_store
 - verified_purchase_flag
+- vine_or_incentivized_flag
 - review_variant
 - helpful_votes
+- review_media_count
+- review_source_skill
+- review_source_provider
+- review_source_url_or_endpoint
+- review_source_grade
+- review_page_or_cursor
+- review_sort_mode
+- review_rating_filter
+- review_verified_filter
+- review_query_run_id
+- review_collection_date
+- review_raw_response_path
+- review_paid_call_cost
+- review_duplicate_source_count
+- review_source_overlap
 - review_aspect
 - review_sentiment
 - aspect_mention_count
@@ -207,7 +267,7 @@ Common source labels:
 - `评论统计周期`, `差评来源` -> review_period
 - `提及频率`, `按频率排序` -> complaint_frequency
 
-Do not treat `review_velocity`, rank, or `demand_index` as sales. Review percentages require a visible sample denominator.
+Do not treat `review_velocity`, rank, or `demand_index` as sales. Review percentages require a visible sample denominator. Calculate `review_retrieval_coverage` only when the retrieved review records and displayed text-review denominator have the same listing/variant, marketplace, country, period, and unit. Calculate `negative_review_rate` only from the natural or validly reweighted rating distribution; a critical-review or low-star oversample supports issue discovery, not a population rate.
 
 ### Lifecycle And Event History
 
