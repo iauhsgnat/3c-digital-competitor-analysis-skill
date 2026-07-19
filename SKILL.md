@@ -11,6 +11,7 @@ Use this skill to turn 3C/consumer-electronics competitor data into a decision-r
 
 - Keep competitors comparable. Normalize all products into the same field set before drawing conclusions.
 - Separate facts, inference, and recommendations. Every major claim needs a source, confidence level, or clear note that it is inferred.
+- Write deliverables in direct, concrete language. Avoid formulaic binary contrasts and similar AI-style phrasing; state the point plainly.
 - Treat pricing, traffic, rankings, and review sentiment as volatile snapshots. Include collection date, marketplace, country, and source.
 - For 3C products, do not stop at generic SWOT. Explain how specs change customer value, cost position, compliance risk, listing conversion, and product roadmap choices.
 - Preserve local-market context. EU, US, China, Japan, and other markets can differ in certification, plug/charging standards, warranty/spare-parts obligations, and channel behavior.
