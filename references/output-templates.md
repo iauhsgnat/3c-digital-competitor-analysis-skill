@@ -2,6 +2,8 @@
 
 Use these templates to keep deliverables consistent and useful for product, ecommerce, and marketing decisions.
 
+Apply `report-editorial-standard.md` before delivery. Select supported, relevant sections; do not output this entire template catalog. The final report excludes process, access failures, collection plans and empty placeholders. Full source ledgers and audit worksheets stay in the internal work directory.
+
 ## Executive Summary
 
 ```markdown
@@ -23,7 +25,7 @@ Scope: [category, country, marketplace, source files/URLs]
 - Must-have specs:
 - Differentiating specs/claims:
 - Features to avoid or de-prioritize:
-- Evidence still needed:
+- Decision conditions: [only conditions that change this recommendation]
 ```
 
 ## Competitor Matrix
@@ -38,11 +40,11 @@ Required sections:
 - Physical design
 - Feature/claim differentiation
 - Compliance/service
-- Evidence quality and gaps
+- Source/scope notes needed to interpret comparisons
 
 ## Evidence / Source Map
 
-Use this before major recommendations in a market-entry report.
+Keep the full map internally. The final report uses concise source links/numbered notes beside results; include a compact source list only when it improves navigation. Do not put an evidence-administration table before the conclusions.
 
 ```markdown
 ## Evidence / Source Map
@@ -79,7 +81,7 @@ Platform roles:
 | [platform] | [share] | [search/content/official store/live commerce] | [strategy] | [risk] |
 
 Implication:
-[What this means for product definition, price, claims, channel priority, and evidence still needed.]
+[What this means for product definition, price, claims and channel priority.]
 ```
 
 ## Price / Spec Map
@@ -111,7 +113,7 @@ Scope: [country/platform/period/SKU and variant coverage]
 | Local Price Band | Units Low/Base/High | Revenue Low/Base/High | Unit Share | Representative SKUs | Common Source |
 |---|---:|---:|---:|---:|---|
 
-Do not calculate share when rows do not use a common source, period, and SKU/variant basis. Replace unsupported values with `Not available` and a collection plan.
+Do not calculate share when rows lack a common source, period and SKU/variant basis. Omit unsupported shares/charts. Use a brief unverified marker only in necessary comparison cells; collection plans stay internal.
 ```
 
 ## Lifecycle Price-Volume Trend
@@ -124,41 +126,30 @@ Window: [start/end], frequency: [daily/weekly/monthly]
 | Period | Street Price | Promotion | Observed/Estimated Units Or Demand Index | Review Count/Velocity | Stock/Buy Box | Event |
 |---|---:|---|---:|---:|---|---|
 
-Stage: [launch/growth/mature/decline/insufficient history]
+Stage: [supported stage, or brief unclassified status if explicitly requested]
 Confidence: [high/medium/low]
-Evidence: [signals that agree]
-Alternative explanation: [promotion, stock-out, seasonality, successor]
+Evidence: [decisive time-series signals]
+Decision qualification: [only a material promotion, stock-out, seasonality or successor effect]
 ```
 
 ## Review Intelligence And Word Clouds
 
-Use this as a mandatory standalone section in every complete report when review text or review-topic exports are available. Follow `review-collection-source-routing.md` and `review-intelligence-standard.md`, and run `scripts/audit_review_corpus.py` before analysis. The section should occupy at least 20% of Chapter 2 analytical content.
+Use this as a mandatory standalone section in every complete report with a usable original-review corpus. Follow `review-collection-source-routing.md` and `review-intelligence-standard.md`, and run `scripts/audit_review_corpus.py` before analysis. The section should occupy at least 20% of Chapter 2 analytical content without repetition. Aggregate topic exports alone support labeled provider insights, not original-review rows or unique-review word clouds.
 
 ```markdown
 ## Review Intelligence
 
-Corpus: [market/platform/products/period/language]
-Displayed denominator and unit: [n / text reviews, ratings, or unknown]
-Source / endpoint or Skill / raw path: [source / route / path]
-Raw / meaningful text / deduplicated usable / coded n: [n / n / n / n]
-Pagination / source cap / stop reason: [pages or cursors / cap / reason]
-Sampling balance: [per-SKU cap or normalization]
-Coverage: [star / sort / time / variant / language-country]
-Completeness / named bias: [census_like, broad_stratified, directional, limited, unusable / bias]
-Confidence: [high/medium/low]
-
-### Collection And Completeness Audit
-
-| Product/SKU | Source | Displayed Denominator | Raw Rows | Unique Usable | Duplicate Rate | Star/Sort/Time/Variant Coverage | Source Cap | Stop Reason | Completeness | Named Bias |
-|---|---|---:|---:|---:|---:|---|---:|---|---|---|
+Sample: [market/platform/population/products/period/language; usable n / coded n]
+Scope: [storefront vs review-origin country, only when relevant; material sample or overlap limitation]
+Source: [clickable source note]
 
 ### Positive Purchase-Trigger Word Cloud
-[Render 20-35 original-language terms/phrases with font size based on unique-review mention share.]
+[Render up to 20-35 supported original-language terms/phrases with font size based on unique-review mention share.]
 
 ### Negative Pain-Point Word Cloud
-[Render 20-35 original-language terms/phrases with a separate negative scale.]
+[Render up to 20-35 supported original-language terms/phrases with a separate negative scale.]
 
-Cloud caption: n, period, platform, language, completeness, stop reason, named bias, unique-review weighting, stop-word version, synonym dictionary, translation status, and balance method.
+Cloud caption: coded n, market/period/platform/population, unique-review mention share; add a brief exploratory/filtered-sample or balance label when material.
 
 ### Aspect-Sentiment Matrix
 
@@ -167,13 +158,13 @@ Cloud caption: n, period, platform, language, completeness, stop reason, named b
 
 ### Competitor Review Comparison
 
-| Product | Review n | Completeness/Bias | Top Praise | Top Complaints | Distinctive Issue | Severity | Opening For Us |
+| Product | Review n | Sample Scope | Top Praise | Top Complaints | Distinctive Issue | Severity | Opening For Us |
 |---|---:|---|---|---|---|---|---|
 | [competitor] | [n] | [label/bias] | [frequency] | [frequency] | [difference] | [high/med/low] | [move] |
 
-### Top-Term Audit
+### Top Terms And Original Evidence
 
-| Original Term/Phrase | Chinese Meaning | Polarity | Unique Reviews | Mention Share | Products | Example Review ID |
+| Original Term/Phrase | Chinese Meaning | Polarity | Unique Reviews | Mention Share | Products | Original Review Link |
 |---|---|---|---:|---:|---|---|
 
 ### Decision Translation
@@ -182,7 +173,16 @@ Cloud caption: n, period, platform, language, completeness, stop reason, named b
 |---|---|---|---|---|---|
 ```
 
-If `n < 20`, replace the statistical clouds with a visibly labeled `limited keyword signal`; keep the corpus, audit table, and collection plan. If `n >= 20` but the corpus is `limited` because of severe star/sort/page/variant bias, keep the cloud exploratory and show the warning beside it. Never use same-size keyword chips as a substitute for a word cloud when the corpus is sufficient.
+If `n < 20`, include only useful original-evidence observations labeled as a small sample, or omit the unsupported cloud section. If `n >= 20` but severe star/sort/page/variant bias limits the corpus, label the cloud exploratory beside the result. Never use same-size keyword chips as a substitute when a real cloud is supported. Do not pad to 20 terms when fewer meaningful terms exist.
+
+### Internal Review Audit Worksheet
+
+Keep outside the final report, including hidden HTML, by default:
+
+| Product/SKU | Platform/Population | Source | Displayed Denominator | Raw Rows | Unique Usable | Coded n | Coverage | Source Cap | Stop Reason | Completeness | Named Bias |
+|---|---|---|---:|---:|---:|---:|---|---:|---|---|---|
+
+Also retain acquisition attempts, access/login checkpoints, raw paths, country-evidence basis, syndication IDs, top-level/reply state, coding dictionary/version and per-record provenance. These remain available for traceability without becoming reader-facing process content.
 
 ## Positioning And Message Priority
 
@@ -215,7 +215,7 @@ Phase summary:
 - Reveal:
 - First sale:
 - Sustain/refresh:
-- Coverage limitation:
+- Material sample scope: [only if needed to interpret the observed sequence]
 ```
 
 ## Observed KOL/KOC Content Mix
@@ -342,8 +342,8 @@ Why this is attractive:
 Risks:
 - [Compliance, cost, supply, review, brand trust, price pressure]
 
-Next evidence to collect:
-- [Exact source or data point]
+Decision conditions:
+- [Only a product, evidence or operational condition that changes the recommendation]
 ```
 
 ## Market Entry Strategy
@@ -394,10 +394,10 @@ Use this when the user asks for a complete country/category report, not just a q
 - Winning wedge:
 - Target price:
 - Main risks:
-- Next evidence needed:
+- Decision conditions:
 
-## 2. Evidence / Source Map
-[Use the Evidence / Source Map template.]
+## 2. Source Notes
+[Use compact links/numbered notes beside results; omit a separate map if redundant.]
 
 ## 3. Market Overview
 - Market/category size:
@@ -454,13 +454,11 @@ Use this when the user asks for a complete country/category report, not just a q
 - Compliance/service checklist:
 - Launch milestones:
 
-## 13. Data Gaps
-[Fields that must be verified before launch or external use.]
 ```
 
-## Data Gap Report
+## Internal Data Gap Worksheet
 
-List missing or low-confidence fields before making high-stakes recommendations:
+Keep this in internal work files, not in the final result report. Deliver separately only when the user explicitly asks for gaps, diagnostic detail or a collection plan. Material decision conditions still belong beside the recommendation.
 
 | Product | Missing Field | Why It Matters | Suggested Source |
 |---|---|---|---|
@@ -474,7 +472,7 @@ Use this layout when the user asks for a report, presentation-like webpage, PDF-
 # [Country] [Category] Competitor Analysis Report
 
 Cover
-- Scope, report date, version, target product, target price, source families.
+- Scope, report date, version, target product, supported target price and principal decision.
 
 Contents
 
@@ -488,13 +486,13 @@ Contents
 2.2 Brand/SKU landscape
 2.3 Normalized competitor matrix
 2.4 Price-band map
-2.5 Review collection audit, word clouds, and pain points
+2.5 Review findings, word clouds and pain points
 2.6 User scenarios and local-language keywords
 
 ## Chapter 3. Product Selling Points And Differentiation
 3.1 Own-product parameter overview
 3.2 Line-by-line comparison with direct competitors
-3.3 Three selling-point pillars
+3.3 Two to four supported selling-point pillars
 3.4 Strength/risk analysis
 3.5 Price feasibility and position
 3.6 Localized claim system
@@ -511,7 +509,7 @@ Closing Decision
 - Required product, evidence, and operational conditions.
 ```
 
-For output specifications and evidence guardrails, read `references/report-production-standard.md`.
+For output specifications and evidence guardrails, read `report-production-standard.md`. For result-only content and concise language, read `report-editorial-standard.md`. Omit unsupported subsections and renumber the remaining contents.
 
 ## Quality Checklist
 
@@ -521,8 +519,9 @@ For output specifications and evidence guardrails, read `references/report-produ
 - Ranking and sales are not mixed across listing and ASIN levels.
 - Specs with different units are normalized or clearly preserved.
 - Review/customer claims are separated from official product claims.
-- Review analysis states displayed denominator, unique usable n, pagination/source cap, stop reason, completeness label, and named sampling bias.
+- Review findings show usable/coded n, population, source, period and material sample scope. Displayed denominators, pagination/source caps, stop reasons and the full audit remain in internal evidence.
 - Each recommendation ties back to at least one market signal and one product/spec implication.
 - For local-market reports, platform/channel recommendations are tied to platform behavior, not just platform popularity.
 - Local-language claims preserve the original phrase and include a plain translation.
 - Compliance and service obligations are flagged before launch recommendations become final.
+- Final output contains results and necessary provenance, with no process narrative, gap plan, empty section or repeated conclusion; only final files are delivered.

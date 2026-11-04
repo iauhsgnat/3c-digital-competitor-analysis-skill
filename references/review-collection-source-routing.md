@@ -2,6 +2,12 @@
 
 Use this reference before collecting, importing, or analyzing customer reviews. Its purpose is to build a sufficiently broad, auditable review corpus for 3C competitor analysis without confusing rating totals, platform summaries, search snippets, or a few visible top reviews with the underlying review population.
 
+For China ecommerce/social execution, read `china-review-collection-playbook.md`; for included, adapted collection helpers, read `bundled-review-adapters.md`. Try suitable public and existing authorized routes before user-assisted login. An authentication failure in anonymous HTTP, a JS shell, an unavailable browser, or a missing API key describes that route only, not platform-wide unavailability.
+
+For overseas execution, read `overseas-review-collection-playbook.md`: Amazon, Europe/APAC/India storefronts, Facebook, Instagram, TikTok, YouTube and forums. Separate storefront and review-origin country, keep local language, handle retailer syndication and forum reply/quote scope. The normalizer supports YouTube/Reddit/Discourse exports through `scripts/overseas_feedback_adapters.py`.
+
+Collection manifests, attempt ledgers, audit tables, stop reasons and gap plans below are internal work records. Apply `report-editorial-standard.md` to the final report: results, compact source/sample scope and material qualifications only.
+
 ## Non-Negotiable Rules
 
 - Freeze the exact product identity before collecting: marketplace, country, listing ID, parent/child relationship, variant, seller/store, bundle, and local product alias.
@@ -40,7 +46,7 @@ When looking for a LinkFox review adapter:
 
 ## Amazon Source Route
 
-Use the first available route that fits the user's access and the research purpose:
+The source catalog below describes capabilities, not a requirement to buy a service or log in first. Try public original text/markup and a rendered browser, then suitable existing tools, authorized exports/APIs and existing sessions. New user login is the final recovery option after independent routes fail or are unavailable. Prefer a broader available authorized source over repeatedly exhausting a tiny public sample.
 
 1. **Identity and denominator**: verify the exact ASIN, parent/child scope, locale, visible rating count, text-review count if separately shown, rating histogram, and review-page URL.
 2. **User-owned account insight**: Amazon's official [Customer Feedback API](https://developer-docs.amazon.com/sp-api/docs/customer-feedback-api) can provide review/return insights for authorized sellers and vendors. Treat it as first-party topic evidence for the authorized catalog, not as a public competitor review-text API. Verify current marketplace, language, refresh, and role limits at runtime.
@@ -56,10 +62,10 @@ Do not add records from several providers and report the sum as independent revi
 
 For Rakuten, Yahoo Shopping, Shopee, Lazada, TikTok Shop, Tokopedia, Taobao, Tmall, JD, eBay, Walmart, Best Buy, regional retailer sites, and other channels:
 
-1. Prefer user-owned platform exports or documented platform APIs when the user has legitimate access.
-2. Otherwise use a named licensed data provider or pre-built platform scraper that returns review-level records and explicit pagination.
-3. Use public pages/browser automation only when allowed and record the visible scope, locale, login state, sort/filter state, and page limit.
-4. If only aggregate rating/review counts are available, preserve them as listing context and leave the review corpus as a visible data gap.
+1. Try public original text, normal page-loaded data and allowed rendered-browser collection; save usable records before further attempts.
+2. Check existing review tools, user-authorized exports, documented APIs, licensed providers and existing sessions for review-level records and pagination. Do not require a new paid service or credential as the default first step.
+3. After suitable independent routes fail or are unavailable, save a checkpoint and request user login only when it will unlock a usable route. Verify that same session and resume.
+4. If only aggregate rating/review counts are available, preserve them as listing context and record the absent corpus internally. Do not generate a cloud or a reader-facing failure narrative.
 5. Do not transfer one marketplace's sample to another marketplace or country. Global reviews, translated reviews, cross-border listings, and syndicated retailer reviews require explicit flags.
 
 The global method is stable even when providers change: `identity -> denominator -> source validation -> paginated collection -> deduplication -> completeness audit -> balanced analysis`.
@@ -90,7 +96,7 @@ Record all visible counters in their original wording:
 - global versus local-market review scope;
 - provider-exposed maximum and observed source cap.
 
-Only calculate `retrieval_coverage = unique usable reviews / displayed text-review total` when numerator and denominator describe the same listing/variant, marketplace, country, period, and unit. Otherwise leave coverage blank and explain why.
+Only calculate `retrieval_coverage = unique usable reviews / displayed text-review total` when numerator and denominator describe the same listing/variant, marketplace, country, period, and unit. Otherwise leave coverage blank and document the mismatch internally.
 
 ### 3. Use Balanced Strata
 
@@ -123,17 +129,18 @@ For every request/page, keep a ledger:
 - Continue while the source reports a next page/cursor and the page adds new review IDs, unless the approved target or cost boundary is reached.
 - For asynchronous providers, store job/snapshot ID and resume polling/fetching the same job. Do not silently restart and double-charge.
 - Do not silently change ASIN, locale, sort mode, rating filter, postal code, page size, or provider after an empty/failed response.
-- Record one explicit stop reason: `source_exhausted`, `target_reached`, `source_cap`, `budget_cap`, `auth_wall`, `blocked`, `error`, or `unknown`.
+- Record one explicit stop reason: `source_exhausted`, `target_reached`, `source_cap`, `budget_cap`, `auth_wall`, `waiting_for_user_login`, `browser_unavailable`, `rate_limited`, `stalled`, `blocked`, `error`, or `unknown`. User-assisted login is the final recovery option after suitable independent routes, not the first collection step.
 - `source_exhausted` requires a documented terminal state such as `has_next_page = false`, no next cursor, or the platform's last page, plus zero new unique IDs on any validation retry. A provider cap is `source_cap`, not source exhaustion.
 
 ## Required Review-Level Fields
 
 Keep these fields when the source exposes them:
 
-- `review_id`, `review_permalink`, `review_title`, `review_text_original`;
+- `review_id`, `review_permalink`, `review_title`, `review_text_original`, `feedback_type`, `product_key`, `product_match_status`;
 - `review_rating`, `review_date_raw`, `review_date_iso`;
 - `marketplace`, `country_or_region`, `review_language`, `global_review_flag`;
-- `listing_id`, `parent_listing_id`, `review_variant`, `seller_or_store`;
+- `target_market`, `review_origin_country`, `country_basis`, `channel_family`, `original_source`, `original_review_id`, `syndication_group_id`;
+- `listing_id`, `parent_listing_id`, `content_id`, `parent_comment_id`, `review_variant`, `seller_or_store`, `experience_status`, `author_role`, `disclosure_status`;
 - `verified_purchase_flag`, `vine_or_incentivized_flag`, `helpful_votes`, `media_count`;
 - `source_skill`, `source_provider`, `source_url_or_endpoint`, `source_grade`;
 - `review_page_or_cursor`, `review_sort_mode`, `review_rating_filter`, `review_verified_filter`;
@@ -152,7 +159,7 @@ Reviewer names, profile URLs, avatars, and other personal identifiers are not re
 
 ## Completeness And Bias Audit
 
-Before analysis, report:
+Before analysis, write the internal audit:
 
 - raw rows, rows with meaningful text, unique usable reviews, duplicates, and duplicate rate;
 - displayed denominator and whether it is comparable;
@@ -182,7 +189,7 @@ Always name relevant bias:
 - review/rating total -> possible unit mismatch with retrieved text reviews;
 - platform summary -> algorithmic aggregation, not a review corpus.
 
-Run `scripts/audit_review_corpus.py` on CSV, TSV, JSON, or JSONL exports before building word clouds.
+Run `scripts/audit_review_corpus.py` on CSV, TSV, JSON, or JSONL exports before building word clouds. v2 verifies provenance, separates populations, retains meaningful short Chinese reviews, and requires `--terminal-evidence` before a `census_like` result. It does not auto-award `broad_stratified`: an analyst must inspect material strata. A global pooled count cannot establish per-SKU sufficiency.
 
 ## Paid Calls, Credentials, And Raw Evidence
 
@@ -191,7 +198,7 @@ Run `scripts/audit_review_corpus.py` on CSV, TSV, JSON, or JSONL exports before 
 - Reuse exact-parameter caches and resume existing asynchronous jobs.
 - Save the unmodified response/export, a normalized table, the pagination ledger, and the audit output.
 - Store credentials outside the Skill and report package.
-- If collection is blocked or unaffordable, show the exact gap and the next authorized method instead of generating synthetic reviews.
+- If collection is blocked or unaffordable, record the exact gap and next authorized method internally. Ask a concise action question only when user help is necessary; do not generate synthetic reviews or put a failure log into the final report.
 
 ## Quality Gate
 

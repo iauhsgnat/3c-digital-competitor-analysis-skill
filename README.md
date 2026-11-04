@@ -1,8 +1,58 @@
 # 3C Digital Competitor Analysis Skill 说明书
 
-这是一个面向 **3C 数码 / 消费电子产品竞品分析** 的 Codex Skill。它基于真实 3C 电商竞品表和市场进入报告，提供一套工作流，将产品参数、价格、平台销量、排名、SKU 策略、主图/卖点、评论风险、平台渠道、合规要求和市场差异纳入同一套可比较的证据框架。
+这是一个面向 **3C 数码 / 消费电子产品竞品分析** 的 Codex Skill。从实际 3C 电商竞品分析与海外市场经验中提炼工作流，统一比较产品参数、价格、平台销量、排名、SKU 策略、主图/卖点、评论风险、渠道、合规要求和市场差异。
 
 适用场景包括：充电宝、蓝牙音箱、耳机、充电器、数据线、扩展坞、手机配件、小型智能硬件等产品的国内外竞品分析，尤其适合 Amazon EU/US、中国电商、Shopee、TikTok Shop、Tokopedia、跨境选品、产品定义、价格带定位、Listing 卖点规划和本地市场进入策略。
+
+## v18 海外评价采集与精简报告（2026-11-04）
+
+在 v17 国内采集能力基础上，新增 [海外评价采集手册](references/overseas-review-collection-playbook.md)，完整保留国内平台能力。
+
+| 覆盖范围 | 已纳入的重点候选 |
+|---|---|
+| Amazon | 欧洲主要国家站、日本、澳大利亚、新加坡、印度；美国等作为独立市场对照 |
+| 欧洲电商 | MediaMarkt/Saturn/MediaWorld、Fnac/Darty、Boulanger、Cdiscount、bol、Coolblue、Currys、Argos、Allegro、Alza、eMAG、Digitec/Galaxus、北欧当地零售商 |
+| 亚太电商 | 日本楽天/Yahoo Shopping/Yodobashi/Bic Camera；韩国 Coupang/Naver/11st/Gmarket；东南亚 Shopee/Lazada/Tokopedia/TikTok Shop；澳新 JB Hi-Fi/Harvey Norman/The Good Guys/PB Tech/Noel Leeming；港台地区补充渠道 |
+| 印度电商 | Amazon.in、Flipkart、Croma、Reliance Digital、Vijay Sales |
+| 社媒 | Facebook、Instagram、TikTok、YouTube；官方内容、用户体验与观众评论分别处理 |
+| 论坛 | Reddit、XDA、Head-Fi、Audio Science Review、AVForums/AVS Forum、ComputerBase/Hardwareluxx，以及欧洲、亚太、印度本地数码/优惠社区 |
+
+目录用于按目标市场发现评价来源，不是市场份额排名；每次报告需核对目标型号、当地销售版本、可见评价入口和实际可采数量。明确区分 `route_only`（待验证路线）、`docs_verified`（文档核验）和 `sample_verified`（真实试采通过）。
+
+这次同时更新了工具：
+
+- 增加 `amazon_dom` 读取模式，提取当前可见评价 ID、原文、评分、日期和明示验证标记；页面 AI 总结不进入词频。
+- 增加 YouTube 官方评论线程/回复、Reddit Listing、Discourse 论坛导出解析；保留父回复关系，跳过已删除内容和未展开占位，剔除 HTML、Markdown、BBCode 引用，兼容小数时间戳。它们解析已取得的导出文件；实际获取路线见海外手册。
+- 词云按产品、平台、人群、站点国家及明示评价来源国分组；来源国未知就保留未知，不把英语评论当作某国买家。
+- 记录零售商转载来源、原始评价 ID 与转载重叠组，避免把多平台展示量相加当独立用户。星级、点赞和论坛投票使用不同字段。
+- YouTube 补齐官方公开评论 API 的分页和回复执行步骤；Facebook/Instagram/TikTok 补齐公开浏览器、现有工具、账号授权和第三方来源边界。自主获取优先，协助登录最后且支持断点恢复。
+
+来源与适配细节见 [海外手册](references/overseas-review-collection-playbook.md) 和 [内置适配器说明](references/bundled-review-adapters.md)。36 项离线回归测试通过（29 项 Python、7 项 Node），覆盖读取、规范化、审计、去重、国家分组与词频链路。`tests/` 中合成样本仅用于测试，不能作为报告中的用户证据。尚未在所有国家平台进行账号或付费端到端实采。
+
+### 最终报告更直接
+
+新增 [报告整洁性与表达规范](references/report-editorial-standard.md)，并同步修正主流程、四章模板、评价标准和数据工具路由：
+
+- 正文只保留结论、关键数据、竞品对比和产品/营销动作。来源链接、日期、单位、样本口径、估算标签及重大决策边界继续保留。
+- 采集步骤、接口状态、登录尝试、失败原因、数据缺口清单和采集计划放在内部 `work/`；不进入正文、附录、折叠区或隐藏 HTML。
+- 数据不足时删去无结论的分析项；必要对比单元格使用简短未核实标记。不得补造数字、词云，也不得隐藏影响建议的证据限制。
+- 评论证据充分时，独立评价章节、正负词云、主题矩阵、原文和产品动作继续保留，精简重复文字。
+- 删去“不是……而是……”“不仅……更……”等模板句和泛化套话，避免同一结论反复总结。
+- 默认仅交付一份最终报告及必要静态资源。原始数据、审计、断点、编码表和草稿保留在内部目录，不随报告默认打包；用户明确需要时可另行提供。
+
+## v17 评价采集与词云优化（2026-11-04）
+
+这次针对“评价页面抓取失败，最后只有数据缺口”的实际问题补充了可执行能力：
+
+- 新增拼多多、淘宝/天猫、京东、抖音电商、小红书、微博、抖音内容区的采集手册，说明商品/帖子 ID 核对、懒加载、评论容器、二级回复、虚拟列表和断点续采。
+- 明确自主获取优先：先查公开原文、页面已加载的结构化数据、渲染浏览器、现有 Skill/MCP、有效 API/导出及已有会话。合适路径都失败或不可用时，才请求用户协助登录；登录后核验同一会话、恢复断点。
+- 内置从 BrowserAct 公开 Skill 改编的淘宝评价、小红书评论、公开电商评价读取模式。具体实现、锁定版本和 MIT 许可见 [内置适配器说明](references/bundled-review-adapters.md) 与 [许可原文](third_party/browseract-LICENSE.txt)。只打包评价读取所需部分，没有捆绑发布、互动或完整第三方浏览器服务。
+- 修复评价语料审计：遍历多个数据分支与回复、不再误取用户对象的 ID、保留有意义中文短评、优先保留重复抓取中的完整版本、阻止无来源/混合人群直接生成统计词云。
+- 新增规范化与词频脚本。每个词必须在对应真实原文中出现，按独立评论计数，保留否定词，分买家评价、社媒亲身体验、讨论评论呈现。
+
+截图中的 `HTTP 200 空壳`、`302 登录跳转`、`缺少 productId`、`网络 000` 和 `没有 API Key` 在新版中对应不同恢复路径。它们不能单独支持“平台关闭评价”或“所有来源都被封锁”的结论。
+
+这些能力依赖运行 Agent 的实际工具：浏览器脚本需要浏览器执行权限；外部 MCP/API 需要真实连接或凭证。只有文档核验的来源会标为 `docs_verified`，真实试采通过后才标 `sample_verified`。本次脚本使用合成测试样本验证，未宣称已在这些平台账号下完成批量实采。
 
 ## 这个 Skill 解决什么问题
 
@@ -19,7 +69,7 @@
 - 进入一个市场前，KOL、合规、本地售后和上市节奏应该怎么排？
 - 哪些字段缺失会影响判断，下一步应该补什么证据？
 
-这个 skill 的目标是让 Codex 在分析 3C 数码产品时，采用「电商指标 + 技术参数 + 用户价值 + 市场证据」的联合框架。
+这个 skill 的目标是让 Codex 在分析 3C 数码产品时，自动采用「电商指标 + 技术参数 + 用户价值 + 市场证据」的联合框架，而不是套用 SaaS 或互联网产品的竞品分析话术。
 
 ## 蒸馏来源
 
@@ -45,7 +95,7 @@
 | 来源 | 借鉴内容 | 在本 Skill 中的转化 |
 |---|---|---|
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 竞品画像、竞品对比页、客户研究、定价分析、广告创意分析 | 转化为 3C 产品的竞品矩阵、价格/spec map、卖点拆解、Battle Card |
-| [coreyhaines31/marketingskills - competitor-profiling](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitor-profiling) | 统一竞品档案、事实优先、原始资料留存 | 转化为字段标准化、证据等级、数据缺口报告 |
+| [coreyhaines31/marketingskills - competitor-profiling](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitor-profiling) | 统一竞品档案、事实优先、原始资料留存 | 转化为字段标准化、证据等级与内部缺口台账 |
 | [coreyhaines31/marketingskills - competitors](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitors) | 对比页、替代方案、battle card | 转化为 3C 产品的竞品战卡和「如何竞争」建议 |
 | [ferdinandobons/startup-skill](https://github.com/ferdinandobons/startup-skill) | 竞争格局、feature matrix、pricing landscape | 转化为价格带、功能簇、产品机会和战略威胁判断 |
 | [hoolulu/deep-research](https://github.com/hoolulu/deep-research) | 中文深度调研、多语言资料整合、行业研究 | 转化为国内外资料并行、市场差异和证据链意识 |
@@ -53,7 +103,7 @@
 | [firecrawl/cli](https://github.com/firecrawl/cli) | 搜索、抓取、网页结构化采集 | 转化为后续抓取竞品官网、Listing、评论和参数页的建议路径 |
 | [ScrapeGraphAI/just-scrape](https://github.com/ScrapeGraphAI/just-scrape) | 结构化网页抓取 | 转化为补齐价格、参数、库存、促销、评论等字段的采集思路 |
 
-本仓库不复制这些项目的实现代码；只吸收它们的分析方法，并结合真实 3C 表格样例重新组织成一个独立 skill。
+上述早期项目只作为分析方法参考。v17 内置浏览器评价读取器另行改编了 BrowserAct（MIT）的部分实现，并随包保留版权与许可，详见内置适配器说明。MediaCrawler 的公开说明限制商业使用，因此没有将其代码或执行依赖捆入本商业竞品分析 Skill；未确认许可的项目只做来源选型参考。
 
 ## 电商搜索与销量工具来源
 
@@ -78,7 +128,7 @@ linkfoxskill init --agents <支持的 Agent 枚举>
 | `linkfox-junglescout-sales-estimates` | Amazon ASIN 日销量估算与最近价格 | B2 第三方模型估算，不是 Amazon 后台实销 |
 | `linkfox-sellersprite-market-statistics` | Amazon 类目节点、头部 Listing 和新品聚合统计 | B2 类目模型，不直接等于全类目实销或国家市场规模 |
 
-这些工具需要 LinkFox API Key，并可能消耗积分。报告必须记录工具、提供商、站点、查询参数、日期范围、调用日期、原始响应、积分成本和置信度；不同提供商对同一 ASIN/渠道/周期的估算只能做敏感性对比，不能相加。
+这些工具需要 LinkFox API Key，并可能消耗积分。内部证据台账记录工具、提供商、站点、查询参数、日期范围、调用日期、原始响应、积分成本和置信度；报告仅显示来源、期间、指标口径及必要估算标记。不同提供商对同一 ASIN/渠道/周期的估算只能做敏感性对比，不能相加。
 
 同时纳入路由的其他本地 Skill 包括 Amazon Listing 抓取、ClawEC Amazon 搜品、Canopy Amazon 数据、淘宝/天猫页面采集、EarlyData 近 30 天指标、淘宝商品调研、多搜索引擎、选品模板、销量预测和电商数据导出。部分包只包含方法说明或输出模板，缺少可执行脚本；Skill 会明确标注能力状态，不会声称已执行不存在的程序。
 
@@ -115,10 +165,23 @@ linkfoxskill init --agents <支持的 Agent 枚举>
 │   ├── market-entry-method.md
 │   ├── output-templates.md
 │   ├── review-collection-source-routing.md
+│   ├── china-review-collection-playbook.md
+│   ├── overseas-review-collection-playbook.md
+│   ├── bundled-review-adapters.md
 │   ├── review-intelligence-standard.md
+│   ├── report-editorial-standard.md
 │   └── report-production-standard.md
+├── third_party/
+│   └── browseract-LICENSE.txt
+├── tests/
+│   ├── test_review_pipeline.py
+│   └── test_browser_review_capture.cjs
 └── scripts/
     ├── audit_review_corpus.py
+    ├── browser_review_capture.js
+    ├── normalize_review_export.py
+    ├── overseas_feedback_adapters.py
+    ├── build_review_terms.py
     └── inspect_3c_matrix.py
 ```
 
@@ -135,7 +198,7 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 5. Build Matrix：建立 3C 竞品矩阵
 6. Analyze：先审计评价语料的分页、去重、覆盖和偏差，再做价格带、参数层级、销量/排名、评论痛点、卖点和缺口分析
 7. Demand/Lifecycle/Marketing：区分实销、估算与代理指标，分析生命周期、评论、定位、受众、上市传播与 KOL/KOC
-8. Synthesize：输出结论、机会点、battle card、价格可行性、渠道策略和下一步证据需求
+8. Synthesize：按任务输出最终结论、机会点、价格可行性和渠道策略；证据缺口与采集计划留在内部
 
 做完整海外市场进入报告时，skill 会优先采用这条证据链：
 
@@ -144,7 +207,7 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 评论痛点/用户场景 -> 我方产品适配 -> 卖点支柱 -> 本地化话术 -> 渠道/KOL/合规/上市计划
 ```
 
-当用户需要网页报告、可打印报告或完整市场进入报告时，skill 会采用四章式阅读结构，将内容组织为连贯的决策报告：
+当用户需要网页报告、可打印报告或完整市场进入报告时，skill 会采用四章式阅读结构，而不是把内容拆成零散看板：
 
 ```text
 封面与目录 -> 第一章 市场概览 -> 第二章 品类与竞品 ->
@@ -157,18 +220,18 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 
 ## 用户评价与词云
 
-词云用于快速呈现逐条评论中反复出现的购买动机和使用痛点，是评论分析的证据入口。它必须与评论样本、主题情感表和原文证据一起阅读，不能脱离数据单独得出结论。
+词云展示逐条评论中反复出现的购买动机和使用痛点，与样本口径、主题情感表和原文证据配套使用，不能脱离数据单独得出结论。
 
 ### 先把评价收集完整
 
 - 先核对商品 ID、父子体/变体、国家站点、店铺和评论总量口径，再采集文本。
-- 优先使用卖家/平台导出或具有评价级文本、稳定 ID 和分页状态的 API/采集器；LinkFox 或其他 Skill 只有实际返回这些字段后才能作为语料来源。
+- 先尝试公开原文、已加载结构化数据和渲染浏览器，再核查现有 Skill/API、导出与已有会话；适合的独立路径走不通时才协助登录。LinkFox 或其他 Skill 只有实际返回评价级文本、稳定 ID 和分页状态后才能作为语料来源。
 - 同时覆盖 1–2 星、3 星、4–5 星，近期与有用/置顶排序，以及主要时间段、变体和本地语言；只抓差评可以发现问题，但不能计算自然差评率。
 - 记录每一页的页码/游标、筛选条件、返回条数、新增去重条数、费用、原始文件和停止原因。来源上限、登录墙、预算结束和真实翻到底必须区分。
 - 对跨页、跨来源和翻译后的重复评价先去重。评价 ID 优先；没有 ID 时才用原文、评分、日期、变体和站点生成可复核哈希。
 - 运行 `scripts/audit_review_corpus.py` 后，按 `census_like / broad_stratified / directional / limited / unusable` 标记完整性，再决定能否输出词云。
 
-完整报告在取得可用评论文本或可复核的评论主题导出后，必须同时呈现：
+完整报告在取得审计合格、满足编码与样本阈值的逐条原文后，必须同时呈现以下内容。仅有汇总主题导出时，可以引用为提供商主题洞察，不能补成逐条原文或独立评论词频。
 
 - **正向购买触发词云**：用户愿意购买、复购或推荐的原因，例如便携、续航、音质、充电速度、外观或易用性。
 - **负向痛点词云**：影响满意度、退货、差评或售后风险的原因，例如发热、连接不稳、容量感知不足、做工、噪音或兼容性。
@@ -182,18 +245,30 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 - 剔除品牌名、型号名、平台套话、无实际产品信息的物流表达，并记录同义词归并和停用词规则。
 - 字号只反映可说明的提及频率或提及占比，不由主观判断调整；正向与负向词云分开计算和展示。
 - 多 SKU 比较时按单 SKU 的提及占比做平衡，避免评论量最大的 SKU 支配全部结果。
-- 每张词云必须标注市场、平台、采集周期、去重后样本量、评论语言、权重方法和词典/停用词版本，并提供可读的关键词明细表。
+- 每张词云用简短图注标注市场、平台/人群、期间、有效/编码样本量、语言和权重方法，必要时注明探索性或筛选偏差，并提供可读的关键词明细表。完整词典、停用词版本和采集审计留在内部。
 
 ### 样本边界
 
 | 去重并编码后的评论数 | 可使用方式 |
 |---|---|
-| 少于 20 条 | 只呈现“有限关键词信号”和原文摘录，不输出带统计暗示的词云。 |
+| 少于 20 条 | 仅保留有决策价值的少量样本观察和原文，或省略无结论的词云区；不输出统计词云。 |
 | 20–49 条 | 可做探索性词云，明确标注样本有限，不用于强结论。 |
 | 50–99 条 | 可用于方向性判断，并与参数、价格和销量等证据交叉验证。 |
-| 100 条及以上 | 可作为较稳健的评论洞察输入，仍需保留样本和规则说明。 |
+| 100 条及以上 | 较大的方向性语料；是否稳健还需核对来源、时间、星级、变体与筛选覆盖，不能单凭数量判断。 |
 
-词云中的“大词”只代表在已采集语料中的相对高频，不等于销量、市场份额或全体消费者的偏好。数据不足时，报告会明确说明缺口与下一步采集计划，避免补写看似精确的评论结论。
+词云中的“大词”只代表在已采集语料中的相对高频，不等于销量、市场份额或全体消费者的偏好。数据不足时不补写统计结论；采集缺口和下一步计划保存在内部，报告只保留必要结果状态和决策限制。
+
+### 采集与词频工具
+
+[国内采集执行手册](references/china-review-collection-playbook.md) 和 [海外采集执行手册](references/overseas-review-collection-playbook.md) 说明各市场入口与失败恢复；[内置适配器说明](references/bundled-review-adapters.md) 提供实际调用与规范化/词频编码格式。
+
+```bash
+python scripts/normalize_review_export.py raw-batches.json --metadata verified-metadata.json --out normalized.jsonl
+python scripts/audit_review_corpus.py normalized.jsonl --stop-reason target_reached --out review-audit.json
+python scripts/build_review_terms.py normalized.jsonl --codes coded-terms.json --out wordcloud-data.json
+```
+
+先保存真实原文，再逐条编码短语；`coded-terms.json` 里的词必须确实出现在原文。买家评价、社媒体验、讨论评论各自有独立分母和词云；国内反馈不能充当日本等海外市场的当地买家样本。`broad_stratified` 需要分析人员复核采样结构，脚本采用保守等级；`census_like` 另外要求末页证据引用。
 
 ### `references/field-taxonomy.md`
 
@@ -232,9 +307,9 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 
 ### `references/output-templates.md`
 
-输出模板。规定分析报告、市场概览、竞品矩阵、价格/spec map、评论痛点地图、价格可行性、卖点话术、市场进入策略、洞察卡片、battle card、产品机会 memo、数据缺口报告应该怎么写。
+输出模板。规定分析报告、市场概览、竞品矩阵、价格/spec map、评论痛点、价格可行性、卖点话术、市场进入策略、洞察卡片、battle card 和产品机会 memo 的结构。缺口台账、评价完整性审计属于内部工作模板，不默认进入最终报告。
 
-它通过清晰的排版，让每条结论都能落到：
+它的重点不是排版，而是让每条结论都能落到：
 
 - 证据是什么
 - 用户价值是什么
@@ -254,7 +329,7 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 - 如何用统一字段做价格带销量、生命周期量价趋势、评论主题与词云
 - 如何严格区分实际购买者、品类购买者、网站访客、品牌粉丝和创作者受众
 - 如何按可复核时间窗采集官网定位、上市传播节奏以及 KOL/KOC 内容样本
-- 数据不足时必须显示缺口、覆盖范围和下一步采集方案，不得补写数字
+- 数据不足时内部记录缺口与采集方案，正文保留必要口径及重大限制，不得补写数字
 
 ### `references/ecommerce-search-sales-tool-routing.md`
 
@@ -265,7 +340,7 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 - ClawEC、Canopy、Jungle Scout、SellerSprite、EarlyData、店雷达等字段分别属于实销、公开计数、第三方估算还是代理指标
 - 如何记录 API/Skill 来源、查询参数、原始响应、积分成本、缓存和重叠渠道
 - 为什么同一 ASIN 的多个估算不能相加，以及如何把差异转成敏感性区间
-- 什么时候允许做销量预测，什么时候必须显示“历史不足”或“当前包缺少执行脚本”
+- 什么时候允许做销量预测，如何记录历史/工具不足，避免无依据的预测结果
 
 ### `references/report-production-standard.md`
 
@@ -282,6 +357,10 @@ Skill 主入口。定义什么时候应该触发这个 skill，以及 Codex 应�
 ### `references/review-intelligence-standard.md`
 
 用户评价与词云的强制生产标准。它规定评论章节权重、样本阈值、语料完整性前置门槛、逐评论去重、原语言短语、正负双词云、跨 SKU 平衡权重、主题情感表、移动端与无障碍要求，以及如何把评论证据转成产品、内容、售后和验证动作。
+
+### `references/report-editorial-standard.md`
+
+最终报告的内容与语言检查标准。要求结果优先、来源简注、结论不重复，删除过程、失败原因、空章节和套话；将审计与缺口资料留在内部，保留影响决策的限制。适用于网页、PDF、演示型报告和决策摘要。
 
 ### `references/review-collection-source-routing.md`
 
@@ -323,7 +402,7 @@ python scripts/audit_review_corpus.py reviews.jsonl --displayed-total 1200 --den
 
 ### `examples/japan-5000mah-magnetic-powerbank-analysis.html`
 
-日本 5000mAh 超薄磁吸充电宝的报告型网页示例。它展示了如何同时处理产品矩阵、价格锚点、销量数据缺口、生命周期、评论语料限制、官网定位、受众边界、官方传播与 KOL/KOC 采样，并将“尚未获得的数据”保留为可执行的采集计划，避免补写数字。
+早期日本 5000mAh 超薄磁吸充电宝网页示例，仅供参考章节、产品矩阵和来源组织方式。它保留了旧版的数据缺口及采集计划写法，已被 v18 的整洁性规范替代；新报告不得照搬这些过程区块。示例中的历史数据不作为当前市场结论。
 
 ## 证据等级
 
@@ -365,11 +444,11 @@ Focus on price bands, spec gaps, SKU strategy, and product opportunity.
 - KOL/KOC 内容矩阵
 - 合规与本地售后清单
 - 上市时间线和里程碑
-- 数据缺口清单
+- 内部数据缺口清单（用户明确要求时另行提供）
 - 国内外市场差异分析
 
 ## 设计立场
 
-这个 skill 将 3C 竞品分析组织为产品经理、跨境运营、硬件规划和市场研究之间可共用的决策语言。
+这个 Skill 为产品经理、跨境运营、硬件规划和市场研究提供统一的比较口径与决策依据。
 
 好的 3C 分析应该能回答：市场为什么买、竞品为什么赢、参数为什么重要、我们应该做什么。

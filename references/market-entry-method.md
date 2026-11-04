@@ -2,6 +2,8 @@
 
 Use this reference when a 3C competitor analysis must support a country launch, local-market entry decision, channel plan, or category strategy. The method is distilled from actual overseas 3C market analysis work, including Indonesia market-entry analysis patterns.
 
+Apply `report-editorial-standard.md` to final reports. The evidence chain guides internal research; reader-facing chapters contain supported results and decisions. Keep source ledgers, full review audits and data-gap/collection plans in internal work files.
+
 ## Core Evidence Chain
 
 Build the report in this order:
@@ -34,7 +36,7 @@ Build the report in this order:
    - Mine negative reviews for complaint frequency and positive reviews for purchase triggers.
    - Preserve local-language phrases when available, then translate into product implications.
    - Convert complaints into opportunity statements only when own-product specs or service model can credibly address them.
-   - In a complete report with usable review text, this is a major standalone section: corpus audit, positive/negative word clouds, aspect sentiment, competitor differences, original-language evidence, and decision translation. Follow `references/review-intelligence-standard.md` and allocate at least 20% of the competitor-analysis chapter to it.
+   - In a complete report with usable review text, this is a major standalone section: compact sample scope, positive/negative word clouds, aspect sentiment, competitor differences, original-language evidence and decision translation. Complete the corpus audit internally. Follow `review-intelligence-standard.md` and allocate at least 20% of the competitor-analysis chapter to meaningful review analysis.
 
 7. **Own-Product Fit And Selling-Point Pillars**
    - Define 2-4 pillars by connecting:
@@ -71,7 +73,7 @@ Build the report in this order:
 Use this chapter order for a full report:
 
 1. Executive summary
-2. Data source and confidence map
+2. Compact source notes beside results
 3. Market overview
 4. Platform/channel landscape
 5. Category size and brand concentration
@@ -86,7 +88,8 @@ Use this chapter order for a full report:
 14. Channel and KOL plan
 15. Compliance/service checklist
 16. Launch timeline and milestones
-17. Data gaps and next evidence to collect
+
+Select sections supported by evidence; do not turn unsupported items into empty chapters. Full data gaps and next-evidence plans are internal only unless separately requested.
 
 ## Report-Style Production Rule
 
@@ -94,14 +97,14 @@ When the requested output is a complete analysis report, organize the same logic
 
 1. **Market Overview**: country/ecommerce context, channel roles, category boundary, and entry verdict.
 2. **Category And Competitor Analysis**: category growth/concentration when evidenced, normalized SKU matrix, price bands, review pain points, and user scenarios.
-3. **Product Selling Points And Differentiation**: own-product parameter card, line-by-line comparison, three selling-point pillars, competitive strengths/risks, price feasibility, and localized claims.
+3. **Product Selling Points And Differentiation**: own-product overview, line-by-line comparison, two to four supported selling-point pillars, competitive strengths/risks, price feasibility and localized claims.
 4. **Market Entry Strategy**: competitive wedge, channel plan, content/KOL plan, compliance/service checklist, milestones, and a closing decision.
 
 Place a one-sentence "decision implication" after each major table. This converts data into an action without hiding uncertainty. Use `references/report-production-standard.md` for page order, table treatment, and webpage/print requirements.
 
 ## Data Source Map
 
-Use a table like this early in the report:
+Maintain this full table internally. The final report uses compact linked source notes beside each result; a short source list may be included when useful for navigation, without delaying the main conclusion.
 
 | Data Family | Source Type | Example Source | Time Scope | Use In Report | Confidence |
 |---|---|---|---|---|---|

@@ -1,5 +1,4 @@
 interface:
   display_name: "3C Digital Competitor Analysis"
   short_description: "Traceable 3C ecommerce intelligence and GTM reports."
-  icon_small: "./assets/skill-avatar.png"
-  default_prompt: "Use $3c-digital-competitor-analysis to build a source-traceable 3C competitor report, route available ecommerce search, sales, and review adapters by platform and evidence grade, audit review pagination, deduplication, coverage, source caps, and sampling bias before word clouds, preserve provider estimates and paid-call costs, analyze specs, demand, lifecycle, and marketing, and never fabricate missing data."
+  default_prompt: "Use $3c-digital-competitor-analysis to build a concise, source-traceable 3C competitor report covering specs, prices, demand, reviews and marketing, with public-first collection, last-resort login recovery, internally audited word clouds, compact source/sample notes and final results only; keep process logs and gap plans internal and never fabricate data."

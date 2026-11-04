@@ -4,6 +4,8 @@ Use this reference whenever a 3C competitor task requires live product discovery
 
 For review-level collection, pagination, deduplication, and corpus completeness, also load `review-collection-source-routing.md`. This file chooses ecommerce adapters; it does not by itself establish that a returned review sample is complete.
 
+For Europe/APAC/India storefront choice, Amazon public-review routes, overseas social/YouTube/forum feedback and country/syndication scope, read `overseas-review-collection-playbook.md`. For China, read `china-review-collection-playbook.md`. Candidate directories are not proof of live access or raw review availability.
+
 ## Non-Negotiable Rule
 
 Treat every external Skill as a data adapter, not as the analytical authority. The `3c-digital-competitor-analysis` evidence ladder, field taxonomy, comparability rules, and report quality gates always take precedence. Never copy a tool's sample numbers, generic BSR ranges, or marketing claims into a report.
@@ -142,5 +144,5 @@ For every adapter result, retain:
 - Public Taobao/Tmall/1688 counters retain their original period and variant meaning.
 - Forecasts never hide missing history or package limitations.
 - Every paid call is purposeful, cost-aware, and traceable.
-- Missing credentials or inaccessible sources become visible data gaps, not invented values.
+- Missing credentials or inaccessible sources become internal data-gap records, never invented values. Final reports follow `report-editorial-standard.md`: omit unsupported analysis and failure explanations; retain only necessary comparison markers and material decision conditions.
 - A field labeled `reviews` is not accepted as a corpus until review-level text, IDs/fallback keys, page/cursor state, source cap, deduplication, and stop reason pass `review-collection-source-routing.md`.

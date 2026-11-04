@@ -204,6 +204,27 @@ Standard fields:
 - review_collection_stop_reason
 - review_completeness_label
 - review_sampling_bias
+- feedback_type
+- target_market
+- review_origin_country
+- country_basis
+- channel_family
+- original_source
+- original_review_id
+- syndication_group_id
+- parent_id_kind
+- quote_handling
+- product_key
+- product_match_status
+- content_id
+- parent_comment_id
+- experience_status
+- author_role
+- disclosure_status
+- collection_access_state
+- collection_resume_instruction
+- collection_user_action_needed
+- terminal_evidence_path
 - complaint_frequency
 - praise_frequency
 - return_or_failure_risk
@@ -268,6 +289,8 @@ Common source labels:
 - `提及频率`, `按频率排序` -> complaint_frequency
 
 Do not treat `review_velocity`, rank, or `demand_index` as sales. Review percentages require a visible sample denominator. Calculate `review_retrieval_coverage` only when the retrieved review records and displayed text-review denominator have the same listing/variant, marketplace, country, period, and unit. Calculate `negative_review_rate` only from the natural or validly reweighted rating distribution; a critical-review or low-star oversample supports issue discovery, not a population rate.
+
+`country_or_region` is the storefront/channel scope; `review_origin_country` is the explicitly evidenced review origin, and `target_market` is the research brief. A generic provider `country` field must be mapped only after its definition is verified. Language is not a country label. Use `channel_family = forum` for forum feedback and do not reinterpret votes/likes/engagement `score` as star ratings. Keep `original_source`, `original_review_id` and `syndication_group_id` when a retailer syndicates another site's reviews; per-site records can remain visible, but a combined independent-review total must remove confirmed overlap.
 
 ### Lifecycle And Event History
 

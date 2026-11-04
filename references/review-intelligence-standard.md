@@ -2,7 +2,15 @@
 
 Use this reference for every complete 3C competitor report that has access to review text, review-topic exports, or a review spreadsheet. Review intelligence is a core decision layer, equal in status to price, specifications, and sales evidence.
 
+Aggregate topic exports alone support labeled provider topic insights, not a review-level corpus or this standard's unique-review word clouds. The full cloud section below applies only to audited original records meeting the coding/sample gates. Do not manufacture review rows from aggregate topics.
+
 Before using this standard, follow `review-collection-source-routing.md` and run `scripts/audit_review_corpus.py` on the review-level export. A high review count on a Listing does not prove that the retrieved corpus is broad or representative.
+
+Use `report-editorial-standard.md` for final presentation. Full collection audits, stop reasons, access failures and collection plans are internal records, not report sections. Keep the sample scope and material limitations needed to interpret results.
+
+For China platforms, also follow `china-review-collection-playbook.md` and `bundled-review-adapters.md`. First attempt suitable public/available collection routes; user-assisted login is a final recovery step. Separate `ecommerce_review`, `social_experience` and `social_comment` into their own denominators and clouds. A partial, traceable corpus may support exploratory analysis; full retrieval is not a prerequisite.
+
+For overseas ecommerce, social and forum feedback, also follow `overseas-review-collection-playbook.md`. Keep storefront country and explicitly known review-origin country separate, retain unknowns, and identify syndicated retailer reviews. Do not pool different country scopes in a local-market cloud or treat English as a country label. Forum quoted text, deleted replies, API placeholder nodes and engagement scores are not fresh reviews or star ratings.
 
 ## Mandatory Weight In A Full Report
 
@@ -14,16 +22,16 @@ When a usable review corpus exists:
 - Use review evidence in product requirements, selling-point pillars, listing content, risk controls, and launch validation.
 - Do not let a word cloud replace quantitative review analysis. The required output is `visual word cloud + aspect/sentiment table + verbatim evidence + product implication`.
 
-If usable review text is unavailable, retain the full section as a visible data gap and collection plan. Do not silently omit it.
+If usable review text is unavailable, keep the gap and collection plan internally and omit the empty review/word-cloud section from the final report. If the user explicitly requested a key review judgment, give only its brief unverified status; do not invent findings or explain the collection failure.
 
 ## Required Review Section
 
 A complete report must contain these five blocks in order:
 
 1. **Corpus And Sampling**
-   - platforms, country, language, products, period, collection date;
-   - displayed denominator, raw rows, review-level text rows, deduplicated usable reviews, coded reviews, and verified-purchase coverage;
-   - source/provider, page/cursor coverage, source cap, stop reason, sampling method, per-SKU cap, star/sort/time/variant/language coverage, exclusions, translation method, completeness label, named bias, and confidence.
+   - compact caption: platforms/population, market, products, period, language, usable/coded n and source;
+   - a short exploratory/filtered-sample label when needed; verified-purchase or geographic scope when material;
+   - keep the full displayed-denominator, raw/dedup/coded counts, provider, pagination, source cap, stop reason, coverage, exclusions, translation method and confidence audit in internal evidence. Do not precede the findings with a collection narrative.
 2. **Positive And Negative Word Clouds**
    - two clearly separated clouds by default: purchase triggers and pain points;
    - preserve meaningful local-language phrases and show Chinese translations.
@@ -39,10 +47,10 @@ A complete report must contain these five blocks in order:
 
 Use deduplicated reviews with meaningful text:
 
-- `n < 20`: no statistical word cloud. Show a `limited keyword signal` with visible low-confidence warning.
+- `n < 20`: no statistical word cloud. Show only useful original-evidence observations labeled as a small sample, or omit the unsupported section. No collection-plan placeholder in the final report.
 - `n = 20-49`: exploratory cloud; do not compare percentages between products unless sampling is balanced.
 - `n = 50-99`: usable directional cloud and aspect comparison.
-- `n >= 100`: robust category/competitor cloud, subject to platform and period coverage.
+- `n >= 100`: larger directional corpus; a robust claim also requires independently checked source, time, star and variant coverage. Sample size alone is insufficient.
 
 For competitor comparisons, keep the same period and platform mix. If one SKU has far more reviews, either cap each SKU to the same documented sample size or normalize mentions per 100 coded reviews. Show raw and normalized values separately.
 
@@ -63,6 +71,8 @@ Before tokenization or sentiment coding:
 
 Use `negative_review_rate` only when the sample preserves or validly reweights the source's natural rating distribution. A low-star oversample can support issue discovery and severity analysis, but not the population negative rate.
 
+For social feedback, record exact-model matching, parent post/comment IDs, firsthand/question/hearsay status and author/disclosure role. A discussion cloud is valid when labeled as discussion; it does not establish buyer satisfaction, failure rate or verified-purchase demographics. Exclude brand/seller posts from consumer clouds. Exclude uncertain-model matches from per-product quantitative comparisons.
+
 ## Token And Aspect Rules
 
 - Count a word or phrase at most once per review for frequency weighting. Repetition inside one review must not inflate the cloud.
@@ -71,6 +81,8 @@ Use `negative_review_rate` only when the sample preserves or validly reweights t
 - Remove brand names, product names, marketplace boilerplate, shipping-only language, generic category terms, and documented stop words.
 - Keep the original-language token as the analytical key. Add Chinese translation separately; do not replace the original corpus before counting.
 - Separate product-quality comments from logistics, seller service, authenticity, and packaging. They may require different owners and actions.
+- Keep informative short Chinese phrases; remove known platform default reviews and generic praise separately. Preserve negation and contrast: do not merge `发热` and `不发热` or `能充` and `不能充`.
+- For deterministic counts, explicitly code literal original-language phrases against normalized `record_key` values and run `scripts/build_review_terms.py`. Review-level sentiment and aspect sentiment can differ; do not generate phrases from star ratings. Keep the original text and coding table available for inspection.
 
 Recommended 3C aspects:
 
@@ -112,10 +124,10 @@ For HTML, webpage, slide, or PDF-ready reports:
 - Use font size to encode the documented frequency weight. Keep letter spacing at 0.
 - Recommended range: 14-44px for desktop and 12-30px for mobile, with no text overlap or clipping.
 - Use semantic polarity colors: restrained positive palette and clearly distinct caution/negative palette. Do not encode frequency with color alone.
-- Limit each cloud to 20-35 terms after cleaning; show the remainder in the aspect table.
+- Use up to 20-35 meaningful terms after cleaning; fewer are valid when evidence supports fewer. Never pad the cloud with invented phrases. Show additional supported detail in the aspect table.
 - Keep terms horizontal where possible; use at most two orientations and never sacrifice readability for decoration.
 - Preserve local-language phrases. Provide Chinese translation by adjacent legend, tooltip, or a paired top-terms table.
-- Add a visible caption with `n`, market, platform, period, language, completeness label, stop reason, named bias, weighting, stop-word version, and whether sampling was balanced.
+- Add a compact caption with usable/coded `n`, market, platform/population, period, language and unique-review weighting. Add a short sample/balance qualification if material. Keep stop reason, stop-word version, full dictionary and collection details internally.
 - Provide an accessible text/table equivalent. The word cloud must not be the only place where evidence appears.
 - On mobile, scale or reflow the cloud without overlapping neighboring content. Verify the longest phrase fits.
 
@@ -131,9 +143,11 @@ Representative original-language evidence
 Product / listing / service implications
 ```
 
-## Required Tables Around The Cloud
+## Evidence Tables
 
-### Collection And Completeness Audit
+### Internal Collection And Completeness Audit
+
+Required in the work directory before analysis, not in the final report or a default appendix:
 
 | Product/SKU | Source | Displayed Denominator | Raw Rows | Unique Usable | Duplicate Rate | Star/Sort/Time/Variant Coverage | Source Cap | Stop Reason | Completeness | Named Bias |
 |---|---|---:|---:|---:|---:|---|---:|---|---|---|
@@ -143,7 +157,9 @@ Product / listing / service implications
 | Aspect | Unique Mentions | Share Of Coded Reviews | Positive | Neutral | Negative | Rating Impact | Main Products |
 |---|---:|---:|---:|---:|---:|---:|---|
 
-### Top-Term Audit Table
+### Reader-Facing Top Terms And Original Evidence
+
+Show a concise selection with review source links; retain the full term audit and record-key mapping internally.
 
 | Original Term/Phrase | Chinese Meaning | Polarity | Unique Reviews | Mention Share | Products | Example Review ID |
 |---|---|---|---:|---:|---|---|
@@ -158,16 +174,17 @@ Product / listing / service implications
 Reject or revise the report if:
 
 - review analysis is shorter or less prominent than a minor feature subsection despite adequate corpus;
-- the report shows a word cloud without a preceding collection/completeness audit;
+- a word cloud has no completed internal collection/completeness audit or lacks a compact reader-facing sample note;
 - Listing review/rating counts, snippets, platform AI summaries, or aggregate topics are treated as review-level text;
-- pagination, source cap, sort/filter state, stop reason, or cross-provider deduplication is missing;
+- pagination, source cap, sort/filter state, stop reason or cross-provider deduplication is missing from the internal audit;
 - a helpful/top-only, recent-only, critical-only, verified-only, anonymous-session, global-review, or parent-listing sample is presented as representative without a warning;
 - the cloud has no corpus note, sample size, period, or weighting definition;
 - raw token count allows one long review or one high-volume SKU to dominate;
 - positive and negative terms are mixed without polarity encoding;
 - translated tokens replace original-language evidence;
 - term sizes are decorative or manually chosen;
-- a cloud is shown for fewer than 20 usable reviews without a low-confidence warning;
+- a statistical cloud is shown for fewer than 20 usable reviews;
 - percentages lack denominators or unequal SKU samples are compared as if balanced;
 - user complaints do not produce concrete product, content, service, or test implications;
 - the word cloud is present but no accessible table carries the same evidence.
+- access failures, collection plans, empty gap sections or full process audits displace review findings in the final report.

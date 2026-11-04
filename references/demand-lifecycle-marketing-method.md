@@ -4,7 +4,7 @@ Use this reference whenever a 3C competitor report asks for sales, price-band de
 
 ## Non-Negotiable Rule
 
-Never invent a number, fill a missing series with intuition, or present an estimator as actual sales. Every quantitative output must retain product and variant identity; country, platform, currency, and period; source URL/export and collection date; metric definition; sample size and coverage; method and confidence; and a reproducible calculation path. Otherwise output `Not available`, `Not comparable`, or `To collect`.
+Never invent a number, fill a missing series with intuition, or present an estimator as actual sales. Every quantitative output must retain product and variant identity; country, platform, currency, and period; source URL/export and collection date; metric definition; sample size and coverage; method and confidence; and a reproducible calculation path. Record unavailable/incomparable fields in internal evidence. Apply `report-editorial-standard.md` to final outputs: omit unsupported analysis, use short markers only in necessary cells, and retain material decision conditions without acquisition-failure explanations.
 
 ## 1. Universal Evidence Ladder
 
@@ -50,7 +50,7 @@ Installed adapters do not upgrade their own evidence. A direct Amazon/Tmall List
 2. Choose a common monthly or weekly period. Never mix cumulative sold count with monthly sales.
 3. Collect actual data first; keep estimates and proxies separate.
 4. For modeled sales, retain provider, model/version, category, BSR inputs, run date, and historical coverage.
-5. Use low/base/high ranges and explain the interval.
+5. Use low/base/high ranges with a compact interval definition in the report and full assumptions internally. Do not invent a range around a point estimate without a defensible basis.
 6. Reconcile color/size variants, bundles, shared listings, returns, and duplicate channels.
 7. Aggregate only comparable rows and show included/excluded channel coverage.
 8. Calculate price-band unit/revenue share only from a common-source dataset.
@@ -105,7 +105,7 @@ For authorized Amazon sellers/vendors, the Customer Feedback API supplies ASIN/b
 4. Compare purchase triggers with failure modes.
 5. For a complete report, render positive and negative word clouds as required visual evidence, supported by the quantitative tables below. Follow `review-intelligence-standard.md` for weighting, thresholds, layout, and accessibility.
 
-Every word cloud must state corpus size, period, language, stop-word list/version, token rule, weighting, and translation/grouping status. Font size is not proof without an aspect table. Review analysis must remain visible even when data is missing; replace an unsupported cloud with a labeled keyword-signal view and collection plan.
+Every word cloud must have a compact caption naming usable/coded n, market/platform/population, period, language and unique-review weighting, plus material sampling limitations. Store the stop-word list/version, token rule and full translation/grouping audit internally. Font size is not proof without an aspect table. When evidence is insufficient, include only useful small-sample original observations or omit the unsupported cloud; collection plans do not enter the final report.
 
 ## 6. Positioning And Official Message Priority
 
@@ -146,7 +146,7 @@ Creator types: charging/electrical testing; smartphone/Apple ecosystem; general 
 
 Content codes: thin/light; speed test; heat/safety; magnet/fit; battery/capacity; compatibility; design/color/material; price/deal; comparison; unboxing; long-term use; complaint; service/warranty.
 
-Output both `share of posts` and `share of views/engagement`, with `n`, coverage, window, disclosure rate, and missing/private content. Do not infer paid collaboration from positive tone.
+Output `share of posts` and, when available on a comparable basis, `share of views/engagement`, with `n`, window and disclosure scope. Keep missing/private-content details internally; retain a brief material sample qualification when needed. Do not infer paid collaboration from positive tone.
 
 ## 10. Quality Gate
 
@@ -160,7 +160,7 @@ Output both `share of posts` and `share of views/engagement`, with `n`, coverage
 - Every complete report with a usable corpus has positive/negative clouds, a documented corpus, an aspect table, and product implications.
 - Official claims remain separate from independent performance evidence.
 - KOL/KOC shares come from a defined, deduplicated sample.
-- Missing evidence remains visible in conclusions and the collection plan.
+- Material evidence limitations remain as concise decision conditions. Gap inventories, collection plans, access failures and full audit records stay outside the final report.
 
 ## Public Method Sources
 

@@ -11,13 +11,16 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Iterable
 
+from overseas_feedback_adapters import adapt_known_record
+
 
 ALIASES = {
-    "review_id": ["review_id", "reviewid", "id", "评价id", "评论id"],
+    "review_id": ["review_id", "reviewid", "comment_id", "commentId", "cid", "rate_id", "id", "评价id", "评论id"],
     "review_permalink": ["review_permalink", "review_url", "permalink", "评论链接", "评价链接"],
     "review_title": ["review_title", "title", "headline", "评论标题", "评价标题"],
     "review_text_original": [
@@ -28,12 +31,16 @@ ALIASES = {
         "content",
         "text",
         "comment",
+        "comment_text",
+        "commentText",
+        "rateContent",
+        "rate_content",
         "评论内容",
         "评价内容",
         "评论文本",
         "评价文本",
     ],
-    "review_rating": ["review_rating", "rating", "stars", "star_rating", "score", "评分", "星级"],
+    "review_rating": ["review_rating", "rating", "stars", "star_rating", "评分", "星级"],
     "review_date": [
         "review_date_iso",
         "review_date_raw",
@@ -41,16 +48,22 @@ ALIASES = {
         "date",
         "created_at",
         "published_at",
+        "publishedAt",
+        "created_time",
+        "create_time",
+        "createTime",
+        "rateDate",
+        "datePublished",
         "评论日期",
         "评价日期",
     ],
-    "review_variant": ["review_variant", "variant", "variation", "style", "color", "size", "款式", "规格", "颜色"],
+    "review_variant": ["review_variant", "variant", "variation", "purchasedSku", "auctionSku", "productColor", "sku_info", "款式", "规格", "颜色"],
     "review_language": ["review_language", "language", "lang", "评论语言", "评价语言"],
-    "listing_id": ["listing_id", "asin", "item_id", "product_id", "sku", "商品id", "产品id"],
+    "listing_id": ["listing_id", "asin", "item_id", "itemId", "num_iid", "goods_id", "product_id", "sku_id", "商品id", "产品id"],
     "parent_listing_id": ["parent_listing_id", "parent_asin", "parent_id", "父asin", "父商品id"],
     "product_name": ["product_name", "product", "item_name", "name", "商品名称", "产品名称"],
     "marketplace": ["marketplace", "platform", "amazon_domain", "site", "平台", "站点"],
-    "country_or_region": ["country_or_region", "country", "region", "locale", "国家", "地区"],
+    "country_or_region": ["country_or_region", "store_country", "marketplace_country", "站点国家"],
     "source_provider": ["review_source_provider", "source_provider", "provider", "source", "数据源", "来源"],
     "source_skill": ["review_source_skill", "source_skill", "skill", "来源skill"],
     "page_or_cursor": [
@@ -77,6 +90,25 @@ ALIASES = {
     "global_review_flag": ["global_review_flag", "global_review", "is_global", "全球评价"],
     "helpful_votes": ["helpful_votes", "helpful", "helpful_count", "有用票数"],
     "media_count": ["review_media_count", "media_count", "image_count", "video_count", "媒体数量"],
+    "feedback_type": ["feedback_type", "evidence_type", "语料类型"],
+    "content_id": ["content_id", "note_id", "feed_id", "aweme_id", "status_id", "mid"],
+    "parent_comment_id": ["parent_comment_id", "reply_id", "root_comment_id"],
+    "product_key": ["product_key", "exact_model"],
+    "product_match_status": ["product_match_status"],
+    "experience_status": ["experience_status"],
+    "author_role": ["author_role"],
+    "disclosure_status": ["disclosure_status"],
+    "source_url_or_endpoint": ["source_url_or_endpoint", "review_source_url_or_endpoint", "source_url", "sourceUrl", "url"],
+    "raw_response_path": ["raw_response_path", "review_raw_response_path", "snapshot_path", "_input_path"],
+    "target_market": ["target_market"],
+    "review_origin_country": ["review_origin_country"],
+    "country_basis": ["country_basis"],
+    "channel_family": ["channel_family"],
+    "syndication_group_id": ["syndication_group_id"],
+    "original_review_id": ["original_review_id"],
+    "original_source": ["original_source"],
+    "parent_id_kind": ["parent_id_kind"],
+    "quote_handling": ["quote_handling"],
 }
 
 
@@ -114,41 +146,48 @@ def is_present(value: Any) -> bool:
 
 
 def canonical_value(flat: dict[str, Any], field: str) -> Any:
-    aliases = NORMALIZED_ALIASES[field]
-    candidates: list[tuple[int, Any]] = []
-    for key, value in flat.items():
-        if not is_present(value):
-            continue
-        leaf = key.rsplit(".", 1)[-1]
-        norm_full = normalized_key(key)
-        norm_leaf = normalized_key(leaf)
-        if norm_leaf in aliases:
-            candidates.append((0, value))
-        elif norm_full in aliases:
-            candidates.append((1, value))
-    return min(candidates, default=(99, None), key=lambda item: item[0])[1]
+    # Prefer exact top-level fields; nested user.id/user.content must never win.
+    direct = {normalized_key(key): value for key, value in flat.items() if "." not in key}
+    for alias in [field] + ALIASES[field]:
+        value = direct.get(normalized_key(alias))
+        if is_present(value):
+            return value
+    return None
 
 
 def canonicalize(record: dict[str, Any]) -> dict[str, Any]:
     flat = flatten_record(record)
-    return {field: canonical_value(flat, field) for field in ALIASES}
+    result = {field: canonical_value(flat, field) for field in ALIASES}
+    rating = record.get("reviewRating")
+    if not is_present(result["review_rating"]) and isinstance(rating, dict):
+        result["review_rating"] = rating.get("ratingValue")
+    return result
 
 
-def extract_record_list(value: Any) -> list[dict[str, Any]]:
+def extract_record_list(value: Any, inherited: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    context = dict(inherited or {})
     if isinstance(value, list):
-        return [row for row in value if isinstance(row, dict)]
-    if isinstance(value, dict):
-        for key in ("reviews", "results", "items", "records", "data", "output"):
-            if key in value:
-                rows = extract_record_list(value[key])
-                if rows:
-                    return rows
-        for child in value.values():
-            rows = extract_record_list(child)
-            if rows:
-                return rows
-        return [value]
-    return []
+        return [row for child in value for row in extract_record_list(child, context)]
+    if not isinstance(value, dict):
+        return []
+    for field in ("marketplace", "country_or_region", "listing_id", "product_key", "content_id", "feedback_type", "source_provider", "source_url_or_endpoint", "page_or_cursor", "sort_mode", "target_market", "review_origin_country", "country_basis", "raw_response_path", "product_match_status"):
+        item = canonical_value(value, field)
+        if is_present(item):
+            context[field] = item
+    adapted = adapt_known_record(value, context)
+    if adapted is not None:
+        return adapted
+    text = canonical_value(value, "review_text_original")
+    rows = [{**context, **value}] if is_present(text) and not isinstance(text, (dict, list)) else []
+    # Traverse every known payload branch, including replies, but not user/author objects.
+    for key in ("reviews", "comments", "rateList", "rate_list", "results", "items", "records", "data", "output", "item", "list", "replies", "sub_comments", "subComments"):
+        child = value.get(key)
+        child_context = dict(context)
+        if rows and key in {"replies", "sub_comments", "subComments"}:
+            child_context["parent_comment_id"] = canonical_value(value, "review_id")
+        if isinstance(child, (dict, list)):
+            rows.extend(extract_record_list(child, child_context))
+    return rows
 
 
 def parse_delimited(text: str, delimiter: str | None = None) -> list[dict[str, Any]]:
@@ -179,7 +218,7 @@ def parse_text(text: str, fmt: str, source_name: str) -> list[dict[str, Any]]:
     if selected == "json":
         return extract_record_list(json.loads(text))
     if selected == "jsonl":
-        return [json.loads(line) for line in text.splitlines() if line.strip()]
+        return [row for line in text.splitlines() if line.strip() for row in extract_record_list(json.loads(line))]
 
     try:
         return extract_record_list(json.loads(text))
@@ -188,7 +227,7 @@ def parse_text(text: str, fmt: str, source_name: str) -> list[dict[str, Any]]:
     try:
         rows = [json.loads(line) for line in text.splitlines() if line.strip()]
         if rows and all(isinstance(row, dict) for row in rows):
-            return rows
+            return extract_record_list(rows)
     except json.JSONDecodeError:
         pass
     return parse_delimited(text)
@@ -210,7 +249,7 @@ def load_inputs(paths: Iterable[str], fmt: str) -> tuple[list[dict[str, Any]], l
             text = path.read_text(encoding="utf-8-sig")
             source_name = str(path.resolve())
         parsed = parse_text(text, fmt, source_name)
-        rows.extend(parsed)
+        rows.extend({**row, "_input_path": source_name} for row in parsed)
         summaries.append({"source": source_name, "rows": len(parsed)})
     return rows, summaries
 
@@ -227,11 +266,11 @@ def compact_text(value: Any) -> str:
 def parse_rating(value: Any) -> float | None:
     if not is_present(value):
         return None
-    match = re.search(r"(?<!\d)([0-5](?:\.\d+)?)(?!\d)", str(value))
+    match = re.search(r"(?<!\d)([0-5](?:\.\d+)?)(?!\d)", str(value).replace(",", "."))
     if not match:
         return None
     rating = float(match.group(1))
-    return rating if 0 <= rating <= 5 else None
+    return rating if 1 <= rating <= 5 else None
 
 
 def parse_bool(value: Any) -> bool | None:
@@ -249,6 +288,12 @@ def parse_date(value: Any) -> str | None:
     if not is_present(value):
         return None
     text = normalize_text(value)
+    if re.fullmatch(r"\d{10}(?:\.\d+)?|\d{13}(?:\.\d+)?", text):
+        stamp = float(text) / (1000 if len(text.split(".")[0]) == 13 else 1)
+        try:
+            return datetime.fromtimestamp(stamp, timezone.utc).date().isoformat()
+        except (ValueError, OverflowError, OSError):
+            return None
     match = re.search(r"(20\d{2})[\-/\.年](\d{1,2})[\-/\.月](\d{1,2})", text)
     if match:
         try:
@@ -258,21 +303,30 @@ def parse_date(value: Any) -> str | None:
     try:
         return datetime.fromisoformat(text.replace("Z", "+00:00")).date().isoformat()
     except ValueError:
-        return None
+        try:
+            return parsedate_to_datetime(text).date().isoformat()
+        except (ValueError, TypeError, OverflowError):
+            return None
 
 
 def dedup_key(row: dict[str, Any], index: int) -> tuple[str, str]:
     review_id = normalize_text(row.get("review_id"))
     marketplace = normalize_text(row.get("marketplace")).lower()
     listing = normalize_text(row.get("listing_id") or row.get("parent_listing_id")).lower()
+    population = normalize_text(row.get("feedback_type")) or "unknown"
+    scope = normalize_text(row.get("content_id")) if population.startswith("social") else normalize_text(row.get("parent_listing_id") or row.get("listing_id"))
+    country = normalize_text(row.get("country_or_region"))
+    namespace = f"{marketplace}|{country}|{population}|{scope}"
+    if is_present(row.get("original_source")) and is_present(row.get("original_review_id")):
+        return "original_review_id", f'{namespace}|{row["original_source"]}|{row["original_review_id"]}'
     if review_id:
-        return "review_id", f"{marketplace}|{listing}|{review_id}"
+        return "review_id", f"{namespace}|{review_id}"
 
     title = compact_text(row.get("review_title"))
     body = compact_text(row.get("review_text_original"))
     if body or title:
         parts = [
-            marketplace,
+            namespace,
             listing,
             title,
             body,
@@ -283,6 +337,12 @@ def dedup_key(row: dict[str, Any], index: int) -> tuple[str, str]:
         digest = hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
         return "content_hash", digest
     return "row_fallback", f"row-{index}"
+
+
+def usable_text(row: dict[str, Any], min_length: int) -> bool:
+    text = compact_text(row.get("review_text_original"))
+    boilerplate = {"此用户未填写评价内容", "此用户未填写评价", "用户未及时作出评价系统默认好评", "系统默认好评", "默认好评", "好评", "很好", "不错", "满意"}
+    return len(text) >= min_length and text not in boilerplate
 
 
 def counter(values: Iterable[Any], limit: int = 50) -> dict[str, int]:
@@ -306,17 +366,47 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         key_methods[method] += 1
         groups[key].append((index, row, method))
 
-    unique_rows = [entries[0][1] for entries in groups.values()]
-    usable_rows = [
-        row for row in unique_rows
-        if len(compact_text(row.get("review_text_original"))) >= min_length
-    ]
+    unique_rows = []
+    for entries in groups.values():
+        # Keep the richest version, then fill missing metadata from duplicate captures.
+        ranked = sorted((entry[1] for entry in entries), key=lambda row: (len(normalize_text(row.get("review_text_original"))), sum(is_present(v) for v in row.values())), reverse=True)
+        merged = dict(ranked[0])
+        for row in ranked[1:]:
+            for key, value in row.items():
+                if not is_present(merged.get(key)) and is_present(value):
+                    merged[key] = value
+        unique_rows.append(merged)
+    def eligible(row):
+        kind = normalize_text(row.get("feedback_type"))
+        if row.get("author_role") in {"brand", "seller"}:
+            return False
+        if kind.startswith("social") and row.get("product_match_status") != "exact":
+            return False
+        if kind == "social_experience" and row.get("experience_status") != "firsthand":
+            return False
+        if is_present(row.get("product_match_status")) and row.get("product_match_status") != "exact":
+            return False
+        return usable_text(row, min_length)
+    usable_rows = [row for row in unique_rows if eligible(row)]
     meaningful_text_rows = sum(
-        len(compact_text(row.get("review_text_original"))) >= min_length for row in canonical
+        usable_text(row, min_length) for row in canonical
     )
     unique_count = len(unique_rows)
     usable_count = len(usable_rows)
     duplicate_count = raw_count - unique_count
+    populations = {normalize_text(row.get("feedback_type")) or "unknown" for row in usable_rows}
+    products = {normalize_text(row.get("product_key") or row.get("listing_id")) or "<missing>" for row in usable_rows}
+    marketplaces = {normalize_text(row.get("marketplace")) or "<missing>" for row in usable_rows}
+    countries = {normalize_text(row.get("country_or_region")) or "<unknown>" for row in usable_rows}
+    origins = {normalize_text(row.get("review_origin_country")) or "<unknown>" for row in usable_rows}
+    social_only = bool(populations) and populations <= {"social_comment", "social_experience"}
+    single_scope = len(populations) == len(products) == len(marketplaces) == len(countries) == len(origins) == 1 and "unknown" not in populations and "<missing>" not in products and "<missing>" not in marketplaces
+    def traceable(row: dict[str, Any]) -> bool:
+        url = normalize_text(row.get("review_permalink") or row.get("source_url_or_endpoint"))
+        content_scoped = not normalize_text(row.get("feedback_type")).startswith("social") or is_present(row.get("content_id"))
+        return bool(content_scoped and re.match(r"^https?://", url) and is_present(row.get("raw_response_path")) and (is_present(row.get("source_provider")) or is_present(row.get("source_skill"))))
+    traceable_count = sum(traceable(row) for row in usable_rows)
+    population_known = bool(populations) and populations <= {"ecommerce_review", "social_comment", "social_experience"}
 
     ratings = [parse_rating(row.get("review_rating")) for row in usable_rows]
     parsed_ratings = [value for value in ratings if value is not None]
@@ -351,6 +441,10 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         "source_provider",
         "page_or_cursor",
         "sort_mode",
+        "feedback_type",
+        "product_key",
+        "source_url_or_endpoint",
+        "raw_response_path",
     ):
         missing = sum(not is_present(row.get(field)) for row in usable_rows)
         missing_fields[field] = {"count": missing, "rate": rate(missing, usable_count)}
@@ -371,11 +465,11 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
     duplicate_source_examples.sort(key=lambda item: item["occurrences"], reverse=True)
 
     comparable_coverage = None
-    if args.displayed_total is not None and args.denominator_comparable and args.displayed_total > 0:
+    if args.displayed_total is not None and args.denominator_comparable and args.displayed_total > 0 and single_scope:
         comparable_coverage = round(usable_count / args.displayed_total, 4)
 
     observed_pages = {
-        normalize_text(row.get("page_or_cursor"))
+        f'{row.get("source_provider")}|{row.get("listing_id") or row.get("content_id")}|{row.get("sort_mode")}|{row.get("rating_filter")}|{normalize_text(row.get("page_or_cursor"))}'
         for row in canonical if is_present(row.get("page_or_cursor"))
     }
     star_band_count = len(set(star_bands))
@@ -396,17 +490,25 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         named_bias.append("global_review_mix")
     if args.stop_reason == "source_cap":
         named_bias.append("source_cap")
-    if missing_fields["review_variant"]["rate"] is not None and missing_fields["review_variant"]["rate"] > 0.5:
+    if not social_only and missing_fields["review_variant"]["rate"] is not None and missing_fields["review_variant"]["rate"] > 0.5:
         named_bias.append("variant_scope_unresolved")
     if not observed_pages and raw_count >= 20:
         named_bias.append("pagination_unverifiable")
     named_bias = sorted(set(named_bias))
+    if not single_scope and usable_count:
+        named_bias.append("mixed_or_unknown_scope")
+    if traceable_count < usable_count:
+        named_bias.append("incomplete_provenance")
+    if "<unknown>" in countries or "<unknown>" in origins:
+        named_bias.append("country_scope_unverified")
 
     severe_bias = any(bias in named_bias for bias in (
         "single_star_band",
         "helpful_or_top_only",
         "recent_only",
         "pagination_unverifiable",
+        "mixed_or_unknown_scope",
+        "incomplete_provenance",
     ))
     source_cap_blocks_census = (
         args.source_cap is not None
@@ -417,13 +519,12 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         usable_count >= 20
         and args.stop_reason == "source_exhausted"
         and comparable_coverage is not None
-        and comparable_coverage >= 0.95
+        and 0.95 <= comparable_coverage <= 1.0
+        and args.terminal_evidence
         and not source_cap_blocks_census
         and not severe_bias
     ):
         completeness = "census_like"
-    elif usable_count >= 100 and (star_band_count >= 2 or args.stop_reason == "source_exhausted") and not severe_bias:
-        completeness = "broad_stratified"
     elif usable_count >= 50 and not severe_bias:
         completeness = "directional"
     elif usable_count >= 20:
@@ -454,6 +555,14 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         issue("coverage_over_100_percent", "error", "Usable reviews exceed the stated same-scope denominator; check listing/variant/unit scope.")
     if args.stop_reason == "unknown":
         issue("unknown_stop_reason", "warning", "Collection stop reason is unknown.")
+    if args.stop_reason == "source_exhausted" and not args.terminal_evidence:
+        issue("terminal_evidence_missing", "warning", "Source exhaustion was declared without a terminal-state evidence reference.")
+    if not single_scope and args.denominator_comparable:
+        issue("mixed_denominator_scope", "error", "A single displayed denominator cannot cover mixed/unknown product, marketplace, or feedback populations.")
+    if not population_known:
+        issue("feedback_type_unresolved", "error", "Classify each row as ecommerce_review, social_experience, or social_comment before word clouds.")
+    if traceable_count < usable_count:
+        issue("provenance_incomplete", "error", "Each usable row needs an evidence URL, provider/Skill, and raw capture path.")
     for bias in named_bias:
         issue(f"bias_{bias}", "warning", f"Sampling bias detected or declared: {bias}.")
 
@@ -462,6 +571,9 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         "listing_id": counter(row.get("listing_id") for row in usable_rows),
         "marketplace": counter(row.get("marketplace") for row in usable_rows),
         "country_or_region": counter(row.get("country_or_region") for row in usable_rows),
+        "review_origin_country": counter(row.get("review_origin_country") for row in usable_rows),
+        "country_basis": counter(row.get("country_basis") for row in usable_rows),
+        "syndication_group_id": counter(row.get("syndication_group_id") for row in usable_rows),
         "rating": counter(str(value) if value is not None else None for value in ratings),
         "star_band": counter(star_bands),
         "variant": counter(row.get("review_variant") for row in usable_rows),
@@ -470,10 +582,13 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         "sort_mode": counter(row.get("sort_mode") for row in usable_rows),
         "verified_purchase": counter(parse_bool(row.get("verified_purchase_flag")) for row in usable_rows),
         "page_or_cursor": counter(row.get("page_or_cursor") for row in usable_rows),
+        "feedback_type": counter(row.get("feedback_type") for row in usable_rows),
+        "content_id": counter(row.get("content_id") for row in usable_rows),
+        "product_key": counter(row.get("product_key") for row in usable_rows),
     }
 
     return {
-        "audit_version": "1.0.0",
+        "audit_version": "2.1.0",
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "inputs": inputs,
         "parameters": {
@@ -484,12 +599,15 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
             "attempted_pages": args.attempted_pages,
             "successful_pages": args.successful_pages,
             "stop_reason": args.stop_reason,
+            "terminal_evidence": args.terminal_evidence,
         },
         "counts": {
             "raw_rows": raw_count,
             "rows_with_meaningful_text": meaningful_text_rows,
             "unique_rows_all": unique_count,
             "unique_usable_reviews": usable_count,
+            "unique_excluded_rows": unique_count - usable_count,
+            "traceable_usable_reviews": traceable_count,
             "duplicate_rows": duplicate_count,
             "duplicate_rate": rate(duplicate_count, raw_count),
             "observed_page_or_cursor_count": len(observed_pages),
@@ -508,11 +626,17 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         "coverage": coverage,
         "named_bias": named_bias,
         "completeness_label": completeness,
+        "completeness_note": "Automatic labels are conservative. broad_stratified requires human verification of time, variant, star and source strata; sample size alone never proves it.",
+        "population_groups": [
+            {"product_key": product, "feedback_type": population, "usable_n": sum(1 for row in usable_rows if normalize_text(row.get("product_key") or row.get("listing_id")) == product and (normalize_text(row.get("feedback_type")) or "unknown") == population)}
+            for product in sorted(products) for population in sorted(populations)
+        ],
         "issues": issues,
         "word_cloud_gate": {
-            "allowed": usable_count >= 20,
+            "allowed": usable_count >= 20 and traceable_count == usable_count and single_scope and population_known and not any(item["severity"] == "error" for item in issues),
             "mode": (
-                "robust_subject_to_coverage" if usable_count >= 100 and completeness in {"census_like", "broad_stratified"}
+                "blocked_fix_scope_or_provenance" if not single_scope or not population_known or traceable_count < usable_count or any(item["severity"] == "error" and item["code"] != "word_cloud_blocked" for item in issues)
+                else "robust_subject_to_coverage" if usable_count >= 100 and completeness in {"census_like", "broad_stratified"}
                 else "directional" if usable_count >= 50 and completeness != "limited"
                 else "exploratory" if usable_count >= 20
                 else "limited_keyword_signal_only"
@@ -528,7 +652,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("inputs", nargs="+", help="Review export paths, or '-' for stdin.")
     parser.add_argument("--format", choices=("auto", "csv", "tsv", "json", "jsonl"), default="auto")
     parser.add_argument("--out", help="Write JSON audit to this path; stdout is used when omitted.")
-    parser.add_argument("--min-text-length", type=int, default=8, help="Minimum compact text length for a usable review.")
+    parser.add_argument("--min-text-length", type=int, default=2, help="Minimum compact length; boilerplate is excluded separately. Short Chinese feedback is retained.")
+    parser.add_argument("--terminal-evidence", help="Path/URL of a saved terminal pagination state; required for census_like.")
     parser.add_argument("--displayed-total", type=int, help="Displayed text-review denominator, if known.")
     parser.add_argument(
         "--denominator-comparable",
@@ -540,7 +665,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--successful-pages", type=int)
     parser.add_argument(
         "--stop-reason",
-        choices=("source_exhausted", "target_reached", "source_cap", "budget_cap", "auth_wall", "blocked", "error", "unknown"),
+        choices=("source_exhausted", "target_reached", "source_cap", "budget_cap", "auth_wall", "waiting_for_user_login", "browser_unavailable", "rate_limited", "stalled", "blocked", "error", "unknown"),
         default="unknown",
     )
     return parser
@@ -555,6 +680,8 @@ def main() -> int:
         parser.error("--displayed-total must be positive")
     if args.source_cap is not None and args.source_cap < 1:
         parser.error("--source-cap must be positive")
+    if any(value is not None and value < 0 for value in (args.attempted_pages, args.successful_pages)):
+        parser.error("page counts cannot be negative")
     if (
         args.attempted_pages is not None
         and args.successful_pages is not None
