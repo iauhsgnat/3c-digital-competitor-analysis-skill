@@ -24,8 +24,19 @@ Use this skill to turn 3C/consumer-electronics competitor data into a decision-r
 - Do not manufacture category size, market share, monthly sales, review-rate, or budget-allocation precision. Keep gaps and collection plans in internal evidence; omit unsupported analysis from the final report and retain only decision-relevant qualifications.
 - Never label an estimator, rank, review count, site visitor, follower, or creator audience as actual sales or buyer demographics. Preserve source type and metric population.
 - Use one global methodology with country/platform adapters. Local sources may change, but definitions, provenance fields, confidence rules, and quality gates do not.
+- Use STP to define the relevant market and competitor set, then use 4P to check product, price, channel and promotion consistency. Select additional frameworks by the decision and available evidence; follow `references/strategy-frameworks.md`.
 - Treat installed ecommerce Skills as collection adapters only. Route each query through `references/ecommerce-search-sales-tool-routing.md`, retain provider definitions and paid-call costs, and let this Skill's evidence rules override any adapter examples or unsupported claims.
 - Follow `references/report-editorial-standard.md` for every final report. Show results, comparisons and actions with compact source/scope notes. Keep collection logs, failures, login attempts, audits and gap plans outside reader-facing files. Preserve material uncertainty; use direct language without formulaic contrasts or repeated summaries.
+
+## Strategy Framework Selection
+
+Read `references/strategy-frameworks.md` for product-positioning, market-entry, GTM, customer-journey or growth decisions. Use STP and 4P as core analytical checks; keep narrow price/spec/review requests scoped to the user's question.
+
+- Prefer AISAS for public-source search, comparison, review and launch-content research. Use 5A for trust and advocacy questions, or AIPL for audience operations with defined stage rules. Select one primary journey framework and reuse the evidence.
+- Use GROW 2.0 for growth and product-portfolio questions. Treat its factors as hypotheses unless transaction and customer data support measurement; new-product effects can overlap other growth factors.
+- Use FAST only with suitable audience/member data, and AARRR for app-connected hardware, subscriptions, DTC or other measurable usage/customer flows. Define activation and retention for the actual business.
+- Preserve model version, population, country, channel, period, event rules and denominators. Public touchpoint observations support content/path analysis, not measured customer transitions or causal attribution.
+- Keep framework-selection notes internal. In reports, show supported comparisons and actions within the existing chapters; preserve the standalone review section and word clouds when supported.
 
 ## Review Acquisition And Recovery
 
@@ -57,6 +68,7 @@ For China feedback, read `references/china-review-collection-playbook.md`. For A
    - For marketplace-heavy markets, compare platform roles: search-driven conversion, content commerce, official mall trust, live selling, brand flagship, discount events, and review mechanics.
    - Establish whether the market is enterable before recommending product moves: look for low concentration, white-label share, visible competitor pain points, platform growth, or underserved price/spec gaps.
    - Mark whether the analysis is a product-definition report, listing report, launch-entry report, or quick competitor scan.
+   - For strategic work, use STP to form evidence-backed need/scenario segments, select the target and explain competitor inclusion. Respect user-selected competitors; add a substitute only when it changes the decision. Distinguish intended positioning from user-perceived positioning.
 
 4. **Build The 3C Competitor Matrix**
    - Required internal fields: product, brand, SKU/model, marketplace ID, market/country, price, sales/traction, ranking, core specs, differentiators, missing/uncertain fields. The final matrix uses decision-relevant comparable rows; no dedicated gap inventory.
@@ -71,6 +83,7 @@ For China feedback, read `references/china-review-collection-playbook.md`. For A
    - For international work, compare domestic and overseas signals instead of assuming one market transfers directly.
    - Define 2-4 selling-point pillars by joining four facts: user pain point, competitor weakness, own-product advantage, and channel-ready proof.
    - Test target price feasibility against nearby anchors: direct same-price competitor, premium alternative, cheaper value competitor, and white-label floor.
+   - Check 4P consistency: connect the product trade-off, normal/deal price, channel/service promise and promoted proof. Link review themes to the affected decision; keep content-effect and growth claims within the available evidence.
    - If entering a local market, include channel allocation, KOL/content approach, compliance checklist, launch pricing, and milestone plan.
 
 6. **Build Demand, Lifecycle And Marketing Evidence**
@@ -87,6 +100,7 @@ For China feedback, read `references/china-review-collection-playbook.md`. For A
    - Treat official claims as intended positioning. Compare message order, repeated themes, proof strength, and caveats.
    - Label demographics as buyers, category buyers, site visitors, brand followers, or creator audiences. Never merge these populations.
    - Build launch and creator samples with explicit aliases, date windows, platforms, disclosure status, and deduplication rules.
+   - Select the relevant journey or growth framework using `references/strategy-frameworks.md`. Reuse the launch, creator and review records; distinguish observed actions, intended roles and measured outcomes.
 
 7. **Synthesize Outputs**
    - Use `references/output-templates.md` for the structure and `references/report-editorial-standard.md` for final editing and delivery boundaries.
@@ -109,6 +123,7 @@ For third-party ecommerce tools, record provider, endpoint or source page, metri
 
 ## When To Read References
 
+- Read `references/strategy-frameworks.md` for STP/4P strategy checks and for choosing AISAS, 5A, AIPL, GROW 2.0, FAST or AARRR in positioning, GTM, journey and growth tasks. It defines data conditions, 3C adaptations, source references and report placement.
 - Read `references/field-taxonomy.md` whenever building or normalizing a 3C product matrix.
 - Read `references/output-templates.md` whenever creating a report, spreadsheet plan, battle card, or recommendation memo.
 - Read `references/market-entry-method.md` whenever creating a market-entry report, country-specific launch strategy, localized selling-point system, or channel/KOL/compliance plan.

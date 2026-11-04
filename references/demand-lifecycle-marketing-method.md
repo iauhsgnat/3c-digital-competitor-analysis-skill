@@ -2,6 +2,8 @@
 
 Use this reference whenever a 3C competitor report asks for sales, price-band demand, lifecycle trends, review clouds, audience demographics, positioning, launch communications, or KOL/KOC analysis. The method is global: country-specific tools are adapters, not separate methodologies.
 
+For positioning, journey or growth decisions, read `strategy-frameworks.md`. It defines STP/4P checks and when to use AISAS, 5A, AIPL, GROW 2.0, FAST or AARRR. Reuse the evidence gathered here; model selection does not change source quality or metric definitions.
+
 ## Non-Negotiable Rule
 
 Never invent a number, fill a missing series with intuition, or present an estimator as actual sales. Every quantitative output must retain product and variant identity; country, platform, currency, and period; source URL/export and collection date; metric definition; sample size and coverage; method and confidence; and a reproducible calculation path. Record unavailable/incomparable fields in internal evidence. Apply `report-editorial-standard.md` to final outputs: omit unsupported analysis, use short markers only in necessary cells, and retain material decision conditions without acquisition-failure explanations.
@@ -99,7 +101,7 @@ Store review ID, product/listing ID, URL, date, rating, original text, language,
 
 For authorized Amazon sellers/vendors, the Customer Feedback API supplies ASIN/browse-node topics and monthly trends in supported markets including Japan. Access-controlled own-brand tools cannot be represented as public competitor coverage.
 
-1. Remove duplicates, spam, boilerplate, and shipping-only comments.
+1. Remove duplicates, spam and boilerplate. Route informative shipping/delivery-only comments to channel/service analysis with a separate scope and denominator; keep product-experience clouds focused on product evidence.
 2. Preserve original text and code 3C aspects: size/weight, speed, heat, battery, magnet, compatibility, material, reliability, safety, packaging, service, price/value.
 3. Report mention count, share of coded reviews, sentiment split, rating impact, and short evidence excerpts.
 4. Compare purchase triggers with failure modes.
@@ -160,6 +162,8 @@ Output `share of posts` and, when available on a comparable basis, `share of vie
 - Every complete report with a usable corpus has positive/negative clouds, a documented corpus, an aspect table, and product implications.
 - Official claims remain separate from independent performance evidence.
 - KOL/KOC shares come from a defined, deduplicated sample.
+- Content intent, observed actions and measured customer outcomes remain distinct. Stage migration requires linked populations, event definitions, periods and denominators; views, reviews and sales cannot be assembled into a cross-platform conversion funnel.
+- GROW 2.0 retains version and overlapping factors. FAST needs audience/member data; AARRR needs business-specific activation, retention cohorts and transaction definitions. Public observations support hypotheses, not invented growth attribution.
 - Material evidence limitations remain as concise decision conditions. Gap inventories, collection plans, access failures and full audit records stay outside the final report.
 
 ## Public Method Sources

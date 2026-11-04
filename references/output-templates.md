@@ -12,7 +12,7 @@ Apply `report-editorial-standard.md` before delivery. Select supported, relevant
 Generated: [date]
 Scope: [category, country, marketplace, source files/URLs]
 
-## Bottom Line
+## Decision
 [3-5 sentences: what the market rewards, where the opportunity is, and what the product team should do.]
 
 ## Key Findings
@@ -83,6 +83,35 @@ Platform roles:
 Implication:
 [What this means for product definition, price, claims and channel priority.]
 ```
+
+## Target Needs And Competitor Strategy
+
+For product-definition, positioning or market-entry decisions, read `strategy-frameworks.md`. Use the following comparisons where they add a decision. Fit the results into existing chapters; local price/spec/review tasks do not require a full strategy expansion.
+
+```markdown
+## 目标需求与定位
+
+| 需求/场景 | 用户任务与取舍 | 需求证据 | 相关竞品/替代方案 | 优先方向及条件 |
+|---|---|---|---|---|
+
+定位建议：[目标需求、产品利益、相对方案和支持证据]
+
+## 竞品打法比较
+
+| 竞品 | 产品取舍 | 常态/促销价格 | 渠道与服务 | 主推内容及证明 | 对我方的影响 |
+|---|---|---|---|---|---|
+
+## 购买疑虑与竞品回应
+
+| 需求/疑虑 | 原文或搜索证据 | 竞品内容与证明 | 购买/服务入口 | 我方动作 |
+|---|---|---|---|---|
+```
+
+Keep brand-intended and user-perceived positioning distinct. A spec chart is a parameter map unless user research supports a perceptual map. Review shares cannot quantify segment size.
+
+For journey analysis, reuse the official-message, launch and creator samples below. Choose AISAS, 5A or AIPL according to the decision. Show content/proof/action findings; only include stage counts or transitions when the underlying populations and periods support them. Keep model selection and search logs internal.
+
+For a growth task, report the evidence, implication and action for supported GROW 2.0 directions. Use FAST only with appropriate audience/member data and AARRR with defined business events and cohorts. Unsupported rows can be omitted; suggested measurements must be labeled as suggestions. Do not create a model scorecard, artificial funnel or mandatory cross-model grid.
 
 ## Price / Spec Map
 
@@ -480,6 +509,7 @@ Contents
 1.1 Ecommerce and consumer context
 1.2 Platform/channel landscape
 1.3 Category boundary and entry implication
+    [Include supported target needs/scenarios and strategic competitor scope.]
 
 ## Chapter 2. [Category] Competitor Analysis
 2.1 Category growth and concentration (only when sourced)
@@ -488,6 +518,7 @@ Contents
 2.4 Price-band map
 2.5 Review findings, word clouds and pain points
 2.6 User scenarios and local-language keywords
+    [Integrate competitor-strategy and buying-question comparisons where useful.]
 
 ## Chapter 3. Product Selling Points And Differentiation
 3.1 Own-product parameter overview
@@ -495,6 +526,7 @@ Contents
 3.3 Two to four supported selling-point pillars
 3.4 Strength/risk analysis
 3.5 Price feasibility and position
+    [Connect target need, product trade-off, price anchors and positioning proof.]
 3.6 Localized claim system
 
 ## Chapter 4. Market Entry Strategy
@@ -503,6 +535,7 @@ Contents
 4.3 KOL/KOC content matrix
 4.4 Compliance, service, and listing trust checklist
 4.5 Launch milestones
+    [Use the selected journey/growth framework only for supported channel, content and service actions.]
 
 Closing Decision
 - Enter / enter conditionally / hold.
@@ -525,3 +558,4 @@ For output specifications and evidence guardrails, read `report-production-stand
 - Local-language claims preserve the original phrase and include a plain translation.
 - Compliance and service obligations are flagged before launch recommendations become final.
 - Final output contains results and necessary provenance, with no process narrative, gap plan, empty section or repeated conclusion; only final files are delivered.
+- Framework results fit the task and existing chapters. Target segments have evidence; journey metrics have valid populations and denominators; growth effects are not double-counted. Review analysis and word clouds retain their required weight.

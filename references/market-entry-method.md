@@ -4,6 +4,8 @@ Use this reference when a 3C competitor analysis must support a country launch, 
 
 Apply `report-editorial-standard.md` to final reports. The evidence chain guides internal research; reader-facing chapters contain supported results and decisions. Keep source ledgers, full review audits and data-gap/collection plans in internal work files.
 
+Read `strategy-frameworks.md` for strategic work. Use STP to define need/scenario segments, the target and competitor inclusion; distinguish brand-intended positioning from user perception. Use 4P to check the product trade-off, realized price, channel/service promise and promoted proof. Keep buyer demographics and segment size evidence-based.
+
 ## Core Evidence Chain
 
 Build the report in this order:
@@ -23,6 +25,7 @@ Build the report in this order:
    - Interpret concentration: high concentration means harder entry; low concentration or high white-label share can signal room for a trusted challenger.
 
 4. **Competitor SKU Matrix**
+   - Explain inclusion against the target need and scenario. Complete user-selected competitors first; add relevant direct alternatives or price anchors when they affect the decision.
    - Normalize top SKUs by platform, price, specs, dimensions/weight, rating, review count, estimated monthly sales, and source date.
    - Include own product in the same matrix when parameters are known.
    - Keep list price, street price, promo price, and local currency/USD conversions separate.
@@ -58,6 +61,7 @@ Build the report in this order:
    - Build claims by scenario, not only by spec.
    - Include local-language wording, translation, best channel, supporting evidence, and compliance/review risk.
    - Separate hero slogan, competitor-comparison claim, trust claim, scenario claim, and promo claim.
+   - Connect relevant review themes and buying questions to claims and proof. A frequent concern supports a candidate barrier; its conversion effect needs behavioral evidence, research or an experiment.
 
 10. **Market Entry Plan**
    - Convert analysis into launch actions:
@@ -67,6 +71,7 @@ Build the report in this order:
      - compliance checklist,
      - local service and warranty plan,
      - launch timeline and milestones.
+   - Select one journey framework for the task: AISAS for search/comparison, 5A for trust/advocacy, or AIPL for defined audience operations. Reuse content and review records; compare observed actions and proof. Calculate transitions only with suitable linked behavior data. Use GROW 2.0, FAST or AARRR only when the growth question and evidence justify them.
 
 ## Recommended Report Structure
 
@@ -101,6 +106,8 @@ When the requested output is a complete analysis report, organize the same logic
 4. **Market Entry Strategy**: competitive wedge, channel plan, content/KOL plan, compliance/service checklist, milestones, and a closing decision.
 
 Place a one-sentence "decision implication" after each major table. This converts data into an action without hiding uncertainty. Use `references/report-production-standard.md` for page order, table treatment, and webpage/print requirements.
+
+Put target needs and market boundaries in Chapter 1, competitor strategies and buying questions in Chapter 2, positioning and product/price trade-offs in Chapter 3, and channel/content/service actions in Chapter 4. Combine overlapping conclusions. Frameworks do not add mandatory chapters or reduce the review-analysis requirement.
 
 ## Data Source Map
 
