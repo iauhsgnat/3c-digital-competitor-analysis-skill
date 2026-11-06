@@ -4,6 +4,8 @@ Use this reference whenever a 3C competitor report asks for sales, price-band de
 
 For positioning, journey or growth decisions, read `strategy-frameworks.md`. It defines STP/4P checks and when to use AISAS, 5A, AIPL, GROW 2.0, FAST or AARRR. Reuse the evidence gathered here; model selection does not change source quality or metric definitions.
 
+For every missing-data route, follow `data-acquisition-fallback.md`: autonomous collection first, then a required user-login/verification assistance request if necessary information is still unavailable, then commercial API proposals after the user's refusal, confirmed unavailable handoff or unsuccessful login. Evidence grades do not set the execution order. Existing provider keys and trial credits do not skip the assistance step.
+
 ## Non-Negotiable Rule
 
 Never invent a number, fill a missing series with intuition, or present an estimator as actual sales. Every quantitative output must retain product and variant identity; country, platform, currency, and period; source URL/export and collection date; metric definition; sample size and coverage; method and confidence; and a reproducible calculation path. Record unavailable/incomparable fields in internal evidence. Apply `report-editorial-standard.md` to final outputs: omit unsupported analysis, use short markers only in necessary cells, and retain material decision conditions without acquisition-failure explanations.
@@ -152,6 +154,7 @@ Output `share of posts` and, when available on a comparable basis, `share of vie
 
 ## 10. Quality Gate
 
+- Missing necessary information has autonomous-route evidence and a user-login assistance decision before commercial escalation. Awaiting an answer does not mean refusal; login refusal does not authorize API spending. Provider suggestions remain in the conversation, outside the result report.
 - No proxy is labeled actual sales; no partial sum is national total.
 - No provider field with undocumented methodology is silently renamed to monthly sales.
 - No overlapping Canopy, Jungle Scout, SellerSprite, ClawEC, EarlyData, or DianLeiDa rows are added together.

@@ -2,7 +2,7 @@
 
 Use this reference before collecting, importing, or analyzing customer reviews. Its purpose is to build a sufficiently broad, auditable review corpus for 3C competitor analysis without confusing rating totals, platform summaries, search snippets, or a few visible top reviews with the underlying review population.
 
-For China ecommerce/social execution, read `china-review-collection-playbook.md`; for included, adapted collection helpers, read `bundled-review-adapters.md`. Try suitable public and existing authorized routes before user-assisted login. An authentication failure in anonymous HTTP, a JS shell, an unavailable browser, or a missing API key describes that route only, not platform-wide unavailability.
+For China ecommerce/social execution, read `china-review-collection-playbook.md`; for included helpers, read `bundled-review-adapters.md`. Apply `data-acquisition-fallback.md`: autonomous noncommercial collection and existing exports/sessions first; request user login/verification when necessary evidence is still missing; commercial providers only after the assistance outcome. An anonymous HTTP failure, JS shell, unavailable browser or missing API key describes that route only, not platform-wide unavailability.
 
 For overseas execution, read `overseas-review-collection-playbook.md`: Amazon, Europe/APAC/India storefronts, Facebook, Instagram, TikTok, YouTube and forums. Separate storefront and review-origin country, keep local language, handle retailer syndication and forum reply/quote scope. The normalizer supports YouTube/Reddit/Discourse exports through `scripts/overseas_feedback_adapters.py`.
 
@@ -19,6 +19,8 @@ Collection manifests, attempt ledgers, audit tables, stop reasons and gap plans 
 - Search snippets, marketplace AI summaries, "customers say" summaries, and unsourced keyword lists are discovery aids only. They are not review records and must not enter word-cloud frequencies.
 
 ## Source Ladder
+
+Grades describe evidence, not execution order. Commercial APIs and managed paid collectors are third-stage options even when already installed, funded or offering a free trial. A usable existing export or cache can be reused before new collection.
 
 | Grade | Source Type | Allowed Use | Main Limitation |
 |---|---|---|---|
@@ -46,11 +48,11 @@ When looking for a LinkFox review adapter:
 
 ## Amazon Source Route
 
-The source catalog below describes capabilities, not a requirement to buy a service or log in first. Try public original text/markup and a rendered browser, then suitable existing tools, authorized exports/APIs and existing sessions. New user login is the final recovery option after independent routes fail or are unavailable. Prefer a broader available authorized source over repeatedly exhausting a tiny public sample.
+Use public original text/markup, rendered browsers, noncommercial tools, eligible no-new-cost platform APIs and existing exports/sessions first. When necessary review text remains missing, explicitly request user-assisted login/verification and wait for the answer. After refusal, a confirmed unavailable handoff or unsuccessful authorized login, propose suitable commercial sources under `data-acquisition-fallback.md`. The following entries are a capability catalog; their numbers do not override that order.
 
 1. **Identity and denominator**: verify the exact ASIN, parent/child scope, locale, visible rating count, text-review count if separately shown, rating histogram, and review-page URL.
 2. **User-owned account insight**: Amazon's official [Customer Feedback API](https://developer-docs.amazon.com/sp-api/docs/customer-feedback-api) can provide review/return insights for authorized sellers and vendors. Treat it as first-party topic evidence for the authorized catalog, not as a public competitor review-text API. Verify current marketplace, language, refresh, and role limits at runtime.
-3. **Canopy through `$amazon-data`**: Canopy documents paginated Amazon review records, review text/media fields, and rating/verified/keyword filters. Its current public page describes a provider cap of up to 500 reviews per ASIN; verify the live [reviews API](https://www.canopyapi.co/amazon-reviews-api), [OpenAPI schema](https://rest.canopyapi.co/), plan, cap, and pagination before each project.
+3. **Canopy through `$amazon-data`**: Canopy documents Amazon review text, media, filters and pagination. The [reviews API](https://www.canopyapi.co/amazon-reviews-api) currently describes signed-in marketplace-cookie requirements for paginated reviews and US top reviews, plus a typical exposed-list cap. Verify current docs, plan, cap and fields. Use it at the commercial stage only; user refusal of platform login may leave cookie-dependent routes unsuitable. Separate third-party session-transfer consent from local-login consent.
 4. **Rainforest API**: use documented `type=reviews` or `type=critical_reviews` requests and preserve `page`, `max_page`, `next_page_token`, position, and credit cost. Follow the provider's current [review parameters](https://docs.trajectdata.com/rainforestapi/product-data-api/parameters/common) and [pagination rules](https://docs.trajectdata.com/rainforestapi/product-data-api/pagination).
 5. **Bright Data**: prefer a pre-built Amazon dataset/scraper over a custom collector when available. Preserve asynchronous job/snapshot IDs, trigger parameters, status polls, output schema, and raw export. The workflow is adapted from the official MIT-licensed [Bright Data skills repository](https://github.com/brightdata/skills).
 6. **Apify/community actors**: use only after validating the actor's current schema, marketplace support, page depth, session requirements, price, and recent successful runs. Community actors such as the [Scrape Badger Amazon Reviews Scraper](https://apify.com/scrape.badger/amazon-reviews-scraper) advertise star/verified/sort filters and pagination, but behavior is not an Amazon guarantee. Some anonymous collectors expose only a small inline top-review sample, so a successful run can still be severely visibility-biased.
@@ -63,9 +65,9 @@ Do not add records from several providers and report the sum as independent revi
 For Rakuten, Yahoo Shopping, Shopee, Lazada, TikTok Shop, Tokopedia, Taobao, Tmall, JD, eBay, Walmart, Best Buy, regional retailer sites, and other channels:
 
 1. Try public original text, normal page-loaded data and allowed rendered-browser collection; save usable records before further attempts.
-2. Check existing review tools, user-authorized exports, documented APIs, licensed providers and existing sessions for review-level records and pagination. Do not require a new paid service or credential as the default first step.
-3. After suitable independent routes fail or are unavailable, save a checkpoint and request user login only when it will unlock a usable route. Verify that same session and resume.
-4. If only aggregate rating/review counts are available, preserve them as listing context and record the absent corpus internally. Do not generate a cloud or a reader-facing failure narrative.
+2. Check noncommercial review tools, user-authorized existing exports, eligible no-new-cost platform APIs and existing sessions for original records and pagination. Save useful batches.
+3. When necessary evidence remains missing, save a checkpoint, provide the target link and request user permission/help for login or verification. Wait for the answer; no interactive browser still requires offering a workable login/export handoff. If allowed, verify the same session and resume.
+4. After refusal, confirmed unavailable handoff or unsuccessful authorized login, propose matching commercial sources from `data-acquisition-fallback.md`, including GUAIKEI/SocialDataX for documented social fields or LinkFox/Canopy/ClawEC for their documented ecommerce fields. Obtain any missing scope/cost authorization. If only counters remain available, retain them as context and omit unsupported clouds; keep escalation records out of the report.
 5. Do not transfer one marketplace's sample to another marketplace or country. Global reviews, translated reviews, cross-border listings, and syndicated retailer reviews require explicit flags.
 
 The global method is stable even when providers change: `identity -> denominator -> source validation -> paginated collection -> deduplication -> completeness audit -> balanced analysis`.
@@ -129,7 +131,7 @@ For every request/page, keep a ledger:
 - Continue while the source reports a next page/cursor and the page adds new review IDs, unless the approved target or cost boundary is reached.
 - For asynchronous providers, store job/snapshot ID and resume polling/fetching the same job. Do not silently restart and double-charge.
 - Do not silently change ASIN, locale, sort mode, rating filter, postal code, page size, or provider after an empty/failed response.
-- Record one explicit stop reason: `source_exhausted`, `target_reached`, `source_cap`, `budget_cap`, `auth_wall`, `waiting_for_user_login`, `browser_unavailable`, `rate_limited`, `stalled`, `blocked`, `error`, or `unknown`. User-assisted login is the final recovery option after suitable independent routes, not the first collection step.
+- Record one explicit stop reason: `source_exhausted`, `target_reached`, `source_cap`, `budget_cap`, `auth_wall`, `waiting_for_user_login`, `browser_unavailable`, `rate_limited`, `stalled`, `blocked`, `error`, or `unknown`. If necessary evidence is still missing after autonomous routes, request and wait for user-assisted login/verification before commercial escalation. Record user decisions separately from the collection stop reason.
 - `source_exhausted` requires a documented terminal state such as `has_next_page = false`, no next cursor, or the platform's last page, plus zero new unique IDs on any validation retry. A provider cap is `source_cap`, not source exhaustion.
 
 ## Required Review-Level Fields

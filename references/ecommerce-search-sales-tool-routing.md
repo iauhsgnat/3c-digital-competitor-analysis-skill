@@ -10,6 +10,10 @@ For Europe/APAC/India storefront choice, Amazon public-review routes, overseas s
 
 Treat every external Skill as a data adapter, not as the analytical authority. The `3c-digital-competitor-analysis` evidence ladder, field taxonomy, comparability rules, and report quality gates always take precedence. Never copy a tool's sample numbers, generic BSR ranges, or marketing claims into a report.
 
+Read `data-acquisition-fallback.md` before choosing a data route. Required order: autonomous noncommercial collection and existing exports/caches -> request user-assisted login/verification when necessary data is still missing -> commercial-provider proposals after the user's refusal, confirmed unavailable handoff or unsuccessful authorized login. Wait for the login-assistance answer; silence is not refusal. Provider keys, subscriptions and trial credits do not skip this order. Source quality grades are independent of acquisition priority.
+
+The fallback catalog covers GUAIKEI, SocialDataX, LinkFox, Canopy and ClawEC, with official entry links, verification status and field-specific limits. Mention the best-fitting 1-2 candidates in the conversation after the login-assistance step. Catalog inclusion does not install tools, authorize a purchase or confirm a working endpoint.
+
 ## LinkFoxSkill CLI Source
 
 The LinkFox adapters in this routing guide originate from the official [LinkfoxSkill installation guide](https://skill.linkfox.com/cli/install.md).
@@ -56,6 +60,8 @@ Provider costs and availability can change. Record the cost shown at call time a
 
 ## Universal Query Sequence
 
+Steps below organize identity and evidence. Commercial adapters named in any step remain gated by `data-acquisition-fallback.md`; use public search and existing session/data paths first, then request user assistance when they are insufficient.
+
 1. **Freeze identity**: record brand, exact model, listing ID/ASIN/item ID, parent-child/variant structure, bundle, seller, marketplace, country, and target period.
 2. **Discover**: use search engines and marketplace search adapters to find official pages, live listings, category nodes, local names, and candidate IDs.
 3. **Verify the Listing**: open the underlying marketplace page and capture visible facts with URL and collection timestamp.
@@ -67,17 +73,19 @@ Provider costs and availability can change. Record the cost shown at call time a
 
 ## Amazon Route
 
-Use this order unless the user supplies better first-party data:
+Apply the acquisition order first. The commercial adapters below become options only after the user-login assistance step has a recorded outcome, unless the user explicitly changes that order:
 
-1. Use `$amazon-product-search` or search discovery to locate exact ASINs. Treat ClawEC `sales` as an opaque provider metric until documented.
-2. Use `$amazon-product-scraper` or the available browser to verify the live Listing, variant identity, price, review count, BSR, seller, and visible claims.
-3. Use `$amazon-data` when a Canopy key is available for structured product, review, offer, stock, or provider-estimate data. For reviews, verify current endpoint, marketplace, page/cursor behavior, filters, plan, and provider cap; do not equate the returned rows with the Listing's displayed review total.
+1. Use public search to locate exact ASINs, then `$amazon-product-scraper` or the available browser to verify variant identity, price, review count, BSR, seller and claims. Reuse valid existing exports and sessions.
+2. If necessary data remains missing, request and wait for user-assisted login/verification. Verify the same session and resume if allowed; record a refusal, confirmed unavailable handoff or unsuccessful login attempt before commercial escalation.
+3. At the commercial stage, consider ClawEC `$amazon-product-search` or Canopy `$amazon-data` for documented fields within authorized scope and budget. Treat ClawEC `sales` as an opaque provider metric until documented. For Canopy reviews, verify endpoint, marketplace, session-cookie requirements, pagination, filters, plan and cap; returned rows are not the Listing's total. A local-login grant does not authorize sending cookies to a provider.
 4. Use `$linkfox-junglescout-sales-estimates` for date-level ASIN estimates when trend/lifecycle analysis justifies the paid call.
 5. Use `$linkfox-sellersprite-market-statistics` only after the category node is verified and category-level context is needed.
 
 Do not add Canopy, Jungle Scout, SellerSprite, and ClawEC estimates together. For the same ASIN/channel/period, select one primary estimate and show others as a variance band or sensitivity comparison.
 
 ## Taobao, Tmall And 1688 Route
+
+Follow the same autonomous -> required login-assistance request -> commercial-provider order. A tool's installed status does not exempt EarlyData, LinkFox or another credit-based provider from that gate.
 
 1. Use `$tmall-hot-trend` or `$taobao-product-research` to verify visible titles, shops, prices, promotions, variants, review counts, and displayed sales labels.
 2. Use `$get-tb-month-sale` only for the exact item ID and preserve the provider field `biz30day`, rolling period, query date, and EarlyData label.
@@ -90,11 +98,12 @@ Public counters may be cumulative, rolling, campaign-specific, or variant-combin
 
 Before a paid or credentialed call:
 
-1. Confirm the exact question, marketplace, IDs, date range, and expected number of calls.
-2. Check whether the required environment variable exists without printing its value.
-3. Tell the user when a planned batch may consume multiple paid calls or credits.
-4. Reuse a valid same-parameter cache when the source Skill supports it.
-5. Do not automatically retry a paid call with changed keywords, nodes, dates, postal codes, pages, or ASINs after failure/empty results.
+1. For commercial providers, verify the same-scope autonomous attempt and user-login assistance outcome under `data-acquisition-fallback.md`. If assistance is awaiting a reply, continue other independent work; do not start commercial data calls. An existing task-specific authorization or explicit change of order applies within its scope.
+2. Confirm the exact question, marketplace, IDs, date range, and expected number of calls.
+3. Check whether the required environment variable exists without printing its value.
+4. Tell the user the provider, fields, likely calls/credits and budget limit. Obtain service/scope/cost authorization if not already given; login refusal does not supply that authorization. Do not purchase, recharge or subscribe without the corresponding request.
+5. Reuse a valid same-parameter cache when the source Skill supports it.
+6. Do not automatically retry a paid call with changed keywords, nodes, dates, postal codes, pages, or ASINs after failure/empty results.
 
 Never include API keys, cookies, auth headers, or logged-in session data in reports, raw exports, screenshots, or source ledgers.
 
@@ -137,6 +146,7 @@ For every adapter result, retain:
 
 ## Quality Gate
 
+- Necessary missing data triggers a concrete user-login/verification request after autonomous collection; commercial proposals/calls have the preceding outcome recorded. No reply is not refusal, and login refusal is not billing approval.
 - Search snippets are not cited as product or sales evidence.
 - Every sales number identifies actual, observed public counter, provider estimate, forecast, or proxy.
 - Different estimators for the same channel are compared, not summed.

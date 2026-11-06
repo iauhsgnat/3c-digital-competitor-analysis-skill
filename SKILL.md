@@ -1,6 +1,6 @@
 ---
 name: 3c-digital-competitor-analysis
-description: Analyze 3C and consumer-electronics competitors for product planning and GTM decisions. Use for domestic or global competitor reports, traceable sales and lifecycle analysis, specs and pricing matrices, customer reviews and word clouds, positioning and launch/KOL research. Covers Amazon, European/APAC/Indian ecommerce, China platforms, Facebook, Instagram, TikTok, YouTube and forums. Includes public-first acquisition, original-feedback parsing, country and population checks, failure diagnosis and last-resort user-assisted login recovery.
+description: Analyze 3C and consumer-electronics competitors for product planning and GTM decisions. Use for domestic or global competitor reports, traceable sales and lifecycle analysis, specs and pricing matrices, customer reviews and word clouds, positioning and launch/KOL research. Covers Amazon, European/APAC/Indian ecommerce, China platforms, Facebook, Instagram, TikTok, YouTube and forums. Includes autonomous collection, required user-login assistance when needed, commercial-API fallback, original-feedback parsing and source audits.
 ---
 
 # 3C Digital Competitor Analysis
@@ -38,13 +38,23 @@ Read `references/strategy-frameworks.md` for product-positioning, market-entry, 
 - Preserve model version, population, country, channel, period, event rules and denominators. Public touchpoint observations support content/path analysis, not measured customer transitions or causal attribution.
 - Keep framework-selection notes internal. In reports, show supported comparisons and actions within the existing chapters; preserve the standalone review section and word clouds when supported.
 
+## Data Acquisition Order
+
+Read `references/data-acquisition-fallback.md` before sourcing missing product, price, sales, history, review, social or audience data. Apply this order per data scope: autonomous collection -> user-assisted login/verification -> commercial API fallback.
+
+- First try suitable public pages, rendered browsers, noncommercial tools, existing sessions, eligible no-new-cost platform APIs and existing exports/caches. Save usable evidence and the actual route outcomes.
+- When necessary information remains unavailable, explicitly request the user's permission and help to log in/verify, then wait for their answer. This request is required even when the current environment lacks an interactive browser: offer the real target URL and a workable session/export option. Do not treat silence as refusal.
+- If the user declines, confirms they cannot complete the handoff, or an authorized login attempt still fails, propose suitable API sources with links, supported fields, access conditions and cost. Existing keys, subscriptions or trial credits do not bypass the login-assistance step. Respect an explicit task-specific change of order and previously recorded decisions for the same scope.
+- The candidate catalog covers GUAIKEI, SocialDataX, LinkFox, Canopy and ClawEC. Check actual docs and schema; a candidate is not an installed tool or a verified data result. User refusal of login is not authorization to buy, recharge or consume API credits. Use paid calls only within the user's authorized service, scope and budget.
+- Keep requests and API suggestions in the conversation, and the escalation record in internal work files. Reports retain sourced results, necessary scope and material decision conditions.
+
 ## Review Acquisition And Recovery
 
 For China feedback, read `references/china-review-collection-playbook.md`. For Amazon, European/APAC/Indian ecommerce, Facebook, Instagram, TikTok, YouTube or forums, read `references/overseas-review-collection-playbook.md`. When using included readers, read `references/bundled-review-adapters.md`; it covers Amazon, Taobao, Xiaohongshu, public markup and overseas structured exports.
 
-- Try public original text, publicly loaded structured data, rendered pages, existing review tools, authorized API/export data and existing sessions before asking the user to log in. Follow the available capabilities; do not invent endpoints or credentials.
+- Try public original text, publicly loaded structured data, rendered pages, noncommercial review tools, eligible no-new-cost platform APIs, existing exports and sessions first. Commercial provider calls follow the Data Acquisition Order above, including trial credits; do not invent endpoints or credentials.
 - Diagnose the actual failure: 200/empty shell -> browser rendering; missing product ID -> verify the real detail page; login redirect -> alternate public/authorized routes first; missing API key -> tool unavailable. None alone proves that all platform reviews are inaccessible.
-- Request user-assisted login only after suitable independent routes fail or are unavailable. Save a checkpoint, open a usable login entry, explain the one user action required, verify the same session after login and resume. See the playbook for browser-unavailable recovery.
+- After suitable independent routes fail or are unavailable and necessary review evidence remains missing, request user-assisted login/verification before proposing commercial collection. Save a checkpoint, provide a usable login entry, wait for the user's decision, verify the same session after login and resume. Follow `references/data-acquisition-fallback.md` for refusals, no-browser handoffs and subsequent API options.
 - Save batches before scrolling virtual lists; separate ecommerce reviews, firsthand social experiences and discussion comments. Keep a per-platform attempt ledger and original evidence. Never replace missing review text with summaries or search snippets.
 - Normalize exports with `scripts/normalize_review_export.py`, audit each product/platform/population with `scripts/audit_review_corpus.py`, then count explicitly coded original phrases with `scripts/build_review_terms.py`. Retain short informative Chinese feedback and negation. Do not pool social comments into buyer-review rates.
 - For overseas work, separate storefront country, explicit review-origin country and target market. Preserve unknown origin; do not infer buyers' location from language or the creator's audience. Keep syndicated reviews linked across retailers and count only verified independent evidence in a combined view.
@@ -62,6 +72,7 @@ For China feedback, read `references/china-review-collection-playbook.md`. For A
    - When live ecommerce search or sales data is needed, load `references/ecommerce-search-sales-tool-routing.md` before choosing an installed adapter.
    - When reviews, ratings, customer pain points, or word clouds are needed, load `references/review-collection-source-routing.md` before collecting or importing review data.
    - Record source, marketplace, country, date, sample period, estimate method, and confidence for each data family.
+   - Follow `references/data-acquisition-fallback.md` for missing data. Record autonomous attempts and the user's login-assistance decision before commercial-provider escalation.
 
 3. **Build The Market Lens**
    - Capture country/region size, ecommerce penetration, category growth, platform share, online/offline split, and relevant compliance or service obligations.
@@ -91,7 +102,7 @@ For China feedback, read `references/china-review-collection-playbook.md`. For A
    - Read `references/ecommerce-search-sales-tool-routing.md` whenever the task requires current product search, Amazon/Alibaba/1688 data, competitor sales estimates, category-node statistics, price-volume history, forecasting, or ecommerce export.
    - Read `references/review-collection-source-routing.md` whenever collecting reviews from LinkFox, Canopy, Rainforest, Bright Data, Apify, marketplace pages, platform exports, or any other external adapter. Do not assume that a field labeled `reviews` contains a complete review corpus.
    - Prefer exact listing IDs and one primary sales source per channel. Use additional providers as sensitivity checks, never as additive sales.
-   - Before credentialed or paid calls, confirm scope, check required environment variables without exposing values, disclose likely call count/cost, and reuse valid caches. Do not retry paid calls by silently changing parameters.
+   - Before credentialed or paid calls, apply the acquisition-order gate, reuse valid caches, confirm scope and applicable service/budget authorization, check required environment variables without exposing values, and disclose likely call count/cost. Do not retry paid calls by silently changing parameters.
    - Keep actual sales, modeled estimates, and demand proxies in separate fields. Use low/base/high ranges for competitor estimates and show channel coverage.
    - Classify lifecycle only from time-series evidence. If history is too short, record the missing window internally and do not force a stage. Use a brief unclassified status only when this is a requested key decision.
    - Run `scripts/audit_review_corpus.py` on review exports before statistical review analysis. A source is complete only when same-scope denominator/pagination evidence supports that claim; otherwise label it broad, directional, limited, or unusable and name the bias.
@@ -123,6 +134,7 @@ For third-party ecommerce tools, record provider, endpoint or source page, metri
 
 ## When To Read References
 
+- Read `references/data-acquisition-fallback.md` before sourcing missing data or suggesting a commercial provider. It defines autonomous collection, required user-login requests, refusal/pending handling, provider capabilities and cost/credential gates.
 - Read `references/strategy-frameworks.md` for STP/4P strategy checks and for choosing AISAS, 5A, AIPL, GROW 2.0, FAST or AARRR in positioning, GTM, journey and growth tasks. It defines data conditions, 3C adaptations, source references and report placement.
 - Read `references/field-taxonomy.md` whenever building or normalizing a 3C product matrix.
 - Read `references/output-templates.md` whenever creating a report, spreadsheet plan, battle card, or recommendation memo.

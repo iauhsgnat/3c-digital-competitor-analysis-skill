@@ -12,13 +12,13 @@
 | `amazon_dom` | 同上 BrowserAct 通用电商评价实现 | 读取当前页面实际可见的评论 ID、正文、评分、日期、变体和明示验证标记；缺失标记保留未知，不读取账户资料 |
 | 海外结构化导出解析 | [YouTube 官方线程](https://developers.google.com/youtube/v3/docs/commentThreads/list)和[回复](https://developers.google.com/youtube/v3/docs/comments/list)、[Reddit API](https://www.reddit.com/dev/api/)、[Discourse API](https://docs.discourse.org/) | 自行编写的解析器；区分 thread/comment/video ID，保留回复关系，跳过删除/占位节点，剔除论坛 HTML、Markdown 和 BBCode 引用；只解析已有导出，不发起网络请求 |
 
-上游锁定提交：`2d0b1ed802c357abf44e7bc7302ceb62a5ac915b`；核验日期：2026-11-04；许可：[MIT 原文](../third_party/browseract-LICENSE.txt)，版权所有 BrowserAct。上游实现的部分逻辑已改编，原项目的登录优先、反爬/多会话建议及“未找到下一页即结束”等流程未纳入。本 Skill 使用用户指定的公开获取优先、协助登录最后、实际证据优先的顺序。
+上游锁定提交：`2d0b1ed802c357abf44e7bc7302ceb62a5ac915b`；核验日期：2026-11-04；许可：[MIT 原文](../third_party/browseract-LICENSE.txt)，版权所有 BrowserAct。上游实现的部分逻辑已改编，原项目的登录优先、反爬/多会话建议及“未找到下一页即结束”等流程未纳入。获取顺序按 `data-acquisition-fallback.md` 执行：自主获取 -> 必须请求用户协助登录/验证 -> 商业 API 备选。
 
 这里只内置评价读取所需部分，未捆绑 BrowserAct CLI 的完整浏览器管理、发布、互动或验证码能力。京东、拼多多、抖音、微博没有因此自动获得专用已验证接口；它们使用 `dom` 模式及平台手册，或连接文档已验证的第三方工具。
 
 ## 怎么执行
 
-1. 按 `china-review-collection-playbook.md` 或 `overseas-review-collection-playbook.md` 查找公开页面和可用读取工具，打开精确商品/帖子目标。需要新登录时先完成其他可用路径，再提示用户协助。
+1. 按国内或海外手册查找公开页面及非商业读取工具，打开精确商品/帖子目标。自主路径仍无法取得必要信息时，必须请求用户允许并协助登录/验证；等待答复后按 `data-acquisition-fallback.md` 继续。现有商业适配器和试用额度不能跳过该请求。
 2. 按宿主浏览器工具要求读取脚本并把它作为函数运行，例如 Playwright 的 `page.evaluate(function_source, config)`。不同宿主传参方式以实际 schema 为准。不要把浏览器 JS 交给 PowerShell 的 `eval`，不要沿用上游 Bash 命令替换语法。
 3. 配置中的商品和渠道元数据必须来自当次核验；`product_match_status` 缺省为 `unverified`，不能为凑样本自动设为 `exact`。
 4. 输出 `records` 每批立即保存；将返回的延续游标只用于下一步读取。证据台账去除令牌和密钥，报告只引用干净链接。

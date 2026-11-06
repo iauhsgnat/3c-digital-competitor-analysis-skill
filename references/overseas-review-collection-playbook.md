@@ -2,13 +2,15 @@
 
 用于欧洲、亚太、印度等目标市场的 3C 竞品用户反馈。中国平台继续使用 `china-review-collection-playbook.md`；通用来源/分页/审计使用 `review-collection-source-routing.md`。本手册的地区清单是按目标市场选源的候选目录，不是市场份额排名，也不代表每个平台已完成实采。
 
+获取顺序以 `data-acquisition-fallback.md` 为准：自主获取 -> 必须请求用户协助登录/验证 -> 商业 API 备选。该顺序适用于电商、社媒和论坛；现有商业 Key、套餐和试用额度不跳过登录协助。
+
 ## 选择渠道与自主获取顺序
 
 1. 明确目标国家/地区、品类、品牌与完整型号；按当地官方型号、EAN/GTIN/UPC、容量/功率/代际核对，区分区域版本、进口版和翻新/二手。不能仅靠相似产品名合并。
 2. 从下面目录选当地实际销售该型号的电商，再选相关本地社媒/论坛。完整报告优先争取不同类型的独立来源；有缺口时记录覆盖，不把候选平台全部视为已访问。
-3. 先读公开原文、公开 Review 标记、正常加载到页面的数据，再用可渲染浏览器；检查现有评价 Skill/MCP、已授权 API/导出和已有会话。可用样本先逐批保存。
-4. 需要新登录时先完成适合目标的其他自主路径；只有这些路径失败或明确不可用，才请用户登录。复用国内手册的登录交接、同会话核验与断点续跑规则。
-5. 每条路线记录 `route_only / docs_verified / sample_verified / needs_login / missing_credentials / unavailable`。公开页面有登录按钮不证明内容不可读；API 没 Key 不证明平台没有评价。
+3. 先读公开原文、公开 Review 标记、正常加载到页面的数据，再用可渲染浏览器；检查非商业评价 Skill/MCP、不新增费用的平台官方接口、已有导出和会话。可用样本先逐批保存。
+4. 必要信息仍缺时，必须请求用户允许并协助登录/验证，给出目标链接和可用交接方式并等待答复。复用国内手册的同会话核验与断点续跑；无交互环境也不能略过请求。
+5. 用户拒绝、确认无法交接或登录后仍无法获取时，再提示匹配的商业 API。每条路线记录能力及实际状态；没有答复不算拒绝，付费调用另按服务、范围和预算授权。
 
 采集统一分成 `ecommerce_review`（商品买家评价）、`social_experience`（明确亲身体验）和 `social_comment`（讨论/回复）。论坛同样使用后两类并记录 `channel_family = forum`。卖家评分、公司服务评价、App 商店评分不替代具体硬件商品评价。
 
@@ -29,7 +31,7 @@ Amazon 执行路线：
 
 1. 公开商品页能看到原文时，使用 `browser_review_capture.js` 的 `amazon_dom`；可见片段标为 inline sample。页面 AI 总结与星级总数不进入原文词频。
 2. 从真实页面进入完整评价列表，记录最近/有用排序、星级筛选、变体与评论显示国家。跨国评价和 Vine/激励标记分别留存。
-3. 列表要求登录时，保存已得到的公开样本，再核查现有 Canopy/Rainforest/其他适用适配器、已授权会话和导出；必要时最后请求用户登录。
+3. 列表要求登录时，先保存公开样本并核对已有会话/导出和非商业路径；必要原文仍不足时必须请求用户登录/验证。其拒绝、确认无法交接或登录后仍失败，再提示 Canopy/Rainforest 等商业候选；接口的 Cookie 要求和费用另行核对。
 4. [Canopy 评价文档](https://www.canopyapi.co/amazon-reviews-api) 当前区分 top reviews 与分页列表，并说明某些站点/端点还有 cookie 依赖；不能宣传成所有站点均免登录、无限量。按当前套餐/文档核对。
 5. [Rainforest 评论参数](https://docs.trajectdata.com/rainforestapi/product-data-api/parameters/common) 提供评论请求，实际站点、页码、筛选、费用与返回上限要再次验收。同一 ASIN 多来源先去重。
 6. [Amazon Customer Feedback API](https://developer-docs.amazon.com/sp-api/docs/customer-feedback-api) 是授权 Sellers/Vendors 的主题洞察能力，不是任意竞品评论全文接口；站点与语言限制按当前官方文档执行。
@@ -84,9 +86,9 @@ Tokopedia/TikTok Shop 的共享店铺、共享商品与迁移评论需记录 ove
 
 | 平台 | 自主获取路线 | 分页、回复与局限 |
 |---|---|---|
-| Facebook | 公开 Page/帖子/Reel 原文与评论；实际可用的浏览器/MCP；有权限的 Meta API/许可数据服务；最后才新登录 | 记录 Page/post/comment ID、评论排序（Relevant/Newest/All 实际可用值）；展开回复。Page 帖子数/评论计数不是评论全文；私人群组不作为公开源 |
-| Instagram | 原帖/Reel URL/shortcode -> 可见评论和展开回复 -> 可用工具/授权专业账号导出或许可服务 | 正文、置顶评论、普通评论、子回复分别记录。专业账号 API 权限不是任意竞品媒体的批量读取权；无 comment 不代表无反馈 |
-| TikTok | 全球 TikTok 的真实视频 URL/video ID -> 可见评论 -> 展开回复 -> 实际可用第三方适配器 | 与中国抖音分开。记录排序、地区可达性、回复上限；公开视频评论和 TikTok Shop 商品评价分别定类 |
+| Facebook | 公开 Page/帖子/Reel、非商业浏览器/MCP、适用且不新增费用的 Meta API/已有导出 -> 请求登录验证 -> 商业服务候选 | 记录 Page/post/comment ID、评论排序（Relevant/Newest/All 实际可用值）；展开回复。Page 帖子数/评论计数不是评论全文；私人群组不作为公开源 |
+| Instagram | 原帖/Reel URL/shortcode、可见评论、非商业工具/已有授权导出 -> 请求登录验证 -> 商业服务候选 | 正文、置顶评论、普通评论、子回复分别记录。专业账号 API 权限不是任意竞品媒体的批量读取权；无 comment 不代表无反馈 |
+| TikTok | 真实视频 URL/video ID -> 可见评论和回复、非商业适配器/已有导出 -> 请求登录验证 -> 商业服务候选 | 与中国抖音分开。记录排序、地区可达性、回复上限；公开视频评论和 TikTok Shop 商品评价分别定类 |
 | YouTube | 公开视频评论区；已有 API Key 时用下方官方 Data API 路线，不要求用户登录 YouTube | 顶层评论与回复分别分页；视频字幕/博主口播不是观众评论，未经转写不能编写 |
 
 导出到统一字段时，先确认拿到的确实是评论数组：Facebook Graph 评论对象通常将 `message` 映射为 `review_text_original`、`id` 映射为 `review_id`、`created_time` 映射为 `review_date`；Instagram 评论文本/时间按实际 `text/timestamp` 字段核对，父帖 ID 另记 `content_id`。API 错误对象里的 `message`、帖子正文、作者简介不是评论对象。对第三方 TikTok/Meta 输出先检查当次 schema，保留原批次再映射，不固定猜一套字段通吃所有服务。
@@ -104,6 +106,7 @@ Agent 可以自行用当前工具请求这些已记录的官方端点；使用�
 - [Meta 官方 Instagram API 集合](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api) 用于有权限的专业账号与媒体评论管理；区分自有/授权账号和竞品账号。官方文档若限流或不可读，保留证据状态，不猜权限。
 - [TikTok Research Tools 说明](https://developers.tiktok.com/products/research-api/) 与 [FAQ](https://developers.tiktok.com/docs/en/research-api-faq) 有资格/用途限制，普通商业竞品调研不默认可以使用研究 API；TikTok 登录并不自动赋予研究接口权限。
 - 可选第三方文档入口：[Apify Facebook Comments](https://apify.com/apify/facebook-comments-scraper)、[Instagram Comments](https://apify.com/apify/instagram-comment-scraper)、[TikTok Comments](https://apify.com/clockworks/tiktok-comments-scraper)。这些是第三方、按实际方案计费的数据适配器；核验 input schema、原文/ID/回复字段、source cap、缓存时间、费用和适用权限后，先试采再扩批。不照抄其“无限制”宣传，也不将开发者服务视为平台官方 API。
+- GUAIKEI、SocialDataX 的平台/接口候选和核验状态见 `data-acquisition-fallback.md`。本节所有商业来源均在自主获取及用户协助登录有结果后提示，按已授权服务、范围和预算执行。
 - 复核了 BrowserAct 的 Instagram 评论、Facebook Page、YouTube 评论 Skills；它们分别依赖登录内部分页、帖子数据或付费模板，不将其原始“缺 Key 停止”“先登录”和“完全不受地区限制”等文案内置为本 Skill 的要求。通用 DOM 读取和本手册路由优先。
 
 ## 论坛和垂直社区
@@ -142,6 +145,6 @@ Discourse 论坛参考 [官方 API 文档](https://docs.discourse.org/)；只有
 
 无登录可读页面使用 `public_jsonld / amazon_dom / dom`；结构化导出使用 `normalize_review_export.py`；按群组运行审计与 `build_review_terms.py`。具体浏览器模式见 `bundled-review-adapters.md`。
 
-验收顺序：原文/ID 匹配 -> 型号/区域版本 -> 原始证据 -> 人群与来源国 -> 顶层/回复分页 -> 转载/重复 -> 编码与词云。若只有少量原文，保留有限样本和采集台账；只有可用独立路径确实走不通时才请用户登录，再核验同会话续采。
+验收顺序：原文/ID 匹配 -> 型号/区域版本 -> 原始证据 -> 人群与来源国 -> 顶层/回复分页 -> 转载/重复 -> 编码与词云。必要原文不足且自主路径已试或不可用时，必须请求登录/验证，记录用户选择并按同会话续采；商业 API 依 `data-acquisition-fallback.md` 在后续阶段提示和授权。
 
 资料核验日期：2026-11-04。本文将官网候选、公开文档能力与账号实采分开记录；未进行以上所有国家平台的登录或付费端到端实测，不把文档支持等同运行成功。
