@@ -8,11 +8,9 @@ For Europe/APAC/India storefront choice, Amazon public-review routes, overseas s
 
 ## Non-Negotiable Rule
 
-Treat every external Skill as a data adapter, not as the analytical authority. The `3c-digital-competitor-analysis` evidence ladder, field taxonomy, comparability rules, and report quality gates always take precedence. Never copy a tool's sample numbers, generic BSR ranges, or marketing claims into a report.
+Treat every external Skill or MCP tool as a data adapter, not as the analytical authority. This Skill's evidence ladder, field taxonomy, comparability rules, and report quality gates always take precedence. Never copy a tool's sample numbers, generic BSR ranges, or marketing claims into a report.
 
-Read `data-acquisition-fallback.md` before choosing a data route. Required order: autonomous noncommercial collection and existing exports/caches -> request user-assisted login/verification when necessary data is still missing -> commercial-provider proposals after the user's refusal, confirmed unavailable handoff or unsuccessful authorized login. Wait for the login-assistance answer; silence is not refusal. Provider keys, subscriptions and trial credits do not skip this order. Source quality grades are independent of acquisition priority.
-
-The fallback catalog covers GUAIKEI, SocialDataX, LinkFox, Canopy and ClawEC, with official entry links, verification status and field-specific limits. Mention the best-fitting 1-2 candidates in the conversation after the login-assistance step. Catalog inclusion does not install tools, authorize a purchase or confirm a working endpoint.
+Follow `data-acquisition-fallback.md` for acquisition order (`autonomous -> user-assisted login -> commercial API`) and candidate API evaluation. Source quality grades are independent of acquisition priority.
 
 ## LinkFoxSkill CLI Source
 
@@ -37,24 +35,23 @@ The integrated LinkFox adapters are:
 
 They require `LINKFOX_AGENT_API_KEY` or `LINKFOXAGENT_API_KEY`. They consume credits and must not be called repeatedly without cost awareness.
 
-## Adapter Inventory
+## Optional External Adapter Slots
 
-| Installed Skill | Role In The 3C Workflow | Metric Class | Default Evidence Treatment | Dependency / Cost |
+Discover which Skills, MCP servers, or CLI tools are actually installed in the current agent environment before routing. The entries below are optional adapter patterns (not pre-installed dependencies):
+
+| Adapter Slot / Example Skill | Role In The 3C Workflow | Metric Class | Default Evidence Treatment | Dependency / Cost |
 |---|---|---|---|---|
-| `$multi-search-engine` | Discover official pages, listings, launch posts, local aliases, PDFs, and provider pages | Search discovery | C until the underlying page is opened | No API key; search-engine access varies |
-| `$product-compare` | Organize a comparison or purchase-decision view | Synthesis template | Not a data source | None |
-| `$amazon-product-scraper` | Capture visible Amazon Listing identity, price, rating, review count, BSR, bullets, specs, variants, seller, and date | Observed page snapshot | A for directly observed Listing facts; C if extraction cannot be independently located | Browser/session; anti-bot risk |
-| `$amazon-product-search` | Search Amazon through ClawEC across supported regions | Third-party search result | Product discovery; opaque `sales` field is B2/C until methodology is documented | `CLAWEC_API_KEY` |
-| `$amazon-data` | Canopy product, search, paginated review, offer, stock, and sales-estimate endpoints | Third-party API | B1/B2 by field; review records require corpus audit and current cap/pagination verification | `CANOPY_API_KEY`; provider plan may apply |
-| `$linkfox-junglescout-sales-estimates` | Daily ASIN sales-estimate and price series | Provider model | B2 modeled estimate, never Amazon transaction truth | LinkFox key; 63.75 credits per documented call |
-| `$linkfox-sellersprite-market-statistics` | Category-node market statistics, head-listing and new-product aggregates | Provider aggregate model | B2; not national market size or Amazon actual sell-out | LinkFox key; 15 credits per documented call |
-| `$tmall-hot-trend` | Read public Tmall flagship/listing price, promotion, review, and displayed-sales fields | Observed public counter | A/C snapshot with exact original field label and period | Interactive browser may be required |
-| `$get-tb-month-sale` | Query EarlyData `biz30day` for a Taobao/Tmall item | Third-party 30-day metric | B2/C because method transparency is limited | Network access to EarlyData |
-| `$taobao-product-research` | Search Taobao and export visible product, price, sales-label, review, shop, image, and link data | Observed public page extract | A/C snapshot; counter period and variant coverage must remain explicit | Node.js, Playwright, ExcelJS, Axios; login required |
-| `$linkfox-dld-product-search` | Search 1688 products and suppliers with 7/30-day metrics | Third-party marketplace intelligence | B2; `estimatedSalesAmount` remains explicitly estimated | LinkFox key; 9 credits per documented call |
-| `$ecommerce-product-picker` | Rank candidate products after evidence collection | Decision template | No numeric evidence from its built-in examples or generic ranges | Uses other data adapters |
-| `$sales-forecast` | Forecast a continuous historical series | Model method | Forecast, not observed demand; current WorkBuddy package lacks the referenced scripts | Requires a validated implementation and at least 30 comparable observations |
-| `$ecommerce-data-export` | Define spreadsheet/PDF output expectations | Output template | Not a data source; current package has no standalone exporter | Use an available verified spreadsheet/PDF workflow |
+| Web search (`multi-search-engine` or built-in web search) | Discover official pages, listings, launch posts, local aliases, PDFs, and provider pages | Search discovery | C until the underlying page is opened | No API key; search-engine access varies |
+| Comparison helper (`product-compare`) | Organize a comparison or purchase-decision view | Synthesis template | Not a data source | None |
+| Browser / listing reader (`amazon-product-scraper` or built-in browser) | Capture visible Amazon Listing identity, price, rating, review count, BSR, bullets, specs, variants, seller, and date | Observed page snapshot | A2 for directly observed Listing facts; C if extraction cannot be independently located | Browser/session; anti-bot risk |
+| ClawEC search (`amazon-product-search`) | Search Amazon through ClawEC across supported regions | Third-party search result | Product discovery; opaque `sales` field is B2/C until methodology is documented | `CLAWEC_API_KEY` |
+| Canopy API (`amazon-data`) | Canopy product, search, paginated review, offer, stock, and sales-estimate endpoints | Third-party API | B1/B2 by field; review records require corpus audit and current cap/pagination verification | `CANOPY_API_KEY`; provider plan may apply |
+| LinkFox Jungle Scout (`linkfox-junglescout-sales-estimates`) | Daily ASIN sales-estimate and price series | Provider model | B2 modeled estimate, never Amazon transaction truth | LinkFox key; check current credit cost |
+| LinkFox SellerSprite (`linkfox-sellersprite-market-statistics`) | Category-node market statistics, head-listing and new-product aggregates | Provider aggregate model | B2; not national market size or Amazon actual sell-out | LinkFox key; check current credit cost |
+| Tmall / Taobao browser reader (`tmall-hot-trend`, `taobao-product-research`) | Read public Tmall/Taobao flagship price, promotion, review, and displayed-sales fields | Observed public counter | A2/C snapshot with exact original field label and period | Interactive browser / login may be required |
+| EarlyData monthly counter (`get-tb-month-sale`) | Query EarlyData `biz30day` for a Taobao/Tmall item | Third-party 30-day metric | B2/C because method transparency is limited | Network access to EarlyData |
+| LinkFox 1688 search (`linkfox-dld-product-search`) | Search 1688 products and suppliers with 7/30-day metrics | Third-party marketplace intelligence | B2; `estimatedSalesAmount` remains explicitly estimated | LinkFox key; check current credit cost |
+| Forecasting / export helper (`sales-forecast`, `ecommerce-data-export`) | Forecast continuous series or export spreadsheet/PDF deliverables | Model / output helper | Verify actual executable implementation exists before claiming a model run | Requires validated scripts and >=30 comparable observations |
 
 Provider costs and availability can change. Record the cost shown at call time and do not assume the table is a permanent tariff.
 
@@ -118,7 +115,7 @@ Forecast only when all conditions are met:
 - holdout/backtest metrics when enough history exists;
 - output P10/P50/P90 or an equivalent interval, never a single false-precision point.
 
-The locally supplied `$sales-forecast` package currently lacks its referenced implementation scripts. Do not claim a Chronos-2 run until a complete implementation is installed and validated.
+Do not claim a time-series model run (e.g., Chronos-2, Prophet) unless an executable forecasting script is actually installed and executed in the current environment.
 
 ## Required Provenance Fields
 

@@ -62,3 +62,21 @@ test('Amazon DOM preserves real IDs and missing permalink remains null', () => {
   assert.equal(result.records[0].review_origin_country, null);
   assert.equal(result.records[0].verified_purchase_flag, null);
 });
+
+test('Amazon DOM extracts explicit review origin country and keeps pagination params in URL', () => {
+  const card = {id: 'R12345', getClientRects: () => [1], getAttribute: () => null,
+    querySelector: selector => {
+      if (selector === '[data-hook="review-body"]') return {textContent: 'Stays cool while charging'};
+      if (selector === '[data-hook="review-date"]') return {textContent: 'Rezension aus Deutschland vom 12. Oktober 2026'};
+      if (selector.includes('avp-badge')) return {textContent: 'Verified Purchase'};
+      return null;
+    }};
+  const location = {href: 'https://www.amazon.de/product-reviews/B0TEST?pageNumber=2&filterByStar=critical&sortBy=recent&cookie=secret'};
+  const document = {documentElement: {lang: 'de-DE'}, querySelectorAll: () => [card]};
+  const result = run({mode: 'amazon_dom', country_or_region: 'DE'}, {document, location});
+  assert.equal(result.captured, 1);
+  assert.equal(result.records[0].review_origin_country, 'DE');
+  assert.equal(result.records[0].country_basis, 'platform_explicit');
+  assert.equal(result.records[0].verified_purchase_flag, true);
+  assert.equal(result.records[0].source_url_or_endpoint, 'https://www.amazon.de/product-reviews/B0TEST?pageNumber=2&filterByStar=critical&sortBy=recent');
+});

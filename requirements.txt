@@ -1,0 +1,3 @@
+# Optional dependency: only required when scripts/inspect_3c_matrix.py reads .xlsx files.
+# CSV/TSV inspection and all review pipeline/word-cloud scripts use the Python 3 standard library only.
+openpyxl>=3.1.0

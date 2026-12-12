@@ -46,21 +46,28 @@ def strip_post_html(text):
 
 def strip_text_quotes(text):
     # Discourse raw exports can use nested BBCode; Reddit uses Markdown quotes.
-    parts = []
-    depth = 0
-    cursor = 0
+    # Match balanced [quote]...[/quote] spans so an unclosed [quote] never swallows the rest of a post.
+    stack = []
+    spans = []
     for token in re.finditer(r"\[(/?)quote(?:=[^\]]*)?\]", text, re.IGNORECASE):
-        if depth == 0:
-            parts.append(text[cursor:token.start()])
-            parts.append("\n")
         if token.group(1):
-            depth = max(0, depth - 1)
+            if stack:
+                start = stack.pop()
+                if not stack:
+                    spans.append((start, token.end()))
         else:
-            depth += 1
-        cursor = token.end()
-    if depth == 0:
-        parts.append(text[cursor:])
-    return "\n".join(line for line in "".join(parts).splitlines() if not re.match(r"^\s*>", line)).strip()
+            stack.append(token.start())
+    parts = []
+    cursor = 0
+    for start, end in spans:
+        parts.append(text[cursor:start])
+        parts.append("\n")
+        cursor = end
+    parts.append(text[cursor:])
+    cleaned = "".join(parts)
+    if stack:
+        cleaned = re.sub(r"\[quote(?:=[^\]]*)?\]", "", cleaned, flags=re.IGNORECASE)
+    return "\n".join(line for line in cleaned.splitlines() if not re.match(r"^\s*>", line)).strip()
 
 
 def adapt_known_record(value, inherited):
@@ -126,6 +133,8 @@ def adapt_known_record(value, inherited):
         topic_id = value.get("id") or inherited.get("content_id")
         records = []
         for post in stream["posts"]:
+            if not isinstance(post, dict):
+                continue
             cooked = post.get("cooked")
             text = strip_post_html(cooked) if cooked is not None else strip_text_quotes(post.get("raw") or "")
             if not text:

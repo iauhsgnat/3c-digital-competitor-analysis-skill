@@ -13,7 +13,7 @@
       url.username = "";
       url.password = "";
       for (const key of [...url.searchParams.keys()]) {
-        if (!/^(id|item_id|goods_id|product_id|sku|sku_id|v|lc|story_fbid|fbid|comment_id|reply_comment_id)$/.test(key)) url.searchParams.delete(key);
+        if (!/^(id|item_id|itemId|goods_id|product_id|asin|sku|sku_id|note_id|aweme_id|v|lc|story_fbid|fbid|comment_id|reply_comment_id|page|p|pageNumber|filterByStar|sortBy|reviewerType)$/.test(key)) url.searchParams.delete(key);
       }
       url.hash = "";
       return url.href;
@@ -82,18 +82,46 @@
     const cards = [...scope.querySelectorAll('[data-hook="review"]')].filter(node => node.getClientRects().length > 0);
     cardCount = cards.length;
     const textAt = (node, selector) => clean(node.querySelector(selector)?.textContent);
+    const originPatterns = [
+      [/\b(?:united states|u\.s\.a?\.?)\b|美国|アメリカ|vereinigten staaten/i, "US"],
+      [/\b(?:united kingdom|u\.k\.|great britain)\b|英国|イギリス|vereinigtes königreich|royaume-uni/i, "GB"],
+      [/\b(?:germany|deutschland|allemagne|alemania|germania)\b|德国|ドイツ/i, "DE"],
+      [/\b(?:japan|japon|japón|giappone)\b|日本/i, "JP"],
+      [/\b(?:france|frankreich|francia)\b|法国|フランス/i, "FR"],
+      [/\b(?:italy|italien|italie|italia)\b|意大利|イタリア/i, "IT"],
+      [/\b(?:spain|spanien|espagne|españa|spagna)\b|西班牙|スペイン/i, "ES"],
+      [/\b(?:india|indien|inde)\b|印度|インド/i, "IN"],
+      [/\b(?:australia|australien|australie)\b|澳大利亚|オーストラリア/i, "AU"],
+      [/\b(?:canada|kanada)\b|加拿大|カナダ/i, "CA"],
+      [/\b(?:singapore|singapur|singapour)\b|新加坡|シンガポール/i, "SG"],
+      [/\b(?:netherlands|niederlande|pays-bas|nederland)\b|荷兰|オランダ/i, "NL"],
+    ];
+    const extractOrigin = dateText => {
+      if (!dateText || !/reviewed in|rezension aus|commenté|revisado en|recensito in|レビュー済み|beoordeeld in/i.test(dateText)) return null;
+      for (const [pattern, code] of originPatterns) {
+        if (pattern.test(dateText)) return code;
+      }
+      return null;
+    };
     for (const card of cards) {
       const body = textAt(card, '[data-hook="review-body"]');
       if (!body) continue;
+      const dateText = textAt(card, '[data-hook="review-date"]');
+      const explicitOrigin = common.review_origin_country || extractOrigin(dateText);
+      const title =
+        textAt(card, '[data-hook="review-title"] span:not([class])') ||
+        textAt(card, '[data-hook="review-title"] > span:last-of-type');
       records.push({...common,
+        review_origin_country: explicitOrigin,
+        country_basis: explicitOrigin ? (common.country_basis === "unknown" ? "platform_explicit" : common.country_basis) : common.country_basis,
         review_id: clean(card.id || card.getAttribute("data-review-id")),
         review_permalink: safeUrl(card.querySelector('[data-hook="review-title"]')?.getAttribute("href")),
         review_text_original: body,
-        review_title: textAt(card, '[data-hook="review-title"] span:not([class])'),
+        review_title: title,
         review_rating: textAt(card, '[data-hook="review-star-rating"] .a-icon-alt, [data-hook="cmps-review-star-rating"] .a-icon-alt'),
-        review_date: textAt(card, '[data-hook="review-date"]'),
+        review_date: dateText,
         review_variant: textAt(card, '[data-hook="format-strip"]'),
-        verified_purchase_flag: card.querySelector('[data-hook="avp-badge"]') ? true : null,
+        verified_purchase_flag: card.querySelector('[data-hook="avp-badge"], [data-hook="avp-badge-linkless"]') ? true : null,
         vine_or_incentivized_flag: card.querySelector('[data-hook="vine-review-badge"]') ? true : null,
         extraction_scope: "visible_amazon_reviews",
       });
@@ -139,7 +167,7 @@
         review_permalink: config.permalink_selector ? safeUrl(card.querySelector(config.permalink_selector)?.getAttribute("href")) : null,
         review_text_original: body,
         review_date: textAt(card, config.date_selector) || header?.match(/\d{4}-\d{2}-\d{2}/)?.[0] || null,
-        review_variant: textAt(card, config.variant_selector) || header?.match(/已购[：:]\s*(.+)$/)?.[1] || null,
+        review_variant: textAt(card, config.variant_selector) || header?.match(/已购[：:]\s*([^\n|·]+)/)?.[1]?.trim() || null,
         review_rating: textAt(card, config.rating_selector),
         verified_purchase_flag: null,
       });

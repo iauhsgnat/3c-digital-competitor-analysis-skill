@@ -39,7 +39,7 @@ Build the report in this order:
    - Mine negative reviews for complaint frequency and positive reviews for purchase triggers.
    - Preserve local-language phrases when available, then translate into product implications.
    - Convert complaints into opportunity statements only when own-product specs or service model can credibly address them.
-   - In a complete report with usable review text, this is a major standalone section: compact sample scope, positive/negative word clouds, aspect sentiment, competitor differences, original-language evidence and decision translation. Complete the corpus audit internally. Follow `review-intelligence-standard.md` and allocate at least 20% of the competitor-analysis chapter to meaningful review analysis.
+   - In a complete report with usable review text (`usable_n >= 20`), present this as a standalone numbered section in Chapter 2 containing compact sample scope, dual-polarity word clouds, aspect-sentiment matrix, competitor comparison, original-language evidence, and decision translation. Complete the corpus audit internally and follow `review-intelligence-standard.md`.
 
 7. **Own-Product Fit And Selling-Point Pillars**
    - Define 2-4 pillars by connecting:
@@ -73,41 +73,16 @@ Build the report in this order:
      - launch timeline and milestones.
    - Select one journey framework for the task: AISAS for search/comparison, 5A for trust/advocacy, or AIPL for defined audience operations. Reuse content and review records; compare observed actions and proof. Calculate transitions only with suitable linked behavior data. Use GROW 2.0, FAST or AARRR only when the growth question and evidence justify them.
 
-## Recommended Report Structure
+## Canonical Four-Chapter Report Structure
 
-Use this chapter order for a full report:
+Organize every complete market-entry report into four reader-facing chapters (plus Cover, Contents, and Closing Decision) instead of a loose dashboard or 16 disconnected sections:
 
-1. Executive summary
-2. Compact source notes beside results
-3. Market overview
-4. Platform/channel landscape
-5. Category size and brand concentration
-6. Top competitor matrix
-7. Price band and target price positioning
-8. Review pain points and user scenarios
-9. Own-product comparison
-10. Selling-point pillars
-11. Price feasibility and positioning
-12. Localized claim system
-13. Market-entry strategy
-14. Channel and KOL plan
-15. Compliance/service checklist
-16. Launch timeline and milestones
+1. **Market Overview**: country/ecommerce context, channel roles, category boundary, target needs (STP), and entry verdict.
+2. **Category And Competitor Analysis**: category growth/concentration when evidenced, normalized SKU matrix, price bands, competitor strategies/buying questions, and standalone review intelligence (word clouds, pain points, user scenarios).
+3. **Product Selling Points And Differentiation**: own-product overview, line-by-line comparison, 2–4 supported selling-point pillars, strengths/risks, price feasibility, and localized claims.
+4. **Market Entry Strategy**: winning wedge, channel sequence and budget principles, KOL/KOC content plan, compliance/service checklist, launch milestones, and closing decision.
 
-Select sections supported by evidence; do not turn unsupported items into empty chapters. Full data gaps and next-evidence plans are internal only unless separately requested.
-
-## Report-Style Production Rule
-
-When the requested output is a complete analysis report, organize the same logic into four reader-facing chapters instead of a collection of widgets:
-
-1. **Market Overview**: country/ecommerce context, channel roles, category boundary, and entry verdict.
-2. **Category And Competitor Analysis**: category growth/concentration when evidenced, normalized SKU matrix, price bands, review pain points, and user scenarios.
-3. **Product Selling Points And Differentiation**: own-product overview, line-by-line comparison, two to four supported selling-point pillars, competitive strengths/risks, price feasibility and localized claims.
-4. **Market Entry Strategy**: competitive wedge, channel plan, content/KOL plan, compliance/service checklist, milestones, and a closing decision.
-
-Place a one-sentence "decision implication" after each major table. This converts data into an action without hiding uncertainty. Use `references/report-production-standard.md` for page order, table treatment, and webpage/print requirements.
-
-Put target needs and market boundaries in Chapter 1, competitor strategies and buying questions in Chapter 2, positioning and product/price trade-offs in Chapter 3, and channel/content/service actions in Chapter 4. Combine overlapping conclusions. Frameworks do not add mandatory chapters or reduce the review-analysis requirement.
+Select subsections supported by evidence; omit unsupported items and renumber cleanly. Place a one-sentence "decision implication" after each major table. Use `references/report-production-standard.md` for page order, table treatment, and webpage/print requirements, and `references/output-templates.md` for exact section templates. Full data gaps and next-evidence plans remain internal unless separately requested.
 
 ## Data Source Map
 

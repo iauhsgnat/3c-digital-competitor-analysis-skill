@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_review_corpus import audit, build_parser, canonicalize, dedup_key, extract_record_list, parse_date, parse_rating, usable_text
 from build_review_terms import build_terms
 from normalize_review_export import normalize
+from overseas_feedback_adapters import strip_text_quotes
+from render_wordcloud_html import render_document
 
 
 def row(index=1, **overrides):
@@ -217,6 +219,80 @@ class ReviewPipelineTests(unittest.TestCase):
         groups = build_terms(data, codes)["groups"]
         self.assertEqual(len(groups), 2)
         self.assertTrue(all(group["coded_n"] == 1 for group in groups))
+
+    def test_multilingual_ratings_denominator_first(self):
+        self.assertEqual(parse_rating("5つ星のうち4.5"), 4.5)
+        self.assertEqual(parse_rating("5つ星のうち1.0"), 1.0)
+        self.assertEqual(parse_rating("5개 중 2.5"), 2.5)
+        self.assertEqual(parse_rating("4,0 sur 5 étoiles"), 4.0)
+        self.assertEqual(parse_rating("3.5 out of 5 stars"), 3.5)
+
+    def test_natural_language_dates_and_explicit_origin(self):
+        self.assertEqual(parse_date("Reviewed in the United States on October 12, 2026"), "2026-10-12")
+        self.assertEqual(parse_date("Reviewed in the United Kingdom on 5 November 2026"), "2026-11-05")
+        self.assertEqual(parse_date("Rezension aus Deutschland vom 12. Oktober 2026"), "2026-10-12")
+        self.assertEqual(parse_date("Commenté en France le 3 février 2026"), "2026-02-03")
+        self.assertEqual(parse_date("2026年10月12日に日本でレビュー済み"), "2026-10-12")
+        item = canonicalize(row(country_or_region="DE", review_date="Reviewed in the United States on October 12, 2026"))
+        self.assertEqual(item["review_origin_country"], "US")
+        self.assertEqual(item["country_basis"], "platform_explicit")
+
+    def test_taobao_default_boilerplate_excluded(self):
+        self.assertFalse(usable_text({"review_text_original": "此用户没有填写评价"}, 2))
+        self.assertFalse(usable_text({"review_text_original": "该用户觉得商品很好，给出了5星好评"}, 2))
+
+    def test_nested_source_dict_does_not_corrupt_context(self):
+        payload = {"source": {"name": "wrapper"}, "reviews": [{"id": "r1", "content": "充电很快", "source_provider": "actual"}]}
+        rows = extract_record_list(payload)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(canonicalize(rows[0])["source_provider"], "actual")
+
+    def test_unclosed_bbcode_quote_preserves_post_body(self):
+        cleaned = strip_text_quotes("[quote=user]Unclosed quote text\nStill readable experience")
+        self.assertIn("Still readable experience", cleaned)
+
+    def test_normalize_resolves_aliases_and_deduplicates(self):
+        dup_rows = [
+            row(1, review_text_original=""),
+            row(1, review_text_original="磁吸稳固，发热轻微", source_provider=None),
+        ]
+        result = normalize(dup_rows, {"provider": "fallback_provider"}, deduplicate=True)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["review_text_original"], "磁吸稳固，发热轻微")
+        self.assertEqual(result[0]["source_provider"], "fixture")
+
+    def test_build_terms_merges_duplicates_case_normalizes_and_balances_skus(self):
+        sku_a = [row(i, product_key="SKU-A", listing_id="A", country_or_region="US", review_origin_country="US",
+                     review_text_original="Fast\ncharging and Battery lasts long" if i % 2 == 0 else "fast charging is great")
+                 for i in range(20)]
+        # Duplicate capture for SKU-A item 0 where shorter version holds the URL and longer version lacks URL
+        sku_a_dup = [row(0, product_key="SKU-A", listing_id="A", country_or_region="US", review_origin_country="US",
+                         review_text_original="Fast\ncharging and Battery lasts long with extra detail",
+                         source_url_or_endpoint=None)]
+        sku_b = [row(i, product_key="SKU-B", listing_id="B", country_or_region="US", review_origin_country="US",
+                     review_text_original="Fast charging gets warm") for i in range(20)]
+        all_rows = sku_a + sku_a_dup + sku_b
+        codes = []
+        for idx, item in enumerate(sku_a + sku_b):
+            _, key = dedup_key(canonicalize(item), idx)
+            terms = [{"term": "Fast charging" if idx % 2 == 0 else "fast charging", "polarity": "positive", "aspect": "charging"}]
+            if item["product_key"] == "SKU-B":
+                terms.append({"term": "gets warm", "polarity": "negative", "aspect": "heat"})
+            codes.append({"record_key": key, "terms": terms})
+        result = build_terms(all_rows, codes)
+        self.assertEqual(len(result["groups"]), 2)
+        group_a = next(g for g in result["groups"] if g["product_key"] == "SKU-A")
+        self.assertTrue(group_a["word_cloud_gate"]["allowed"])
+        self.assertEqual(len(group_a["terms"]), 1)
+        self.assertEqual(group_a["terms"][0]["unique_reviews"], 20)
+        self.assertEqual(group_a["aspect_summary"][0]["aspect"], "charging")
+        self.assertEqual(len(result["balanced_multi_sku"]), 1)
+        bal = result["balanced_multi_sku"][0]
+        self.assertEqual(bal["sku_count"], 2)
+        self.assertEqual(bal["terms"][0]["balanced_share"], 1.0)
+        html_doc = render_document(result, translations={"fast charging": "快充"}, period="2026-10", standalone=True)
+        self.assertIn("正向购买触发词云", html_doc)
+        self.assertIn("快充", html_doc)
 
 
 if __name__ == "__main__":

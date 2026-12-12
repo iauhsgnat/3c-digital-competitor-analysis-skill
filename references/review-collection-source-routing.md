@@ -2,11 +2,7 @@
 
 Use this reference before collecting, importing, or analyzing customer reviews. Its purpose is to build a sufficiently broad, auditable review corpus for 3C competitor analysis without confusing rating totals, platform summaries, search snippets, or a few visible top reviews with the underlying review population.
 
-For China ecommerce/social execution, read `china-review-collection-playbook.md`; for included helpers, read `bundled-review-adapters.md`. Apply `data-acquisition-fallback.md`: autonomous noncommercial collection and existing exports/sessions first; request user login/verification when necessary evidence is still missing; commercial providers only after the assistance outcome. An anonymous HTTP failure, JS shell, unavailable browser or missing API key describes that route only, not platform-wide unavailability.
-
-For overseas execution, read `overseas-review-collection-playbook.md`: Amazon, Europe/APAC/India storefronts, Facebook, Instagram, TikTok, YouTube and forums. Separate storefront and review-origin country, keep local language, handle retailer syndication and forum reply/quote scope. The normalizer supports YouTube/Reddit/Discourse exports through `scripts/overseas_feedback_adapters.py`.
-
-Collection manifests, attempt ledgers, audit tables, stop reasons and gap plans below are internal work records. Apply `report-editorial-standard.md` to the final report: results, compact source/sample scope and material qualifications only.
+Execution playbooks: `china-review-collection-playbook.md` (CN), `overseas-review-collection-playbook.md` (Overseas + `scripts/overseas_feedback_adapters.py`), and `bundled-review-adapters.md` (built-in extractors & normalization/rendering scripts). Acquisition order follows `data-acquisition-fallback.md`; final-report delivery boundaries follow `report-editorial-standard.md` (keep manifests, attempt ledgers, stop reasons, and gap plans inside `work/`).
 
 ## Non-Negotiable Rules
 

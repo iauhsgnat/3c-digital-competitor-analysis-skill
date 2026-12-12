@@ -411,80 +411,6 @@ Launch milestones:
 | Stable | [time] | [goal] | [actions] |
 ```
 
-## Full Market-Entry Report Structure
-
-Use this when the user asks for a complete country/category report, not just a quick matrix.
-
-```markdown
-# [Country] [Category] Competitor Analysis And Market Entry Report
-
-## 1. Executive Summary
-- Market entry verdict:
-- Winning wedge:
-- Target price:
-- Main risks:
-- Decision conditions:
-
-## 2. Source Notes
-[Use compact links/numbered notes beside results; omit a separate map if redundant.]
-
-## 3. Market Overview
-- Market/category size:
-- Growth:
-- User profile:
-- Online/offline split:
-- Price sensitivity:
-
-## 4. Platform And Channel Landscape
-- Platform shares:
-- Platform roles:
-- Promotion mechanics:
-- Trust mechanisms:
-
-## 5. Category And Brand Concentration
-- Top brands:
-- CR3/CR5 if available:
-- White-label/no-brand share:
-- Entry implication:
-
-## 6. Top Competitor Matrix
-[Normalize top SKUs and include own product if available.]
-
-## 7. Price Band And Target Price Positioning
-- Price bands:
-- Direct anchor:
-- Premium anchor:
-- Cheaper value anchor:
-- White-label floor:
-- Price feasibility:
-
-## 8. Review Pain Points And User Scenarios
-- Top complaints:
-- Top praise triggers:
-- Local-language keywords:
-- Scenario requirements:
-
-## 9. Own-Product Fit
-- Where we win:
-- Where we lose:
-- Table-stakes features:
-- Differentiators:
-
-## 10. Selling-Point Pillars
-[2-4 pillars tied to evidence.]
-
-## 11. Localized Claim System
-[Claims by scenario, channel, and evidence/risk.]
-
-## 12. Market Entry Strategy
-- Strategic thesis:
-- Channel allocation:
-- KOL/KOC matrix:
-- Compliance/service checklist:
-- Launch milestones:
-
-```
-
 ## Internal Data Gap Worksheet
 
 Keep this in internal work files, not in the final result report. Deliver separately only when the user explicitly asks for gaps, diagnostic detail or a collection plan. Material decision conditions still belong beside the recommendation.
@@ -493,9 +419,9 @@ Keep this in internal work files, not in the final result report. Deliver separa
 |---|---|---|---|
 | [product] | [field] | [impact] | [official page / marketplace listing / review scrape] |
 
-## Four-Chapter Report Layout
+## Four-Chapter Report Layout (Canonical Full Report)
 
-Use this layout when the user asks for a report, presentation-like webpage, PDF-ready HTML, or a country-entry deliverable with a reference-report style.
+Use this single canonical layout whenever the user asks for a complete country/category report, presentation-like webpage, or PDF-ready HTML. Omit unsupported subsections and renumber cleanly.
 
 ```markdown
 # [Country] [Category] Competitor Analysis Report

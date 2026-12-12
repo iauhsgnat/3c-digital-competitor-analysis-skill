@@ -1,4 +1,4 @@
 interface:
   display_name: "3C Digital Competitor Analysis"
   short_description: "Traceable 3C ecommerce intelligence and GTM reports."
-  default_prompt: "Use $3c-digital-competitor-analysis to build a concise, source-traceable 3C competitor report covering specs, prices, demand, reviews and marketing, with public-first collection, last-resort login recovery, internally audited word clouds, compact source/sample notes and final results only; keep process logs and gap plans internal and never fabricate data."
+  default_prompt: "Use 3c-digital-competitor-analysis to build a concise, source-traceable 3C competitor report covering specs, prices, demand, reviews and marketing, following public-first collection, user-assisted login before commercial API fallback, internally audited word clouds, compact source/sample notes and result-only final output; keep process logs and gap plans internal and never fabricate data."

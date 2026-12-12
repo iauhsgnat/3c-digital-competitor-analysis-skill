@@ -2,9 +2,7 @@
 
 Use this reference whenever a 3C competitor report asks for sales, price-band demand, lifecycle trends, review clouds, audience demographics, positioning, launch communications, or KOL/KOC analysis. The method is global: country-specific tools are adapters, not separate methodologies.
 
-For positioning, journey or growth decisions, read `strategy-frameworks.md`. It defines STP/4P checks and when to use AISAS, 5A, AIPL, GROW 2.0, FAST or AARRR. Reuse the evidence gathered here; model selection does not change source quality or metric definitions.
-
-For every missing-data route, follow `data-acquisition-fallback.md`: autonomous collection first, then a required user-login/verification assistance request if necessary information is still unavailable, then commercial API proposals after the user's refusal, confirmed unavailable handoff or unsuccessful login. Evidence grades do not set the execution order. Existing provider keys and trial credits do not skip the assistance step.
+For positioning, journey or growth decisions, read `strategy-frameworks.md`. For missing-data acquisition order (`autonomous -> user-assisted login -> commercial API`) and final-report editorial boundaries, follow `data-acquisition-fallback.md` and `report-editorial-standard.md`. Evidence grades do not override acquisition priority.
 
 ## Non-Negotiable Rule
 

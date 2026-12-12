@@ -4,23 +4,19 @@ Use this reference for every complete 3C competitor report that has access to re
 
 Aggregate topic exports alone support labeled provider topic insights, not a review-level corpus or this standard's unique-review word clouds. The full cloud section below applies only to audited original records meeting the coding/sample gates. Do not manufacture review rows from aggregate topics.
 
-Before using this standard, follow `review-collection-source-routing.md` and run `scripts/audit_review_corpus.py` on the review-level export. A high review count on a Listing does not prove that the retrieved corpus is broad or representative.
+Before using this standard, follow `review-collection-source-routing.md`, `data-acquisition-fallback.md`, and run `scripts/audit_review_corpus.py`. Apply `report-editorial-standard.md` to reader-facing presentation. For China or overseas platform execution details, see `china-review-collection-playbook.md`, `overseas-review-collection-playbook.md`, and `bundled-review-adapters.md`.
 
-Use `report-editorial-standard.md` for final presentation. Full collection audits, stop reasons, access failures and collection plans are internal records, not report sections. Keep the sample scope and material limitations needed to interpret results.
+Separate `ecommerce_review`, `social_experience`, and `social_comment` into distinct denominators; keep storefront country and explicitly known `review_origin_country` separate and retain unknowns. Forum quotes, deleted replies, API placeholders, and engagement scores are not fresh reviews or star ratings.
 
-For China platforms, also follow `china-review-collection-playbook.md` and `bundled-review-adapters.md`. Apply `data-acquisition-fallback.md`: autonomous collection first, required user-login/verification request when necessary evidence remains missing, then commercial-provider options after refusal, a confirmed unavailable handoff or unsuccessful authorized login. Separate `ecommerce_review`, `social_experience` and `social_comment` into their own denominators and clouds. A partial, traceable corpus may support exploratory analysis; full retrieval is not a prerequisite.
+## Mandatory Structural Scope In A Full Report
 
-For overseas ecommerce, social and forum feedback, also follow `overseas-review-collection-playbook.md`. Keep storefront country and explicitly known review-origin country separate, retain unknowns, and identify syndicated retailer reviews. Do not pool different country scopes in a local-market cloud or treat English as a country label. Forum quoted text, deleted replies, API placeholder nodes and engagement scores are not fresh reviews or star ratings.
+When a usable review corpus (`usable_n >= 20`, passing `word_cloud_gate`) exists:
 
-## Mandatory Weight In A Full Report
-
-When a usable review corpus exists:
-
-- Give review intelligence its own numbered section in the competitor-analysis chapter.
-- Allocate at least 20% of Chapter 2 analytical content to review evidence. Do not reduce it to one paragraph, a few quote cards, or a footnote below the spec matrix.
+- Give review intelligence its own standalone numbered section in Chapter 2 (not a minor paragraph, quote card, or footnote below the spec matrix).
+- Deliver all five required structural blocks below (compact sample caption, dual-polarity visual word clouds, aspect-sentiment matrix, competitor comparison, and original-language evidence + decision translation) without padding or repeating text.
 - Include at least one review-backed finding in the executive summary.
 - Use review evidence in product requirements, selling-point pillars, listing content, risk controls, and launch validation.
-- Do not let a word cloud replace quantitative review analysis. The required output is `visual word cloud + aspect/sentiment table + verbatim evidence + product implication`.
+- Prefer deterministic rendering via `scripts/build_review_terms.py` and `scripts/render_wordcloud_html.py` so font scaling, aspect summaries, and multi-SKU balanced shares remain traceable and non-overlapping.
 
 If usable review text is unavailable, keep the gap and collection plan internally and omit the empty review/word-cloud section from the final report. If the user explicitly requested a key review judgment, give only its brief unverified status; do not invent findings or explain the collection failure.
 

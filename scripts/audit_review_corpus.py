@@ -161,6 +161,12 @@ def canonicalize(record: dict[str, Any]) -> dict[str, Any]:
     rating = record.get("reviewRating")
     if not is_present(result["review_rating"]) and isinstance(rating, dict):
         result["review_rating"] = rating.get("ratingValue")
+    if not is_present(result["review_origin_country"]):
+        origin = extract_review_origin_country(result["review_date"])
+        if origin:
+            result["review_origin_country"] = origin
+            if not is_present(result["country_basis"]) or str(result["country_basis"]).strip().lower() == "unknown":
+                result["country_basis"] = "platform_explicit"
     return result
 
 
@@ -172,7 +178,7 @@ def extract_record_list(value: Any, inherited: dict[str, Any] | None = None) -> 
         return []
     for field in ("marketplace", "country_or_region", "listing_id", "product_key", "content_id", "feedback_type", "source_provider", "source_url_or_endpoint", "page_or_cursor", "sort_mode", "target_market", "review_origin_country", "country_basis", "raw_response_path", "product_match_status"):
         item = canonical_value(value, field)
-        if is_present(item):
+        if is_present(item) and not isinstance(item, (dict, list)):
             context[field] = item
     adapted = adapt_known_record(value, context)
     if adapted is not None:
@@ -249,7 +255,10 @@ def load_inputs(paths: Iterable[str], fmt: str) -> tuple[list[dict[str, Any]], l
             text = path.read_text(encoding="utf-8-sig")
             source_name = str(path.resolve())
         parsed = parse_text(text, fmt, source_name)
-        rows.extend({**row, "_input_path": source_name} for row in parsed)
+        if path_string == "-":
+            rows.extend(dict(row) for row in parsed)
+        else:
+            rows.extend({**row, "_input_path": source_name} for row in parsed)
         summaries.append({"source": source_name, "rows": len(parsed)})
     return rows, summaries
 
@@ -263,10 +272,77 @@ def compact_text(value: Any) -> str:
     return re.sub(r"\W+", "", normalize_text(value).lower(), flags=re.UNICODE)
 
 
+MONTH_MAP = {
+    "jan": 1, "january": 1, "januar": 1, "janvier": 1, "enero": 1, "gennaio": 1, "janeiro": 1, "januari": 1,
+    "feb": 2, "february": 2, "februar": 2, "février": 2, "fevrier": 2, "févr": 2, "fevr": 2, "febrero": 2, "febbraio": 2, "fevereiro": 2, "februari": 2,
+    "mar": 3, "march": 3, "märz": 3, "marz": 3, "mär": 3, "mars": 3, "marzo": 3, "março": 3, "marco": 3, "maart": 3,
+    "apr": 4, "april": 4, "avril": 4, "avr": 4, "abril": 4, "aprile": 4,
+    "may": 5, "mai": 5, "mayo": 5, "maggio": 5, "maio": 5, "mei": 5,
+    "jun": 6, "june": 6, "juni": 6, "juin": 6, "junio": 6, "giugno": 6, "junho": 6,
+    "jul": 7, "july": 7, "juli": 7, "juillet": 7, "juil": 7, "julio": 7, "luglio": 7, "julho": 7,
+    "aug": 8, "august": 8, "août": 8, "aout": 8, "agosto": 8, "augustus": 8,
+    "sep": 9, "sept": 9, "september": 9, "septembre": 9, "septiembre": 9, "settembre": 9, "setembro": 9,
+    "oct": 10, "october": 10, "oktober": 10, "okt": 10, "octobre": 10, "octubre": 10, "ottobre": 10, "outubro": 10,
+    "nov": 11, "november": 11, "novembre": 11, "noviembre": 11, "novembro": 11,
+    "dec": 12, "december": 12, "dezember": 12, "dez": 12, "décembre": 12, "decembre": 12, "déc": 12, "diciembre": 12, "dicembre": 12, "dezembro": 12,
+}
+
+ORIGIN_COUNTRY_PATTERNS = [
+    (re.compile(r"\b(?:united states|u\.s\.a?\.?)\b|美国|アメリカ(?:合衆国)?|vereinigten staaten", re.IGNORECASE), "US"),
+    (re.compile(r"\b(?:united kingdom|u\.k\.|great britain)\b|英国|イギリス|vereinigtes königreich|royaume-uni", re.IGNORECASE), "GB"),
+    (re.compile(r"\b(?:germany|deutschland|allemagne|alemania|germania)\b|德国|ドイツ", re.IGNORECASE), "DE"),
+    (re.compile(r"\b(?:japan|japon|japón|giappone)\b|日本", re.IGNORECASE), "JP"),
+    (re.compile(r"\b(?:france|frankreich|francia)\b|法国|フランス", re.IGNORECASE), "FR"),
+    (re.compile(r"\b(?:italy|italien|italie|italia)\b|意大利|イタリア", re.IGNORECASE), "IT"),
+    (re.compile(r"\b(?:spain|spanien|espagne|españa|spagna)\b|西班牙|スペイン", re.IGNORECASE), "ES"),
+    (re.compile(r"\b(?:india|indien|inde)\b|印度|インド", re.IGNORECASE), "IN"),
+    (re.compile(r"\b(?:australia|australien|australie)\b|澳大利亚|オーストラリア", re.IGNORECASE), "AU"),
+    (re.compile(r"\b(?:canada|kanada)\b|加拿大|カナダ", re.IGNORECASE), "CA"),
+    (re.compile(r"\b(?:singapore|singapur|singapour)\b|新加坡|シンガポール", re.IGNORECASE), "SG"),
+    (re.compile(r"\b(?:netherlands|niederlande|pays-bas|nederland)\b|荷兰|オランダ", re.IGNORECASE), "NL"),
+    (re.compile(r"\b(?:poland|polen|pologne|polska)\b|波兰|ポーランド", re.IGNORECASE), "PL"),
+    (re.compile(r"\b(?:sweden|schweden|suède|sverige)\b|瑞典|スウェーデン", re.IGNORECASE), "SE"),
+    (re.compile(r"\b(?:belgium|belgien|belgique|belgië)\b|比利时|ベルギー", re.IGNORECASE), "BE"),
+    (re.compile(r"\b(?:mexico|mexiko|mexique|méxico)\b|墨西哥|メキシコ", re.IGNORECASE), "MX"),
+    (re.compile(r"\b(?:brazil|brasilien|brésil|brasil)\b|巴西|ブラジル", re.IGNORECASE), "BR"),
+]
+
+
+def extract_review_origin_country(text: Any) -> str | None:
+    if not is_present(text):
+        return None
+    raw = normalize_text(text)
+    if not re.search(r"reviewed in|rezension aus|commenté|revisado en|recensito in|レビュー済み|beoordeeld in|recension i|zrecenzowano w", raw, re.IGNORECASE):
+        return None
+    for pattern, code in ORIGIN_COUNTRY_PATTERNS:
+        if pattern.search(raw):
+            return code
+    return None
+
+
 def parse_rating(value: Any) -> float | None:
     if not is_present(value):
         return None
-    match = re.search(r"(?<!\d)([0-5](?:\.\d+)?)(?!\d)", str(value).replace(",", "."))
+    text = str(value).replace(",", ".")
+    # Denominator-first patterns (e.g., Amazon JP "5つ星のうち4.5", KR "5개 중 4.5", CN "5星中的4.5", TR "5 yıldız üzerinden 4.5")
+    denom_first = re.search(
+        r"(?<!\d)5(?:\.0)?\s*(?:つ星のうち|つ星中|星中(?:的)?|顆星中|颗星中|개\s*중|yıldız\s+üzerinden)\s*([0-5](?:\.\d+)?)(?!\d)",
+        text,
+        re.IGNORECASE,
+    )
+    if denom_first:
+        rating = float(denom_first.group(1))
+        return rating if 1 <= rating <= 5 else None
+    # Numerator-before-denominator patterns (e.g., "4.5 out of 5", "4.5 von 5", "4.5/5", "4.5 sur 5")
+    num_first = re.search(
+        r"(?<!\d)([0-5](?:\.\d+)?)\s*(?:/|out\s+of|von|sur|de|su|di|van|av|z|颗星[，,]?\s*最多)\s*5(?:\.0)?(?!\d)",
+        text,
+        re.IGNORECASE,
+    )
+    if num_first:
+        rating = float(num_first.group(1))
+        return rating if 1 <= rating <= 5 else None
+    match = re.search(r"(?<!\d)([0-5](?:\.\d+)?)(?!\d)", text)
     if not match:
         return None
     rating = float(match.group(1))
@@ -294,12 +370,34 @@ def parse_date(value: Any) -> str | None:
             return datetime.fromtimestamp(stamp, timezone.utc).date().isoformat()
         except (ValueError, OverflowError, OSError):
             return None
-    match = re.search(r"(20\d{2})[\-/\.年](\d{1,2})[\-/\.月](\d{1,2})", text)
+    match = re.search(r"(20\d{2})[\-/\.年년]\s*(\d{1,2})[\-/\.月월]\s*(\d{1,2})", text)
     if match:
         try:
             return datetime(int(match.group(1)), int(match.group(2)), int(match.group(3))).date().isoformat()
         except ValueError:
             return None
+    # Natural-language "Month DD, YYYY" (e.g., "October 12, 2026", "Oct 12 2026")
+    month_day_year = re.search(r"\b([A-Za-zÀ-ÿ]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b", text)
+    if month_day_year:
+        month = MONTH_MAP.get(month_day_year.group(1).lower())
+        if month:
+            try:
+                return datetime(int(month_day_year.group(3)), month, int(month_day_year.group(2))).date().isoformat()
+            except ValueError:
+                return None
+    # Natural-language "DD Month YYYY" (e.g., "12 October 2026", "12. Oktober 2026", "12 de octubre de 2026")
+    day_month_year = re.search(
+        r"\b(\d{1,2})\.?\s+(?:de\s+|of\s+)?([A-Za-zÀ-ÿ]+)\.?\s+(?:de\s+)?(20\d{2})\b",
+        text,
+        re.IGNORECASE,
+    )
+    if day_month_year:
+        month = MONTH_MAP.get(day_month_year.group(2).lower())
+        if month:
+            try:
+                return datetime(int(day_month_year.group(3)), month, int(day_month_year.group(1))).date().isoformat()
+            except ValueError:
+                return None
     try:
         return datetime.fromisoformat(text.replace("Z", "+00:00")).date().isoformat()
     except ValueError:
@@ -341,8 +439,68 @@ def dedup_key(row: dict[str, Any], index: int) -> tuple[str, str]:
 
 def usable_text(row: dict[str, Any], min_length: int) -> bool:
     text = compact_text(row.get("review_text_original"))
-    boilerplate = {"此用户未填写评价内容", "此用户未填写评价", "用户未及时作出评价系统默认好评", "系统默认好评", "默认好评", "好评", "很好", "不错", "满意"}
+    boilerplate = {
+        "此用户未填写评价内容",
+        "此用户未填写评价",
+        "此用户没有填写评价",
+        "此用户没有填写评价内容",
+        "此用户没有填写评论",
+        "此用户未填写评论",
+        "用户未填写评价",
+        "用户未及时作出评价系统默认好评",
+        "该用户觉得商品很好给出了5星好评",
+        "系统默认好评",
+        "默认好评",
+        "好评",
+        "很好",
+        "不错",
+        "满意",
+    }
     return len(text) >= min_length and text not in boilerplate
+
+
+def merge_duplicates(
+    canonical_rows: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, list[tuple[int, dict[str, Any], str]]], Counter]:
+    groups: dict[str, list[tuple[int, dict[str, Any], str]]] = defaultdict(list)
+    key_methods: Counter = Counter()
+    for index, row in enumerate(canonical_rows):
+        method, key = dedup_key(row, index)
+        key_methods[method] += 1
+        groups[key].append((index, row, method))
+
+    unique_rows: list[dict[str, Any]] = []
+    for key, entries in groups.items():
+        # Keep the richest version, then fill missing metadata from duplicate captures.
+        ranked = sorted(
+            (entry[1] for entry in entries),
+            key=lambda row: (
+                len(normalize_text(row.get("review_text_original"))),
+                sum(is_present(v) for v in row.values()),
+            ),
+            reverse=True,
+        )
+        merged = dict(ranked[0])
+        for row in ranked[1:]:
+            for field, value in row.items():
+                if not is_present(merged.get(field)) and is_present(value):
+                    merged[field] = value
+        merged["_dedup_key"] = key
+        unique_rows.append(merged)
+    return unique_rows, groups, key_methods
+
+
+def is_eligible_row(row: dict[str, Any], min_length: int = 2) -> bool:
+    kind = normalize_text(row.get("feedback_type"))
+    if row.get("author_role") in {"brand", "seller"}:
+        return False
+    if kind.startswith("social") and row.get("product_match_status") != "exact":
+        return False
+    if kind == "social_experience" and row.get("experience_status") != "firsthand":
+        return False
+    if is_present(row.get("product_match_status")) and row.get("product_match_status") != "exact":
+        return False
+    return usable_text(row, min_length)
 
 
 def counter(values: Iterable[Any], limit: int = 50) -> dict[str, int]:
@@ -359,35 +517,8 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
     raw_count = len(canonical)
     min_length = args.min_text_length
 
-    groups: dict[str, list[tuple[int, dict[str, Any], str]]] = defaultdict(list)
-    key_methods = Counter()
-    for index, row in enumerate(canonical):
-        method, key = dedup_key(row, index)
-        key_methods[method] += 1
-        groups[key].append((index, row, method))
-
-    unique_rows = []
-    for entries in groups.values():
-        # Keep the richest version, then fill missing metadata from duplicate captures.
-        ranked = sorted((entry[1] for entry in entries), key=lambda row: (len(normalize_text(row.get("review_text_original"))), sum(is_present(v) for v in row.values())), reverse=True)
-        merged = dict(ranked[0])
-        for row in ranked[1:]:
-            for key, value in row.items():
-                if not is_present(merged.get(key)) and is_present(value):
-                    merged[key] = value
-        unique_rows.append(merged)
-    def eligible(row):
-        kind = normalize_text(row.get("feedback_type"))
-        if row.get("author_role") in {"brand", "seller"}:
-            return False
-        if kind.startswith("social") and row.get("product_match_status") != "exact":
-            return False
-        if kind == "social_experience" and row.get("experience_status") != "firsthand":
-            return False
-        if is_present(row.get("product_match_status")) and row.get("product_match_status") != "exact":
-            return False
-        return usable_text(row, min_length)
-    usable_rows = [row for row in unique_rows if eligible(row)]
+    unique_rows, groups, key_methods = merge_duplicates(canonical)
+    usable_rows = [row for row in unique_rows if is_eligible_row(row, min_length)]
     meaningful_text_rows = sum(
         usable_text(row, min_length) for row in canonical
     )
@@ -494,13 +625,13 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         named_bias.append("variant_scope_unresolved")
     if not observed_pages and raw_count >= 20:
         named_bias.append("pagination_unverifiable")
-    named_bias = sorted(set(named_bias))
     if not single_scope and usable_count:
         named_bias.append("mixed_or_unknown_scope")
     if traceable_count < usable_count:
         named_bias.append("incomplete_provenance")
     if "<unknown>" in countries or "<unknown>" in origins:
         named_bias.append("country_scope_unverified")
+    named_bias = sorted(set(named_bias))
 
     severe_bias = any(bias in named_bias for bias in (
         "single_star_band",
@@ -559,7 +690,7 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         issue("terminal_evidence_missing", "warning", "Source exhaustion was declared without a terminal-state evidence reference.")
     if not single_scope and args.denominator_comparable:
         issue("mixed_denominator_scope", "error", "A single displayed denominator cannot cover mixed/unknown product, marketplace, or feedback populations.")
-    if not population_known:
+    if usable_count and not population_known:
         issue("feedback_type_unresolved", "error", "Classify each row as ecommerce_review, social_experience, or social_comment before word clouds.")
     if traceable_count < usable_count:
         issue("provenance_incomplete", "error", "Each usable row needs an evidence URL, provider/Skill, and raw capture path.")
@@ -628,8 +759,26 @@ def audit(rows: list[dict[str, Any]], args: argparse.Namespace, inputs: list[dic
         "completeness_label": completeness,
         "completeness_note": "Automatic labels are conservative. broad_stratified requires human verification of time, variant, star and source strata; sample size alone never proves it.",
         "population_groups": [
-            {"product_key": product, "feedback_type": population, "usable_n": sum(1 for row in usable_rows if normalize_text(row.get("product_key") or row.get("listing_id")) == product and (normalize_text(row.get("feedback_type")) or "unknown") == population)}
-            for product in sorted(products) for population in sorted(populations)
+            {
+                "product_key": key[0],
+                "marketplace": key[1],
+                "feedback_type": key[2],
+                "country_or_region": key[3],
+                "review_origin_country": key[4],
+                "usable_n": count,
+            }
+            for key, count in sorted(
+                Counter(
+                    (
+                        normalize_text(row.get("product_key") or row.get("listing_id")) or "<missing>",
+                        normalize_text(row.get("marketplace")) or "<missing>",
+                        normalize_text(row.get("feedback_type")) or "unknown",
+                        normalize_text(row.get("country_or_region")) or "<unknown>",
+                        normalize_text(row.get("review_origin_country")) or "<unknown>",
+                    )
+                    for row in usable_rows
+                ).items()
+            )
         ],
         "issues": issues,
         "word_cloud_gate": {
